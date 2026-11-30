@@ -38,6 +38,37 @@ images:
     license: "CC BY-SA 2.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
     source: "https://commons.wikimedia.org/wiki/File:Julia_Garner_(2018).jpg"
+comics:
+  eras:
+    - years: "1966\u20131968"
+      title: "Fantastic Four guest star"
+      summary: "An unplanned addition to Fantastic Four #48 (1966), he returns throughout Lee and Kirby's Fantastic Four and gets a solo back-up in Fantastic Four Annual #5."
+    - years: "1968\u20131978"
+      title: "The Silver Surfer"
+      summary: "Stan Lee launches his solo title in 1968. Lee and Kirby reunite for a 1978 graphic novel."
+    - years: "1987\u20131998"
+      title: "Back to space"
+      summary: "His second ongoing series, first by Steve Englehart and then Jim Starlin from #34, frees him from Earth and runs 146 issues."
+    - years: "1988\u20132000s"
+      title: "Parable and after"
+      summary: "Lee and Moebius's Silver Surfer: Parable (1988\u201389) wins an Eisner Award. A new series begins in 2003."
+  storylines:
+    - title: "The Galactus Trilogy"
+      issues: "Fantastic Four #48\u201350"
+      date: "1966-03"
+      summary: "The Surfer heralds Galactus, then turns on him to save Earth."
+      start: true
+    - title: "The Silver Surfer"
+      issues: "The Silver Surfer #1"
+      date: "1968-08"
+      summary: "His first solo series, launched by Stan Lee."
+      start: true
+    - title: "Silver Surfer: Parable"
+      date: "1988"
+      summary: "Stan Lee and Moebius's Eisner-winning miniseries."
+  affiliations: ["Heralds of Galactus", "Defenders", "Fantastic Four"]
+  supportingCast: ["Shalla-Bal", "Galactus"]
+  alternateVersions: ["Ultimate Marvel", "Marvel Zombies", "Exiles", "What If?"]
 sources:
   - { label: "Wikipedia: Silver Surfer", url: "https://en.wikipedia.org/wiki/Silver_Surfer" }
   - { label: "Wikipedia: The Fantastic Four: First Steps", url: "https://en.wikipedia.org/wiki/The_Fantastic_Four:_First_Steps" }

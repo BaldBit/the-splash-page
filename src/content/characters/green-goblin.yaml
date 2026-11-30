@@ -41,6 +41,38 @@ images:
     license: "CC BY-SA 3.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
     source: "https://commons.wikimedia.org/wiki/File:Willem_Dafoe_Cannes_2019.jpg"
+comics:
+  eras:
+    - years: "1964\u20131966"
+      title: "The masked Goblin"
+      summary: "Debuts in The Amazing Spider-Man #14 with his identity kept a mystery. Ditko leaves with #38, one issue after Norman Osborn is introduced."
+    - years: "1966\u20131973"
+      title: "Norman Osborn"
+      summary: "His identity is revealed in #39. In \"The Night Gwen Stacy Died\" (#121\u2013122, 1973) he kills Gwen and dies."
+    - years: "1990s\u20132010"
+      title: "Return and Dark Reign"
+      summary: "The \"Clone Saga\" reveals he survived. Norman later rises to national power in Dark Reign and falls in Siege."
+  storylines:
+    - title: "The Green Goblin debuts"
+      issues: "The Amazing Spider-Man #14"
+      date: "1964-07"
+      summary: "A mysterious new villain on a flying glider."
+      start: true
+    - title: "The Goblin unmasked"
+      issues: "The Amazing Spider-Man #39"
+      date: "1966-08"
+      summary: "The Goblin is revealed to be Norman Osborn."
+    - title: "The Night Gwen Stacy Died"
+      issues: "The Amazing Spider-Man #121\u2013122"
+      date: "1973-06"
+      summary: "The Goblin kills Gwen Stacy."
+      start: true
+    - title: "Dark Reign"
+      date: "2008"
+      summary: "Norman Osborn rises to power, until his fall in Siege (2010)."
+  affiliations: []
+  supportingCast: ["Harry Osborn"]
+  alternateVersions: ["Marvel 2099", "MC2", "House of M", "Spider-Ham"]
 sources:
   - { label: "Wikipedia: Green Goblin", url: "https://en.wikipedia.org/wiki/Green_Goblin" }
   - { label: "Wikipedia: Spider-Man: No Way Home", url: "https://en.wikipedia.org/wiki/Spider-Man:_No_Way_Home" }

@@ -17,7 +17,26 @@ mcu:
       comics: "Kang's own future self, serving the Time-Keepers"
       mcu: "One of many Kang variants, leading the Council of Kangs in a mid-credits scene"
       kind: changed
+comics:
+  eras:
+    - years: "1964\u20131975"
+      title: "The master of time"
+      summary: "Debuts in The Avengers #10 (1964) and is revealed as Kang's future self in Giant-Size Avengers #3 (1975)."
+  storylines:
+    - title: "Immortus debuts"
+      issues: "The Avengers #10"
+      date: "1964-11"
+      summary: "Immortus attacks the Avengers with mythological and historical figures."
+      start: true
+    - title: "Kang is Immortus"
+      issues: "Giant-Size Avengers #3"
+      date: "1975-02"
+      summary: "The link between Kang and Immortus is revealed."
+  affiliations: ["Church of Immortus", "Legion of the Unliving"]
+  supportingCast: []
+  alternateVersions: []
 sources:
   - { label: "Wikipedia: Immortus", url: "https://en.wikipedia.org/wiki/Immortus" }
   - { label: "Wikipedia: Ant-Man and the Wasp: Quantumania", url: "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp:_Quantumania" }
+  - { label: "Wikipedia: Kang the Conqueror", url: "https://en.wikipedia.org/wiki/Kang_the_Conqueror" }
 verified: true

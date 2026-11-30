@@ -41,6 +41,39 @@ images:
     license: "CC BY 3.0"
     licenseUrl: "https://creativecommons.org/licenses/by/3.0"
     source: "https://commons.wikimedia.org/wiki/File:Vanessa_Kirby_in_Paris,_2018.png"
+comics:
+  eras:
+    - years: "1961\u20131964"
+      title: "Invisible Girl"
+      summary: "A founding member of the Fantastic Four in #1 (1961). Issue #22 (1964) expands her powers to turning other things invisible and projecting force fields."
+    - years: "1965\u20131985"
+      title: "Invisible Woman"
+      summary: "Marries Reed in Fantastic Four Annual #3 (1965) and takes the name Invisible Woman in Fantastic Four #284 (1985)."
+    - years: "2019"
+      title: "Solo debut"
+      summary: "Gets her first solo miniseries, Invisible Woman, in 2019."
+  storylines:
+    - title: "The Fantastic Four!"
+      issues: "Fantastic Four #1"
+      date: "1961-11"
+      summary: "Sue is one of the four astronauts changed by cosmic rays."
+      start: true
+    - title: "New powers"
+      issues: "Fantastic Four #22"
+      date: "1964-01"
+      summary: "Sue gains force fields and the power to turn other things invisible."
+    - title: "Invisible Woman"
+      issues: "Fantastic Four #284"
+      date: "1985"
+      summary: "Sue adopts the name Invisible Woman."
+    - title: "Invisible Woman"
+      issues: "Invisible Woman (2019)"
+      date: "2019"
+      summary: "Her first solo miniseries."
+      start: true
+  affiliations: ["Fantastic Four", "Avengers", "Lady Liberators", "Future Foundation"]
+  supportingCast: ["Franklin Richards", "Valeria Richards", "Namor"]
+  alternateVersions: []
 sources:
   - { label: "Wikipedia: Invisible Woman", url: "https://en.wikipedia.org/wiki/Invisible_Woman" }
   - { label: "Wikipedia: Fantastic Four", url: "https://en.wikipedia.org/wiki/Fantastic_Four" }

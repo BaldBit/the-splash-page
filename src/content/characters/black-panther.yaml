@@ -41,6 +41,39 @@ images:
     license: "CC BY-SA 2.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
     source: "https://commons.wikimedia.org/wiki/File:Chadwick_Boseman_(28017825484)_(cropped_2).jpg"
+comics:
+  eras:
+    - years: "1966\u20131972"
+      title: "Debut and the Avengers"
+      summary: "Debuts in Fantastic Four #52 (1966) and joins the Avengers in The Avengers #52 (1968). He briefly becomes \"Black Leopard\" in 1972."
+    - years: "1973\u20131979"
+      title: "Jungle Action"
+      summary: "Don McGregor's critically acclaimed \"Panther's Rage\" runs in Jungle Action #6\u201318 (1973\u201375), followed by his first own series (1977\u201379)."
+    - years: "1980s\u20131990s"
+      title: "McGregor returns"
+      summary: "Marvel Team-Up #100 (1980) establishes his relationship with Storm. McGregor returns with \"Panther's Quest\" (1989) and Panther's Prey (1990\u201391)."
+    - years: "1998\u20132010s"
+      title: "Priest, Hudlin and Coates"
+      summary: "Christopher Priest reinvents him in the late 1990s and introduces the Dora Milaje. Under Reginald Hudlin he marries Storm, and Shuri becomes Black Panther in 2009. Ta-Nehisi Coates's 2016 series questions Wakanda's monarchy."
+  storylines:
+    - title: "The Black Panther debuts"
+      issues: "Fantastic Four #52"
+      date: "1966-07"
+      summary: "The Fantastic Four visit Wakanda and meet its king."
+      start: true
+    - title: "Panther's Rage"
+      issues: "Jungle Action #6\u201317"
+      date: "1973-09"
+      summary: "T'Challa returns home to face Killmonger's uprising."
+      start: true
+    - title: "Ta-Nehisi Coates's Black Panther"
+      issues: "Black Panther (2016)"
+      date: "2016"
+      summary: "Ta-Nehisi Coates questions the legitimacy of Wakanda's monarchy."
+      start: true
+  affiliations: ["Avengers", "Fantastic Four", "Ultimates", "The Crew"]
+  supportingCast: ["Shuri", "Storm", "The Dora Milaje"]
+  alternateVersions: []
 sources:
   - { label: "Wikipedia: Black Panther (character)", url: "https://en.wikipedia.org/wiki/Black_Panther_(character)" }
   - { label: "Wikipedia: T'Challa (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/T'Challa_(Marvel_Cinematic_Universe)" }

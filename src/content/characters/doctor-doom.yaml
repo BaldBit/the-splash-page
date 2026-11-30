@@ -42,6 +42,45 @@ images:
     license: "CC BY-SA 2.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
     source: "https://commons.wikimedia.org/wiki/File:Robert_Downey_Jr_2014_Comic_Con_(cropped).jpg"
+comics:
+  eras:
+    - years: "1962\u20131964"
+      title: "The Fantastic Four's nemesis"
+      summary: "Debuts in Fantastic Four #5 (1962). Issue #10 (1963) makes him Reed's dark double, and Fantastic Four Annual #2 (1964) gives him his origin."
+    - years: "1969\u20131971"
+      title: "A solo star"
+      summary: "Returns in Fantastic Four #84\u201387 (1969) and gets his own feature in Astonishing Tales (1970)."
+    - years: "2003\u20132015"
+      title: "Reinventions"
+      summary: "Imprisons Reed in a magical dimension in Fantastic Four (2003\u201304), and Ed Brubaker retells his origin in Books of Doom (2005\u201306). In Secret Wars (2015) he claims godhood over a rebuilt multiverse."
+    - years: "2016\u20132025"
+      title: "Doom redeemed and Doom triumphant"
+      summary: "Briefly becomes Iron Man in Infamous Iron Man (2016\u201318), then headlines the \"One World Under Doom\" event (2025)."
+  storylines:
+    - title: "Doctor Doom debuts"
+      issues: "Fantastic Four #5"
+      date: "1962-07"
+      summary: "Doom debuts as the Fantastic Four's most frequent nemesis."
+      start: true
+    - title: "The origin of Doctor Doom"
+      issues: "Fantastic Four Annual #2"
+      date: "1964"
+      summary: "The full story of Victor von Doom, two years after his debut."
+      start: true
+    - title: "Books of Doom"
+      issues: "Books of Doom #1\u20136"
+      date: "2005"
+      summary: "Ed Brubaker retells Doom's origin."
+      start: true
+    - title: "Secret Wars"
+      date: "2015"
+      summary: "Doom claims godhood over a rebuilt multiverse."
+    - title: "Infamous Iron Man"
+      date: "2016"
+      summary: "A redeemed Doom takes up the Iron Man name."
+  affiliations: ["Cabal", "Intelligencia", "Future Foundation", "Doom's Avengers"]
+  supportingCast: []
+  alternateVersions: []
 sources:
   - { label: "Wikipedia: Doctor Doom", url: "https://en.wikipedia.org/wiki/Doctor_Doom" }
   - { label: "Wikipedia: Fantastic Four (comic book)", url: "https://en.wikipedia.org/wiki/Fantastic_Four_(comic_book)" }

@@ -38,6 +38,20 @@ images:
     license: "CC BY 3.0"
     licenseUrl: "https://creativecommons.org/licenses/by/3.0"
     source: "https://commons.wikimedia.org/wiki/File:Tony_Leung_Chiu_Wai_(Berlin_Film_Festival_2013)_2_(cropped).jpg"
+comics:
+  eras:
+    - years: "1964 onwards"
+      title: "Iron Man's nemesis"
+      summary: "Debuts in Tales of Suspense #50 (1964) by Stan Lee and Don Heck and becomes Iron Man's recurring nemesis: a genius scientist and martial artist whose power comes from ten alien rings."
+  storylines:
+    - title: "The Mandarin debuts"
+      issues: "Tales of Suspense #50"
+      date: "1964-02"
+      summary: "Iron Man meets the master of the ten rings."
+      start: true
+  affiliations: ["The Hand", "Tong", "Avatars"]
+  supportingCast: []
+  alternateVersions: []
 sources:
   - { label: "Wikipedia: Mandarin (character)", url: "https://en.wikipedia.org/wiki/Mandarin_(character)" }
   - { label: "Wikipedia: Wenwu", url: "https://en.wikipedia.org/wiki/Wenwu" }

@@ -36,6 +36,35 @@ images:
     license: "CC BY-SA 4.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
     source: "https://commons.wikimedia.org/wiki/File:Joseph_Quinn_en_2022.jpg"
+comics:
+  eras:
+    - years: "1961"
+      title: "A new Human Torch"
+      summary: "Lee and Kirby reinvent Carl Burgos's 1939 android Human Torch as Johnny Storm in Fantastic Four #1."
+    - years: "1962\u20131965"
+      title: "Strange Tales"
+      summary: "Stars in his own feature in Strange Tales #101\u2013134, joined by the Thing from #124 (1964)."
+    - years: "2003\u20132009"
+      title: "Solo again"
+      summary: "A 12-issue Human Torch series (2003\u201304) by Karl Kesel and Skottie Young, and Spider-Man/Human Torch (2005) by Dan Slott."
+  storylines:
+    - title: "The Fantastic Four!"
+      issues: "Fantastic Four #1"
+      date: "1961-11"
+      summary: "Johnny gains the power of flame."
+      start: true
+    - title: "The Thing joins"
+      issues: "Strange Tales #124"
+      date: "1964"
+      summary: "Johnny's solo feature becomes a team-up with the Thing."
+    - title: "Spider-Man/Human Torch"
+      issues: "Spider-Man/Human Torch #1\u20135"
+      date: "2005-03"
+      summary: "Dan Slott's team-up miniseries."
+      start: true
+  affiliations: ["Fantastic Four", "Avengers", "Future Foundation", "Fantastic Force"]
+  supportingCast: ["Spider-Man"]
+  alternateVersions: ["Marvel 1602", "Ultimate Marvel", "House of M", "Heroes Reborn"]
 sources:
   - { label: "Wikipedia: Human Torch (Johnny Storm)", url: "https://en.wikipedia.org/wiki/Human_Torch_(Johnny_Storm)" }
   - { label: "Wikipedia: The Galactus Trilogy", url: "https://en.wikipedia.org/wiki/The_Galactus_Trilogy" }

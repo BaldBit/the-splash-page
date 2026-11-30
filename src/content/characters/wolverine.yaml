@@ -36,6 +36,44 @@ images:
     license: "CC BY-SA 3.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
     source: "https://commons.wikimedia.org/wiki/File:Hugh_Jackman_by_Gage_Skidmore_3.jpg"
+comics:
+  eras:
+    - years: "1974\u20131975"
+      title: "The debut"
+      summary: "A teaser in The Incredible Hulk #180 and a full debut in #181 (1974). Giant-Size X-Men (1975) recruits him to a new team of X-Men."
+    - years: "1975\u20131981"
+      title: "Claremont's X-Men"
+      summary: "Under Chris Claremont he gets the name Logan (#103, 1977), his healing factor (#116, 1978) and a key role in \"The Dark Phoenix Saga\" (1980) and \"Days of Future Past\" (1981)."
+    - years: "1982\u20131990s"
+      title: "Solo star"
+      summary: "Claremont and Frank Miller's 1982 limited series gives him his catchphrase. \"Weapon X\" (1991) tells the story of his adamantium."
+    - years: "2000s\u20132018"
+      title: "Old Man Logan and death"
+      summary: "\"Old Man Logan\" (2008\u201309) imagines his future. He dies in \"Death of Wolverine\" (2014) and is resurrected in 2018."
+  storylines:
+    - title: "The Incredible Hulk vs. Wolverine"
+      issues: "The Incredible Hulk #181"
+      date: "1974-11"
+      summary: "His full debut, as an antagonist fighting the Hulk."
+    - title: "Giant-Size X-Men"
+      issues: "Giant-Size X-Men #1"
+      date: "1975-05"
+      summary: "Wolverine joins a new team of X-Men to rescue the original group."
+      start: true
+    - title: "Wolverine"
+      issues: "Wolverine #1\u20134"
+      date: "1982"
+      summary: "Claremont and Miller's limited series: \"I'm the best there is at what I do.\""
+      start: true
+    - title: "Weapon X"
+      date: "1991"
+      summary: "How Logan became an unwilling test subject of the Weapon X program, which bonded adamantium to his skeleton."
+    - title: "Old Man Logan"
+      date: "2008"
+      summary: "An aged Logan in a future ruled by villains."
+  affiliations: ["X-Men", "Avengers", "X-Force", "Alpha Flight", "Team X"]
+  supportingCast: ["Colossus"]
+  alternateVersions: ["Old Man Logan"]
 sources:
   - { label: "Wikipedia: Wolverine (character)", url: "https://en.wikipedia.org/wiki/Wolverine_(character)" }
   - { label: "Wikipedia: Deadpool & Wolverine", url: "https://en.wikipedia.org/wiki/Deadpool_&_Wolverine" }

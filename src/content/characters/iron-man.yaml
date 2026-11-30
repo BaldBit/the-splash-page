@@ -42,6 +42,37 @@ images:
     license: "CC BY-SA 2.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
     source: "https://commons.wikimedia.org/wiki/File:Robert_Downey_Jr_2014_Comic_Con_(cropped).jpg"
+comics:
+  eras:
+    - years: "1963\u20131968"
+      title: "Tales of Suspense"
+      summary: "Debuts in Tales of Suspense #39. Steve Ditko redesigns the gold armour into the red-and-gold look in late 1963, and Don Heck draws most early stories. He gets his own series in 1968."
+    - years: "1970s"
+      title: "Reform and addiction"
+      summary: "From 1971 writers confront his past as a weapons maker. David Michelinie and Bob Layton take over at #116 (1978) and make Tony an alcoholic, a first for a major hero."
+    - years: "1980s"
+      title: "Rhodey and the Armor Wars"
+      summary: "Denny O'Neil has Tony retire in #170 (1983), and James Rhodes becomes Iron Man until Tony returns in #200 (1985). \"Armor Wars\" follows in 1987."
+    - years: "2000s\u20132020s"
+      title: "Extremis and the big events"
+      summary: "Major stories include \"Extremis\" (2005). He leads one side of Civil War (2006\u201307) and is central to Dark Reign (2008\u201309) and Civil War II (2016)."
+  storylines:
+    - title: "Demon in a Bottle"
+      issues: "Iron Man #120\u2013128"
+      date: "1979"
+      summary: "Tony battles alcoholism, an unprecedented story for a major comic book hero."
+      start: true
+    - title: "Iron Man retires"
+      issues: "Iron Man #170"
+      date: "1983"
+      summary: "Tony steps down and his ally James Rhodes takes over the armour."
+    - title: "Armor Wars"
+      date: "1987"
+      summary: "Iron Man hunts down his stolen technology, which Justin Hammer has sold to villains."
+      start: true
+  affiliations: ["Avengers", "Stark Industries"]
+  supportingCast: ["James Rhodes"]
+  alternateVersions: []
 sources:
   - { label: "Wikipedia: Iron Man", url: "https://en.wikipedia.org/wiki/Iron_Man" }
   - { label: "Wikipedia: Tony Stark (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Tony_Stark_(Marvel_Cinematic_Universe)" }

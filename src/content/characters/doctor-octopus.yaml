@@ -37,6 +37,37 @@ images:
     license: "CC BY 2.0"
     licenseUrl: "https://creativecommons.org/licenses/by/2.0"
     source: "https://commons.wikimedia.org/wiki/File:Alfred_Molina.jpg"
+comics:
+  eras:
+    - years: "1963\u20131960s"
+      title: "Lee and Ditko"
+      summary: "Debuts in The Amazing Spider-Man #3 (1963), returns in #11\u201312 and #31\u201333 (\"If This Be My Destiny...!\"), and founds the Sinister Six in The Amazing Spider-Man Annual #1 (1964)."
+    - years: "2012\u20132014"
+      title: "Superior Spider-Man"
+      summary: "In \"Dying Wish\" (2012) he swaps bodies with a dying Peter Parker and becomes the Superior Spider-Man (2013\u201314)."
+    - years: "2018\u20132023"
+      title: "Superior again"
+      summary: "Returns as the Superior Spider-Man in series by Christos Gage and Mike Hawthorne (2018) and Dan Slott (2023)."
+  storylines:
+    - title: "Doctor Octopus debuts"
+      issues: "The Amazing Spider-Man #3"
+      date: "1963-07"
+      summary: "One of Spider-Man's earliest and most dangerous villains."
+      start: true
+    - title: "The Sinister Six"
+      issues: "The Amazing Spider-Man Annual #1"
+      date: "1964-10"
+      summary: "Ock unites six of Spider-Man's enemies."
+    - title: "Dying Wish"
+      date: "2012"
+      summary: "A dying Ock swaps bodies with Peter Parker."
+      start: true
+    - title: "The Superior Spider-Man"
+      date: "2013"
+      summary: "Ock, in Peter's body, tries to be a better Spider-Man."
+  affiliations: ["Sinister Six", "Masters of Evil", "Thunderbolts", "Superior Six"]
+  supportingCast: []
+  alternateVersions: ["Marvel 1602", "Marvel 2099", "Marvel Noir", "Spider-Man: Life Story", "Ultimate Marvel"]
 sources:
   - { label: "Wikipedia: Doctor Octopus", url: "https://en.wikipedia.org/wiki/Doctor_Octopus" }
   - { label: "Wikipedia: The Superior Spider-Man", url: "https://en.wikipedia.org/wiki/The_Superior_Spider-Man" }

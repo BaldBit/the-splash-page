@@ -108,6 +108,28 @@ const characters = defineCollection({
         deviations: z.array(deviation).default([]),
       })
       .optional(),
+    /** The character's comics history: the heart of the page. */
+    comics: z
+      .object({
+        /** Publication history, oldest first: who made the character and what changed in each period. */
+        eras: z.array(z.object({ years: z.string(), title: z.string(), summary: z.string() })).min(1),
+        /** Landmark stories; `start` marks good places for a new reader to begin. */
+        storylines: z
+          .array(
+            z.object({
+              title: z.string(),
+              issues: z.string().optional(),
+              date: coverDate,
+              summary: z.string(),
+              start: z.boolean().default(false),
+            }),
+          )
+          .default([]),
+        affiliations: z.array(z.string()).default([]),
+        supportingCast: z.array(z.string()).default([]),
+        alternateVersions: z.array(z.string()).default([]),
+      })
+      .optional(),
     /** portrait: the character (cosplay); actor: the MCU performer. */
     images: z.object({ portrait: photo(image).optional(), actor: photo(image).optional() }).default({}),
   }),

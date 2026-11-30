@@ -23,6 +23,37 @@ images:
     license: "CC BY 2.0"
     licenseUrl: "https://creativecommons.org/licenses/by/2.0"
     source: "https://commons.wikimedia.org/wiki/File:Cosplay_of_Magneto_at_WonderCon_2012.jpg"
+comics:
+  eras:
+    - years: "1963\u20131970s"
+      title: "The first enemy"
+      summary: "Debuts in The X-Men #1 (1963) and founds the Brotherhood of Evil Mutants in #4."
+    - years: "1981\u20131980s"
+      title: "Reformation"
+      summary: "The Uncanny X-Men #150 (1981) reveals his Holocaust backstory, and he stands trial in Uncanny X-Men #200. He later allies with the X-Men and the New Mutants."
+    - years: "1990s\u20132008"
+      title: "Genosha"
+      summary: "He rules the mutant nation of Genosha. Greg Pak's X-Men: Magneto Testament (2008) tells his childhood."
+    - years: "2019 onwards"
+      title: "Krakoa"
+      summary: "He sits on the Quiet Council of Krakoa and later the Great Ring of Arakko."
+  storylines:
+    - title: "The X-Men"
+      issues: "The X-Men #1"
+      date: "1963-09"
+      summary: "Magneto attacks Cape Citadel and is driven off by the new X-Men."
+      start: true
+    - title: "Magneto's past revealed"
+      issues: "The Uncanny X-Men #150"
+      date: "1981-08"
+      summary: "His past as a Holocaust survivor is revealed for the first time."
+      start: true
+    - title: "X-Men: Magneto Testament"
+      date: "2008"
+      summary: "Greg Pak's account of Magneto's childhood."
+  affiliations: ["Brotherhood of Mutants", "X-Men", "New Mutants", "Hellfire Club", "Acolytes", "Quiet Council of Krakoa"]
+  supportingCast: ["Professor X"]
+  alternateVersions: ["Age of Apocalypse", "Days of Future Past", "Old Man Logan", "Ultimate Marvel", "Marvel Zombies"]
 sources:
   - { label: "Wikipedia: Magneto (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Magneto_(Marvel_Comics)" }
 verified: true

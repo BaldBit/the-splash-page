@@ -46,6 +46,39 @@ images:
     license: "CC BY-SA 2.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
     source: "https://commons.wikimedia.org/wiki/File:Josh_Brolin_SDCC_2014.jpg"
+comics:
+  eras:
+    - years: "1973\u20131974"
+      title: "Starlin's first saga"
+      summary: "Debuts in The Invincible Iron Man #55 (1973), and the story continues through Captain Marvel #25\u201333, Marvel Feature #12 and Avengers #125 (1974)."
+    - years: "1975\u20131982"
+      title: "Warlock and the Soul Gems"
+      summary: "Returns in an extended story through Strange Tales #178\u2013181, Warlock and the 1977 Avengers and Marvel Two-in-One Annuals. He has a small role in The Death of Captain Marvel (1982)."
+    - years: "1990\u20131994"
+      title: "The Infinity trilogy"
+      summary: "Gathers the gems in The Thanos Quest (1990), wields them in The Infinity Gauntlet (1991), and returns in Warlock and the Infinity Watch, Infinity War and Infinity Crusade."
+  storylines:
+    - title: "The first Thanos war"
+      issues: "Captain Marvel #25\u201333"
+      date: "1973-03"
+      summary: "Jim Starlin's cosmic saga introducing the Mad Titan's plans."
+      start: true
+    - title: "The Death of Captain Marvel"
+      date: "1982-04"
+      summary: "Thanos has a small role in Mar-Vell's final story."
+    - title: "The Thanos Quest"
+      issues: "The Thanos Quest #1\u20132"
+      date: "1990-09"
+      summary: "Thanos collects the six Infinity Gems from their keepers."
+      start: true
+    - title: "The Infinity Gauntlet"
+      issues: "The Infinity Gauntlet #1\u20136"
+      date: "1991-07"
+      summary: "With all six gems, Thanos wipes out half of all life."
+      start: true
+  affiliations: ["Infinity Watch", "Black Order"]
+  supportingCast: ["Death", "Gamora", "Nebula", "Adam Warlock", "Drax the Destroyer"]
+  alternateVersions: ["Earth X", "Kid Thanos", "Ultimate Marvel"]
 sources:
   - { label: "Wikipedia: Thanos", url: "https://en.wikipedia.org/wiki/Thanos" }
   - { label: "Wikipedia: Thanos (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Thanos_(Marvel_Cinematic_Universe)" }

@@ -45,6 +45,40 @@ images:
     license: "CC BY-SA 3.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
     source: "https://commons.wikimedia.org/wiki/File:Chris_Hemsworth_by_Gage_Skidmore_3.jpg"
+comics:
+  eras:
+    - years: "1962\u20131966"
+      title: "Journey into Mystery"
+      summary: "Debuts in Journey into Mystery #83 (1962). Stan Lee takes over writing with #97, which also starts \"Tales of Asgard\", and Jack Kirby draws from #101 (1964). The title becomes Thor with #126 (1966)."
+    - years: "1966\u20131970"
+      title: "Lee and Kirby's Thor"
+      summary: "Thor #159 (1968) reveals that Donald Blake was a fabrication by Odin to teach Thor humility. Kirby draws the series until #179 (1970)."
+    - years: "1970s\u20131990s"
+      title: "Simonson and beyond"
+      summary: "Steve Englehart drops Thor from the Avengers in 1976 and Jim Shooter brings him back in 1977. Walt Simonson writes a celebrated run in the 1980s."
+    - years: "2000s\u20132010s"
+      title: "Ragnarok to God of Thunder"
+      summary: "Thor #80\u201385 (2004) destroys Asgard in Ragnarok. Thor is central to Siege (2010) and Fear Itself (2011), and Jason Aaron's influential Thor: God of Thunder begins in 2012."
+  storylines:
+    - title: "Tales of Asgard"
+      issues: "Journey into Mystery #97 onwards"
+      date: "1963"
+      summary: "A back-up feature of mythological adventures that builds out Sif, Balder and the Warriors Three."
+      start: true
+    - title: "Ragnarok"
+      issues: "Thor #80\u201385"
+      date: "2004"
+      summary: "Asgard is destroyed in the prophesied end of the gods."
+    - title: "Siege"
+      date: "2010"
+      summary: "Earth's heroes defend Asgard from Norman Osborn."
+    - title: "Thor: God of Thunder"
+      date: "2012"
+      summary: "Jason Aaron's run, one of the most influential Thor stories of the 2010s."
+      start: true
+  affiliations: ["Avengers"]
+  supportingCast: ["Sif", "The Warriors Three", "Balder the Brave", "Jane Foster", "Beta Ray Bill", "Hercules"]
+  alternateVersions: ["The Ultimates' Thor (Ultimate Marvel)"]
 sources:
   - { label: "Wikipedia: Thor (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Thor_(Marvel_Comics)" }
   - { label: "Wikipedia: Thor (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Thor_(Marvel_Cinematic_Universe)" }

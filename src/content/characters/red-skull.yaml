@@ -41,6 +41,30 @@ images:
     license: "CC BY-SA 2.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
     source: "https://commons.wikimedia.org/wiki/File:Hugo_Weaving_(8957650533).jpg"
+comics:
+  eras:
+    - years: "1941\u20131944"
+      title: "Golden Age"
+      summary: "Sabotages the U.S. war effort from Captain America Comics #1 and keeps returning from apparent death, in Captain America Comics #3 and #7 and in Young Allies."
+    - years: "1954"
+      title: "Atlas revival"
+      summary: "Returns alongside Captain America in Young Men #24, \"Back From The Dead\"."
+    - years: "1965\u20131984"
+      title: "The Silver Age Skull"
+      summary: "Returns in Tales of Suspense #65 (1965) and becomes Cap's defining enemy, until he seemingly dies after a battle with Captain America in Captain America #300 (1984). He later returns."
+  storylines:
+    - title: "The Red Skull returns"
+      issues: "Tales of Suspense #65"
+      date: "1965-05"
+      summary: "After more than a decade away, the Skull is back in new World War II stories."
+      start: true
+    - title: "The death of the Red Skull"
+      issues: "Captain America #300"
+      date: "1984-12"
+      summary: "The Skull seemingly dies after a battle with Captain America."
+  affiliations: ["HYDRA"]
+  supportingCast: ["Arnim Zola", "Crossbones"]
+  alternateVersions: ["Earth X", "Old Man Logan", "Ultimate Marvel", "Heroes Reborn (1996)"]
 sources:
   - { label: "Wikipedia: Red Skull", url: "https://en.wikipedia.org/wiki/Red_Skull" }
   - { label: "Wikipedia: Captain America: The First Avenger", url: "https://en.wikipedia.org/wiki/Captain_America:_The_First_Avenger" }

@@ -41,10 +41,42 @@ images:
     license: "CC BY-SA 3.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
     source: "https://commons.wikimedia.org/wiki/File:Pedro_Pascal_by_Gage_Skidmore.jpg"
+comics:
+  eras:
+    - years: "1961\u20131970"
+      title: "Lee and Kirby's Fantastic Four"
+      summary: "Leads the team from Fantastic Four #1 (1961), the comic that launched the Marvel Age. He marries Sue Storm in Fantastic Four Annual #3 (1965)."
+    - years: "Later years"
+      title: "Scientist of the Marvel Universe"
+      summary: "He leads the Fantastic Four and the Future Foundation, and joins the Avengers, the Defenders and the secret Illuminati."
+  storylines:
+    - title: "The Fantastic Four!"
+      issues: "Fantastic Four #1"
+      date: "1961-11"
+      summary: "Cosmic rays turn four astronauts into the Fantastic Four."
+      start: true
+    - title: "Doctor Doom debuts"
+      issues: "Fantastic Four #5"
+      date: "1962-07"
+      summary: "Reed meets his greatest rival."
+    - title: "The wedding of Reed and Sue"
+      issues: "Fantastic Four Annual #3"
+      date: "1965-07"
+      summary: "Reed and Sue marry."
+    - title: "The Galactus Trilogy"
+      issues: "Fantastic Four #48\u201350"
+      date: "1966-03"
+      summary: "The team faces the Devourer of Worlds."
+      start: true
+  affiliations: ["Fantastic Four", "Avengers", "Future Foundation", "Defenders", "Illuminati"]
+  supportingCast: ["Franklin Richards", "Valeria Richards"]
+  alternateVersions: []
 sources:
   - { label: "Wikipedia: Mister Fantastic", url: "https://en.wikipedia.org/wiki/Mister_Fantastic" }
   - { label: "Wikipedia: Fantastic Four", url: "https://en.wikipedia.org/wiki/Fantastic_Four" }
   - { label: "Wikipedia: Reed Richards (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Reed_Richards_(Marvel_Cinematic_Universe)" }
   - { label: "Wikipedia: Doctor Strange in the Multiverse of Madness", url: "https://en.wikipedia.org/wiki/Doctor_Strange_in_the_Multiverse_of_Madness" }
   - { label: "Wikipedia: The Fantastic Four: First Steps", url: "https://en.wikipedia.org/wiki/The_Fantastic_Four:_First_Steps" }
+  - { label: "Wikipedia: Fantastic Four (comic book)", url: "https://en.wikipedia.org/wiki/Fantastic_Four_(comic_book)" }
+  - { label: "Wikipedia: The Galactus Trilogy", url: "https://en.wikipedia.org/wiki/The_Galactus_Trilogy" }
 verified: true

@@ -41,8 +41,45 @@ images:
     license: "CC BY-SA 2.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
     source: "https://commons.wikimedia.org/wiki/File:Mark_Ruffalo_(36201774756)_(cropped).jpg"
+comics:
+  eras:
+    - years: "1962\u20131968"
+      title: "Lee and Kirby"
+      summary: "The Incredible Hulk runs six issues (1962\u201363). The Hulk then guest stars widely, shares Tales to Astonish from late 1964, and takes over the renamed The Incredible Hulk from #102 (1968), which runs until 1999."
+    - years: "1974\u20131986"
+      title: "Wein, Buscema and Mantlo"
+      summary: "Len Wein writes from 1974 to 1978, introducing Wolverine in #180\u2013181. Sal Buscema is the regular artist for ten years from #194. Bill Mantlo's \"Crossroads of Eternity\" (#300\u2013313) explores Banner's childhood abuse."
+    - years: "1987\u20131999"
+      title: "Peter David"
+      summary: "Peter David begins a 12-year run with #331 (1987)."
+    - years: "2006\u20132010s"
+      title: "Planet Hulk and after"
+      summary: "Greg Pak sends the Hulk through \"Planet Hulk\" and \"World War Hulk\" (2006 onwards). The Immortal Hulk follows later in the 2010s."
+  storylines:
+    - title: "The coming of the Hulk"
+      issues: "The Incredible Hulk #1"
+      date: "1962-05"
+      summary: "Bruce Banner is caught in a gamma bomb test, and the first Hulk is grey."
+      start: true
+    - title: "Wolverine's debut"
+      issues: "The Incredible Hulk #180\u2013181"
+      date: "1974-10"
+      summary: "The Hulk fights a new Canadian antagonist: Wolverine."
+    - title: "Peter David's run begins"
+      issues: "The Incredible Hulk #331"
+      date: "1987-05"
+      summary: "The start of Peter David's 12-year run on the series."
+      start: true
+    - title: "Planet Hulk"
+      date: "2006"
+      summary: "Exiled to the gladiator world Sakaar, the Hulk fights his way to its throne."
+  affiliations: ["Avengers", "Defenders", "Warbound", "Fantastic Four", "Pantheon"]
+  supportingCast: ["Rick Jones", "Betty Ross"]
+  alternateVersions: ["Professor Hulk (merged personality)", "Joe Fixit", "Green Scar"]
 sources:
   - { label: "Wikipedia: Hulk", url: "https://en.wikipedia.org/wiki/Hulk" }
   - { label: "Wikipedia: Bruce Banner (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Bruce_Banner_(Marvel_Cinematic_Universe)" }
   - { label: "Wikipedia: Avengers: Endgame", url: "https://en.wikipedia.org/wiki/Avengers:_Endgame" }
+  - { label: "Wikipedia: Planet Hulk", url: "https://en.wikipedia.org/wiki/Planet_Hulk" }
+  - { label: "Wikipedia: Wolverine (character)", url: "https://en.wikipedia.org/wiki/Wolverine_(character)" }
 verified: true

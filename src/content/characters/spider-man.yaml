@@ -45,7 +45,46 @@ images:
     license: "CC BY-SA 3.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
     source: "https://commons.wikimedia.org/wiki/File:Tom_Holland_by_Gage_Skidmore.jpg"
+comics:
+  eras:
+    - years: "1962\u20131966"
+      title: "Lee and Ditko"
+      summary: "Debuts in the final issue of Amazing Fantasy (#15, 1962) and gets his own series in 1963, which becomes Marvel's top seller. Steve Ditko leaves after #38 (1966)."
+    - years: "1966\u20131970s"
+      title: "John Romita"
+      summary: "John Romita Sr. draws the series for years from #39. The Goblin's identity is revealed, and in 1973 \"The Night Gwen Stacy Died\" becomes a landmark story."
+    - years: "1980s"
+      title: "The black costume"
+      summary: "Peter brings home a black costume from Secret Wars (1984). \"Kraven's Last Hunt\" (1987) is a dark story crossing all three Spider-Man titles, and Todd McFarlane becomes the artist in 1988."
+    - years: "1990s\u20132000s"
+      title: "Clones and deals"
+      summary: "The controversial \"Clone Saga\" brings back Ben Reilly. In Civil War Peter unmasks, and \"One More Day\" (2007) erases his marriage."
+    - years: "2010s"
+      title: "Superior"
+      summary: "Doctor Octopus takes over Peter's body and becomes the Superior Spider-Man (2013\u201314)."
+  storylines:
+    - title: "Spider-Man!"
+      issues: "Amazing Fantasy #15"
+      date: "1962-08"
+      summary: "Peter Parker is bitten by a radioactive spider and learns responsibility the hard way."
+      start: true
+    - title: "The Night Gwen Stacy Died"
+      issues: "The Amazing Spider-Man #121\u2013122"
+      date: "1973-06"
+      summary: "The Green Goblin kills Gwen Stacy."
+      start: true
+    - title: "Kraven's Last Hunt"
+      date: "1987"
+      summary: "A dark story crossing the three Spider-Man titles."
+    - title: "One More Day"
+      date: "2007"
+      summary: "Mephisto erases Peter and Mary Jane's marriage."
+  affiliations: ["Avengers", "Daily Bugle", "Fantastic Four", "Future Foundation", "New Avengers"]
+  supportingCast: ["Aunt May", "Uncle Ben", "Mary Jane Watson", "Gwen Stacy", "Flash Thompson", "Black Cat"]
+  alternateVersions: ["Miles Morales (Earth-1610)", "Ben Reilly (clone)", "Superior Spider-Man (Doctor Octopus)"]
 sources:
   - { label: "Wikipedia: Spider-Man", url: "https://en.wikipedia.org/wiki/Spider-Man" }
   - { label: "Wikipedia: Peter Parker (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Peter_Parker_(Marvel_Cinematic_Universe)" }
+  - { label: "Wikipedia: Green Goblin", url: "https://en.wikipedia.org/wiki/Green_Goblin" }
+  - { label: "Wikipedia: Secret Wars", url: "https://en.wikipedia.org/wiki/Secret_Wars" }
 verified: true

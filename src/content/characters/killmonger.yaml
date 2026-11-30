@@ -35,6 +35,30 @@ images:
     license: "CC BY 2.0"
     licenseUrl: "https://creativecommons.org/licenses/by/2.0"
     source: "https://commons.wikimedia.org/wiki/File:2018-05-12-_Cannes-L%27acteur_Michael_B._Jordan-2721_(42075892224).jpg"
+comics:
+  eras:
+    - years: "1973\u20131975"
+      title: "Panther's Rage"
+      summary: "Debuts in Jungle Action #6 as the villain of \"Panther's Rage\", and is killed in #17 (1975)."
+    - years: "1982\u20132000s"
+      title: "Returns"
+      summary: "The Mandarin claims his body and he returns in Iron Man Annual #5 (1982). Christopher Priest (2000) and Reginald Hudlin (2005) bring him back in Black Panther."
+    - years: "2019\u20132024"
+      title: "Solo and Ultimate"
+      summary: "Stars in a 2019 miniseries by Bryan Edward Hill, and an alternate version appears in Ultimate Black Panther (2024)."
+  storylines:
+    - title: "Panther's Rage"
+      issues: "Jungle Action #6\u201317"
+      date: "1973-09"
+      summary: "Killmonger's challenge to T'Challa drives McGregor's saga."
+      start: true
+    - title: "Killmonger returns"
+      issues: "Iron Man Annual #5"
+      date: "1982"
+      summary: "Back from the dead after the Mandarin claims his body."
+  affiliations: []
+  supportingCast: []
+  alternateVersions: ["Ultimate Black Panther (2024)"]
 sources:
   - { label: "Wikipedia: Erik Killmonger", url: "https://en.wikipedia.org/wiki/Erik_Killmonger" }
   - { label: "Wikipedia: Black Panther (film)", url: "https://en.wikipedia.org/wiki/Black_Panther_(film)" }

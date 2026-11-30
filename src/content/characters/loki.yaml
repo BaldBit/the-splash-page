@@ -41,7 +41,36 @@ images:
     license: "CC BY-SA 4.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
     source: "https://commons.wikimedia.org/wiki/File:Tom_Hiddleston_at_the_2024_Toronto_International_Film_Festival_(cropped).jpg"
+comics:
+  eras:
+    - years: "1949"
+      title: "A Golden Age Loki"
+      summary: "A different Loki appears in Venus #6 (1949), shown as one of the Olympian gods."
+    - years: "1962\u20132000s"
+      title: "Thor's nemesis"
+      summary: "Reintroduced in Journey into Mystery #85 (1962) as Thor's sworn enemy, and central to X-Men and Alpha Flight (1985). He stars in Loki miniseries in 2004 and 2010."
+    - years: "2010\u20132016"
+      title: "Death, Kid Loki and redemption"
+      summary: "Loki dies in Siege (2010) and returns as Kid Loki, the lead of Journey into Mystery under Kieron Gillen (2011\u201312), then of Young Avengers (2013). Solo series follow: Loki: Agent of Asgard (2014) and Vote Loki (2016)."
+  storylines:
+    - title: "The Avengers assemble"
+      issues: "The Avengers #1"
+      date: "1963-09"
+      summary: "Loki's revenge on Thor brings the first Avengers together."
+      start: true
+    - title: "Siege"
+      date: "2010"
+      summary: "Loki plays a key role in the attack on Asgard and is killed."
+    - title: "Kid Loki"
+      issues: "Journey into Mystery #622\u2013645"
+      date: "2011"
+      summary: "Resurrected in a child's body, Loki becomes the lead of his own book under Kieron Gillen."
+      start: true
+  affiliations: ["Frost Giants", "Dark Council", "Cabal", "Mighty Avengers", "Young Avengers"]
+  supportingCast: []
+  alternateVersions: ["Lady Loki", "Kid Loki", "Avenger Prime"]
 sources:
   - { label: "Wikipedia: Loki (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Loki_(Marvel_Comics)" }
   - { label: "Wikipedia: Loki (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Loki_(Marvel_Cinematic_Universe)" }
+  - { label: "Wikipedia: Avengers (comics)", url: "https://en.wikipedia.org/wiki/Avengers_(comics)" }
 verified: true

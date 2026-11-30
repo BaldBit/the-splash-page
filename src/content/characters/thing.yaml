@@ -32,6 +32,34 @@ images:
     license: "CC BY-SA 3.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
     source: "https://commons.wikimedia.org/wiki/File:Ebon_Moss-Bachrach_by_Gage_Skidmore.jpg"
+comics:
+  eras:
+    - years: "1961\u20131965"
+      title: "Founding member"
+      summary: "Debuts in Fantastic Four #1 (1961) and joins the Human Torch's Strange Tales feature from #124 (1964)."
+    - years: "1974\u20131986"
+      title: "Team-up star"
+      summary: "Stars in the long-running Marvel Two-in-One (1974\u201383), then his own series The Thing (1983\u201386)."
+    - years: "2002\u20132006"
+      title: "Modern solo stories"
+      summary: "The Thing: Freakshow (2002) by Geoff Johns, Night Falls on Yancy Street (2003), and a 2005 series by Dan Slott."
+  storylines:
+    - title: "The Fantastic Four!"
+      issues: "Fantastic Four #1"
+      date: "1961-11"
+      summary: "Pilot Ben Grimm is changed into a rocky giant."
+      start: true
+    - title: "Marvel Two-in-One"
+      date: "1974"
+      summary: "The Thing teams up with a different hero in each issue."
+      start: true
+    - title: "The Thing: Freakshow"
+      issues: "The Thing: Freakshow #1\u20134"
+      date: "2002"
+      summary: "Geoff Johns sends Ben across America by train."
+  affiliations: ["Fantastic Four", "Avengers", "Guardians of the Galaxy", "Future Foundation"]
+  supportingCast: ["Human Torch"]
+  alternateVersions: ["Age of Apocalypse", "Marvel 1602", "Ultimate Marvel", "House of M"]
 sources:
   - { label: "Wikipedia: Thing (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Thing_(Marvel_Comics)" }
   - { label: "Wikipedia: Fantastic Four", url: "https://en.wikipedia.org/wiki/Fantastic_Four" }

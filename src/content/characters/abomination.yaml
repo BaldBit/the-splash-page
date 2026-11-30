@@ -35,6 +35,20 @@ images:
     license: "CC BY-SA 3.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
     source: "https://commons.wikimedia.org/wiki/File:Tim_Roth_by_Gage_Skidmore_2.jpg"
+comics:
+  eras:
+    - years: "1967 onwards"
+      title: "The Hulk's dark mirror"
+      summary: "Debuts in Tales to Astonish #90 (1967) as Emil Blonsky, a KGB agent transformed by gamma radiation. A recurring Hulk enemy, he poisons Betty Ross with his radioactive blood."
+  storylines:
+    - title: "The Abomination debuts"
+      issues: "Tales to Astonish #90"
+      date: "1967-04"
+      summary: "Blonsky is transformed at Banner's base and becomes the Abomination."
+      start: true
+  affiliations: ["KGB", "A.I.M.", "Masters of Evil", "Lethal Legion", "Thunderbolts"]
+  supportingCast: ["Nadia Blonsky"]
+  alternateVersions: ["Ultimate Marvel"]
 sources:
   - { label: "Wikipedia: Abomination (character)", url: "https://en.wikipedia.org/wiki/Abomination_(character)" }
   - { label: "Wikipedia: The Incredible Hulk (film)", url: "https://en.wikipedia.org/wiki/The_Incredible_Hulk_(film)" }

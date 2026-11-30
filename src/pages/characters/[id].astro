@@ -27,6 +27,12 @@ const events = await getEventsFor(id);
 const home = data.home ? await getEntry(data.home) : undefined;
 const teams = (await Promise.all(data.teams.map((t) => getEntry(t)))).filter((t) => t !== undefined);
 const isVillain = data.alignment === 'villain';
+const comics = data.comics;
+const startHere = comics?.storylines.filter((s) => s.start) ?? [];
+const firstYear = Number(data.firstAppearance.date.slice(0, 4));
+const extraAffiliations = comics?.affiliations.filter((a) => !teams.some((t) => t.data.name === a)) ?? [];
+const hasConnections =
+  teams.length + extraAffiliations.length + (comics?.supportingCast.length ?? 0) + (comics?.alternateVersions.length ?? 0) > 0;
 ---
 
 <Base title={data.name} description={data.summary}>
@@ -39,6 +45,12 @@ const isVillain = data.alignment === 'villain';
         <p class="real-name">{data.realName}</p>
         <p class="summary">{data.summary}</p>
         {!data.verified && <p class="unverified" role="note">Draft entry: these facts have not been checked against a source yet.</p>}
+        <nav class="jump" aria-label="On this page">
+          {comics && <a href="#history">Publication history</a>}
+          {comics && comics.storylines.length > 0 && <a href="#storylines">Key storylines</a>}
+          {rivalries.length > 0 && <a href="#rogues">{isVillain ? 'Nemeses' : 'Rogues'}</a>}
+          {data.mcu && <a href="#on-screen">On screen</a>}
+        </nav>
       </div>
 
       <aside class="issue-card" aria-label="First appearance">
@@ -60,16 +72,11 @@ const isVillain = data.alignment === 'villain';
             )
           }
           {
-            teams.length > 0 && (
+            startHere.length > 0 && (
               <>
-                <dt>Affiliations</dt>
+                <dt>Start reading with</dt>
                 <dd>
-                  {teams.map((t, i) => (
-                    <>
-                      {i > 0 && ', '}
-                      <a href={`/realms/#${t.id}`}>{t.data.name}</a>
-                    </>
-                  ))}
+                  <a href="#storylines">{startHere[0].title}</a>
                 </dd>
               </>
             )
@@ -78,9 +85,48 @@ const isVillain = data.alignment === 'villain';
       </aside>
     </header>
 
+    {
+      comics && (
+        <section id="history" aria-labelledby="history-heading">
+          <h2 id="history-heading">Publication history</h2>
+          <p class="muted lead">{new Date().getFullYear() - firstYear} years in the comics, era by era.</p>
+          <ol class="eras">
+            {comics.eras.map((e) => (
+              <li>
+                <span class="years">{e.years}</span>
+                <div class="era-body">
+                  <h3>{e.title}</h3>
+                  <p>{e.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    {
+      comics && comics.storylines.length > 0 && (
+        <section id="storylines" aria-labelledby="storylines-heading">
+          <h2 id="storylines-heading">Key storylines</h2>
+          <div class="stories">
+            {comics.storylines.map((s) => (
+              <article class:list={['card story', { start: s.start }]}>
+                {s.start && <span class="badge">Start here</span>}
+                <span class="eyebrow">{formatCoverDate(s.date)}</span>
+                <h3>{s.title}</h3>
+                {s.issues && <p class="issues">{s.issues}</p>}
+                <p class="muted">{s.summary}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
     <div class="info-grid">
-      <section class="card panel origin">
-        <h2>Origin in the comics</h2>
+      <section class="card panel">
+        <h2>Origin</h2>
         <p>{data.origin}</p>
         <h3>Powers and abilities</h3>
         <ul class="tags">
@@ -95,18 +141,46 @@ const isVillain = data.alignment === 'villain';
       </section>
 
       {
-        data.mcu && (
-          <section class="card panel mcu-card">
-            <h2>On screen</h2>
-            {data.images.actor && <CharacterPhoto character={character} kind="actor" width={120} ratio={1} round credit class="actor" />}
-            <p class="eyebrow">MCU debut</p>
-            <p class="big">{data.mcu.debut.title}</p>
-            <p class="muted">
-              {data.mcu.debut.year} · played by {data.mcu.actor}
-            </p>
-            <p class="gap">
-              <strong>{data.mcu.debut.year - Number(data.firstAppearance.date.slice(0, 4))} years</strong> after the first comic
-            </p>
+        hasConnections && (
+          <section class="card panel">
+            <h2>Connections</h2>
+            {teams.length + extraAffiliations.length > 0 && (
+              <>
+                <h3>Affiliations</h3>
+                <ul class="tags">
+                  {teams.map((t) => (
+                    <li>
+                      <a class="chip" href={`/realms/#${t.id}`}>
+                        {t.data.name}
+                      </a>
+                    </li>
+                  ))}
+                  {extraAffiliations.map((a) => (
+                    <li class="chip">{a}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {comics && comics.supportingCast.length > 0 && (
+              <>
+                <h3>Supporting cast</h3>
+                <ul class="tags">
+                  {comics.supportingCast.map((c) => (
+                    <li class="chip">{c}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {comics && comics.alternateVersions.length > 0 && (
+              <>
+                <h3>Alternate versions</h3>
+                <ul class="tags">
+                  {comics.alternateVersions.map((v) => (
+                    <li class="chip alt">{v}</li>
+                  ))}
+                </ul>
+              </>
+            )}
           </section>
         )
       }
@@ -114,7 +188,7 @@ const isVillain = data.alignment === 'villain';
 
     {
       rivalries.length > 0 && (
-        <section aria-labelledby="rogues-heading">
+        <section id="rogues" aria-labelledby="rogues-heading">
           <h2 id="rogues-heading">{isVillain ? 'Nemeses' : 'Rogues gallery'}</h2>
           <div class="rogues">
             {rivalries.map((r) => {
@@ -132,15 +206,6 @@ const isVillain = data.alignment === 'villain';
               );
             })}
           </div>
-        </section>
-      )
-    }
-
-    {
-      data.mcu && data.mcu.deviations.length > 0 && (
-        <section aria-labelledby="dev-heading">
-          <h2 id="dev-heading">Comics vs MCU</h2>
-          <DeviationSplit deviations={data.mcu.deviations} />
         </section>
       )
     }
@@ -165,6 +230,30 @@ const isVillain = data.alignment === 'villain';
       )
     }
 
+    {
+      data.mcu && (
+        <section id="on-screen" class="on-screen" aria-labelledby="screen-heading">
+          <h2 id="screen-heading">On screen</h2>
+          <div class="card screen-card">
+            {data.images.actor && <CharacterPhoto character={character} kind="actor" width={96} ratio={1} round credit class="actor" />}
+            <div>
+              <p class="eyebrow">MCU debut</p>
+              <p class="big">{data.mcu.debut.title}</p>
+              <p class="muted">
+                {data.mcu.debut.year} · played by {data.mcu.actor} · {data.mcu.debut.year - firstYear} years after the first comic
+              </p>
+            </div>
+          </div>
+          {data.mcu.deviations.length > 0 && (
+            <details class="deviations">
+              <summary>How the MCU version differs ({data.mcu.deviations.length})</summary>
+              <DeviationSplit deviations={data.mcu.deviations} />
+            </details>
+          )}
+        </section>
+      )
+    }
+
     <Sources sources={data.sources} verified={data.verified} />
   </article>
 </Base>
@@ -180,6 +269,9 @@ const isVillain = data.alignment === 'villain';
     grid-template-columns: 220px minmax(0, 1fr) 300px;
     align-items: start;
   }
+  .hero-band :global(.portrait img) {
+    box-shadow: 6px 6px 0 var(--accent);
+  }
   .intro {
     border-left: 4px solid var(--accent);
     padding-left: 20px;
@@ -194,6 +286,20 @@ const isVillain = data.alignment === 'villain';
   }
   .summary {
     font-size: 1.15rem;
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .jump a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .jump a:hover {
+    text-decoration: underline;
   }
 
   /* A first-appearance card styled like a comic cover corner box. */
@@ -235,6 +341,102 @@ const isVillain = data.alignment === 'villain';
     margin: 0;
   }
 
+  .lead {
+    margin-top: -6px;
+  }
+
+  /* Publication history: a vertical timeline. */
+  .eras {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+  }
+  .eras::before {
+    content: '';
+    position: absolute;
+    left: 118px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(var(--accent), var(--border));
+  }
+  .eras li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 36px;
+    padding-bottom: 22px;
+  }
+  .eras li::before {
+    content: '';
+    position: absolute;
+    left: 112px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--bg);
+  }
+  .years {
+    text-align: right;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--accent);
+    padding-top: 2px;
+  }
+  .era-body h3 {
+    margin: 0 0 4px;
+    font-size: 1.05rem;
+  }
+  .era-body p {
+    margin: 0;
+    max-width: 70ch;
+  }
+
+  /* Key storylines */
+  .stories {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  }
+  .story {
+    position: relative;
+    padding: 16px 18px;
+  }
+  .story.start {
+    border-color: var(--accent);
+    box-shadow: 4px 4px 0 var(--accent);
+  }
+  .badge {
+    position: absolute;
+    top: -10px;
+    right: 12px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: var(--surface);
+  }
+  .story h3 {
+    margin: 4px 0 2px;
+    font-size: 1.05rem;
+  }
+  .issues {
+    margin: 0 0 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .story .muted {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
   .info-grid {
     display: grid;
     gap: 16px;
@@ -247,8 +449,11 @@ const isVillain = data.alignment === 'villain';
     font-size: 1.15rem;
   }
   .panel h3 {
-    font-size: 0.95rem;
-    margin-top: 18px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin: 16px 0 8px;
   }
   .tags {
     display: flex;
@@ -261,26 +466,16 @@ const isVillain = data.alignment === 'villain';
   .tags .chip::before {
     background: var(--accent);
   }
+  .tags a.chip {
+    text-decoration: none;
+  }
+  .tags .chip.alt::before {
+    background: var(--cluster-time);
+  }
   .footnote {
     font-size: 0.75rem;
     margin: 8px 0 0;
     text-align: center;
-  }
-  .mcu-card {
-    border-top: 4px solid var(--mcu);
-  }
-  .big {
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    font-weight: 700;
-    line-height: 1.2;
-    margin: 4px 0;
-  }
-  .gap {
-    margin-top: 16px;
-    padding: 10px 12px;
-    border-radius: var(--radius-sm);
-    background: color-mix(in srgb, var(--mcu) 12%, transparent);
   }
 
   .rogues {
@@ -302,13 +497,6 @@ const isVillain = data.alignment === 'villain';
     flex-shrink: 0;
     width: 56px;
   }
-  .mcu-card :global(.actor) {
-    width: 120px;
-    margin-bottom: 12px;
-  }
-  .hero-band :global(.portrait img) {
-    box-shadow: 6px 6px 0 var(--accent);
-  }
   .small {
     font-size: 0.82rem;
   }
@@ -326,6 +514,38 @@ const isVillain = data.alignment === 'villain';
     text-decoration: none;
   }
 
+  /* On screen: deliberately compact, after the comics material. */
+  .on-screen h2 {
+    font-size: 1.3rem;
+  }
+  .screen-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 20px;
+    border-left: 4px solid var(--mcu);
+  }
+  .screen-card :global(.actor) {
+    width: 96px;
+    flex-shrink: 0;
+  }
+  .screen-card p {
+    margin: 0;
+  }
+  .big {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .deviations {
+    margin-top: 12px;
+  }
+  .deviations summary {
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
   @media (max-width: 1000px) {
     .hero-band {
       grid-template-columns: 180px minmax(0, 1fr);
@@ -340,6 +560,24 @@ const isVillain = data.alignment === 'villain';
     }
     .hero-band :global(.portrait) {
       max-width: 240px;
+    }
+    .eras::before {
+      left: 6px;
+    }
+    .eras li {
+      grid-template-columns: 1fr;
+      gap: 2px;
+      padding-left: 26px;
+    }
+    .eras li::before {
+      left: 0;
+    }
+    .years {
+      text-align: left;
+    }
+    .screen-card {
+      flex-direction: column;
+      align-items: flex-start;
     }
   }
 </style>

@@ -38,8 +38,38 @@ images:
     license: "CC BY-SA 3.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
     source: "https://commons.wikimedia.org/wiki/File:Patrick_Stewart_by_Gage_Skidmore_2.jpg"
+comics:
+  eras:
+    - years: "1963\u20131970s"
+      title: "Founder of the X-Men"
+      summary: "Debuts in The X-Men #1 (1963) as the mentor of the first team. In Giant-Size X-Men (1975) he gathers a new, international team."
+    - years: "1980s\u20132000s"
+      title: "Darker secrets"
+      summary: "Stories explore his dark side, from his \"evil self\" in X-Men #106 (1977) to the Danger Room he kept trapped. \"E Is for Extinction\" (2001) makes him publicly known as a mutant."
+    - years: "2010s"
+      title: "Avengers vs. X-Men and Krakoa"
+      summary: "In Avengers vs. X-Men the Phoenix Force splits and bonds with five X-Men, including Cyclops. In the Krakoa era he sits on the Quiet Council of Krakoa."
+  storylines:
+    - title: "The X-Men"
+      issues: "The X-Men #1"
+      date: "1963-09"
+      summary: "Xavier's students drive off Magneto in their first mission."
+      start: true
+    - title: "Giant-Size X-Men"
+      issues: "Giant-Size X-Men #1"
+      date: "1975-05"
+      summary: "Xavier gathers a new team, including Wolverine, to rescue the original X-Men."
+      start: true
+    - title: "E Is for Extinction"
+      date: "2001"
+      summary: "Xavier is publicly revealed as a mutant."
+  affiliations: ["X-Men", "Illuminati", "X-Corporation", "New Mutants", "Starjammers", "Quiet Council of Krakoa"]
+  supportingCast: ["Cyclops", "Jean Grey", "Magneto"]
+  alternateVersions: []
 sources:
   - { label: "Wikipedia: Professor X", url: "https://en.wikipedia.org/wiki/Professor_X" }
   - { label: "Wikipedia: Magneto (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Magneto_(Marvel_Comics)" }
   - { label: "Wikipedia: Doctor Strange in the Multiverse of Madness", url: "https://en.wikipedia.org/wiki/Doctor_Strange_in_the_Multiverse_of_Madness" }
+  - { label: "Wikipedia: Wolverine (character)", url: "https://en.wikipedia.org/wiki/Wolverine_(character)" }
+  - { label: "Wikipedia: Avengers vs. X-Men", url: "https://en.wikipedia.org/wiki/Avengers_vs._X-Men" }
 verified: true

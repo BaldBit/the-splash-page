@@ -42,6 +42,45 @@ images:
     license: "CC BY-SA 4.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
     source: "https://commons.wikimedia.org/wiki/File:ChrisEvans2023.jpg"
+comics:
+  eras:
+    - years: "1941\u20131950"
+      title: "Timely Comics"
+      summary: "Joe Simon and Jack Kirby's wartime hero debuts in Captain America Comics #1. Simon and Kirby leave after #10, and as sales fall the series ends with #75 in 1950."
+    - years: "1953\u20131954"
+      title: "Atlas revival"
+      summary: "Atlas Comics briefly revives him in Young Men #24 (1953) and a 1954 series drawn by John Romita."
+    - years: "1964\u20131969"
+      title: "Lee and Kirby"
+      summary: "The Avengers #4 (1964) reveals he spent decades frozen in ice. Solo stories run in Tales of Suspense, and his own series relaunches in 1968. Jim Steranko draws a three-issue run in 1969."
+    - years: "1969\u20131970s"
+      title: "The Falcon and Watergate"
+      summary: "Captain America #117 (1969) introduces the Falcon, mainstream comics' first African-American superhero. Steve Englehart's Watergate-inspired \"Secret Empire\" (1974) has Cap framed for murder."
+    - years: "2005\u20132007"
+      title: "Brubaker and Epting"
+      summary: "Ed Brubaker and Steve Epting relaunch the series with \"The Winter Soldier\", then kill Steve Rogers after Civil War in issue #25 (2007)."
+  storylines:
+    - title: "Captain America Lives Again!"
+      issues: "The Avengers #4"
+      date: "1964-03"
+      summary: "Steve Rogers is found frozen in ice and joins the Avengers."
+      start: true
+    - title: "Secret Empire"
+      issues: "Captain America and the Falcon"
+      date: "1974"
+      summary: "A story inspired by the Watergate scandal: Cap is framed for murder by the fascistic Secret Empire."
+    - title: "The Winter Soldier"
+      issues: "Captain America vol. 5"
+      date: "2005"
+      summary: "Cap's supposedly dead partner Bucky Barnes returns as a brainwashed, cybernetically enhanced agent."
+      start: true
+    - title: "The Death of Captain America"
+      issues: "Captain America #25"
+      date: "2007"
+      summary: "After Civil War, Steve Rogers is arrested and assassinated by a brainwashed Sharon Carter."
+  affiliations: ["Avengers", "Invaders", "All-Winners Squad", "S.H.I.E.L.D.", "U.S. Army"]
+  supportingCast: ["Bucky Barnes", "Sam Wilson (the Falcon)", "Sharon Carter", "Peggy Carter"]
+  alternateVersions: ["Nomad (an identity Steve adopts)"]
 sources:
   - { label: "Wikipedia: Captain America", url: "https://en.wikipedia.org/wiki/Captain_America" }
   - { label: "Wikipedia: Steve Rogers (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Steve_Rogers_(Marvel_Cinematic_Universe)" }

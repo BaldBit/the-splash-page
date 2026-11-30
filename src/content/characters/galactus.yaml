@@ -29,6 +29,31 @@ images:
     license: "CC BY 2.0"
     licenseUrl: "https://creativecommons.org/licenses/by/2.0"
     source: "https://commons.wikimedia.org/wiki/File:Galactus_Cosplay_@_DragonCon_%2713.jpg"
+comics:
+  eras:
+    - years: "1966"
+      title: "The Galactus Trilogy"
+      summary: "Lee and Kirby design a villain who breaks the mould, introduced in Fantastic Four #48\u201350."
+    - years: "1966\u20131969"
+      title: "A guarded mystery"
+      summary: "Silent cameos in Thor #134 and Daredevil #37 keep his mystique. Fan demand brings him back in Fantastic Four #74\u201377 (1968), and his origin is told in Thor #168\u2013169 (1969)."
+    - years: "1970s"
+      title: "Recurring cosmic threat"
+      summary: "Returns in Fantastic Four #120\u2013123 (1972), Thor #225\u2013228 (1974), and Fantastic Four #172\u2013175 (1976) and #208\u2013213 (1979)."
+  storylines:
+    - title: "The Galactus Trilogy"
+      issues: "Fantastic Four #48\u201350"
+      date: "1966-03"
+      summary: "Galactus comes to devour Earth, and the Fantastic Four drive him off with the Ultimate Nullifier."
+      start: true
+    - title: "The origin of Galactus"
+      issues: "Thor #168\u2013169"
+      date: "1969-09"
+      summary: "How Galan of Taa became Galactus."
+      start: true
+  affiliations: ["Heralds of Galactus", "Ultimates"]
+  supportingCast: ["Silver Surfer"]
+  alternateVersions: []
 sources:
   - { label: "Wikipedia: Galactus", url: "https://en.wikipedia.org/wiki/Galactus" }
   - { label: "Wikipedia: The Fantastic Four: First Steps", url: "https://en.wikipedia.org/wiki/The_Fantastic_Four:_First_Steps" }
