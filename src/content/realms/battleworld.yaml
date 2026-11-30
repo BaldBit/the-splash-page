@@ -1,5 +1,8 @@
 name: Battleworld
 region: beyond
 kind: world
-summary: A patchwork planet built by the Beyonder for the 1984 Secret Wars. A different Battleworld returns in the 2015 Secret Wars.
+summary: A planet the Beyonder creates and stocks with weapons for the 1984 Secret Wars. Another Battleworld appears in the 2015 Secret Wars.
 notable: [captain-america, spider-man, doctor-octopus, galactus]
+sources:
+  - { label: "Wikipedia: Secret Wars", url: "https://en.wikipedia.org/wiki/Secret_Wars" }
+verified: true

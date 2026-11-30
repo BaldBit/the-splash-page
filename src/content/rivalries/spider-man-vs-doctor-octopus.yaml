@@ -4,12 +4,17 @@ kind: nemesis
 firstMeeting:
   title: "The Amazing Spider-Man #3"
   date: "1963-07"
-  summary: Ock beats Spider-Man so badly in their first fight that Peter nearly quits.
+  summary: Doctor Octopus debuts as one of Spider-Man's earliest villains.
 dynamic: Brains against brains. Ock is the scientist Peter could have become if he had made worse choices.
 keyBattles:
-  - title: "The Amazing Spider-Man #700"
-    date: "2013-02"
-    summary: A dying Ock swaps minds with Peter and becomes the "Superior Spider-Man".
+  - title: '"Dying Wish" (The Amazing Spider-Man)'
+    date: "2012"
+    summary: A dying Ock swaps bodies with Peter and goes on to become the "Superior Spider-Man".
 mcu:
   firstClash: { title: "Spider-Man: No Way Home", year: 2021 }
-  summary: A version from another universe attacks on a bridge, until Peter's nanotech restores his inhibitor chip.
+  summary: A version from another universe attacks Peter, and Stark nanotech fused to his arms lets Peter take control of them.
+sources:
+  - { label: "Wikipedia: Doctor Octopus", url: "https://en.wikipedia.org/wiki/Doctor_Octopus" }
+  - { label: "Wikipedia: The Superior Spider-Man", url: "https://en.wikipedia.org/wiki/The_Superior_Spider-Man" }
+  - { label: "Wikipedia: Spider-Man: No Way Home", url: "https://en.wikipedia.org/wiki/Spider-Man:_No_Way_Home" }
+verified: true

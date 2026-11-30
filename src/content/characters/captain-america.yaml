@@ -42,3 +42,9 @@ images:
     license: "CC BY-SA 4.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
     source: "https://commons.wikimedia.org/wiki/File:ChrisEvans2023.jpg"
+sources:
+  - { label: "Wikipedia: Captain America", url: "https://en.wikipedia.org/wiki/Captain_America" }
+  - { label: "Wikipedia: Steve Rogers (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Steve_Rogers_(Marvel_Cinematic_Universe)" }
+  - { label: "Wikipedia: Peggy Carter", url: "https://en.wikipedia.org/wiki/Peggy_Carter" }
+  - { label: "Wikipedia: Bucky Barnes", url: "https://en.wikipedia.org/wiki/Bucky_Barnes" }
+verified: true

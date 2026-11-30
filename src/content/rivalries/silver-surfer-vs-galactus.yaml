@@ -4,7 +4,7 @@ kind: rival
 firstMeeting:
   title: "Fantastic Four #48"
   date: "1966-03"
-  summary: The Surfer arrives as Galactus's herald and marks Earth to be consumed.
+  summary: The Surfer arrives as Galactus's herald, opening "The Galactus Trilogy".
 dynamic: A servant who finds his conscience. The Surfer's rebellion costs him his freedom.
 keyBattles:
   - title: "Fantastic Four #50"
@@ -12,4 +12,9 @@ keyBattles:
     summary: The Surfer turns on Galactus to save Earth and is exiled there as punishment.
 mcu:
   firstClash: { title: "The Fantastic Four: First Steps", year: 2025 }
-  summary: The Surfer heralds Galactus's arrival on Earth-828 and ultimately turns against her master.
+  summary: The Surfer marks Earth-828 for destruction, then finally pushes Galactus into a portal to save it.
+sources:
+  - { label: "Wikipedia: Silver Surfer", url: "https://en.wikipedia.org/wiki/Silver_Surfer" }
+  - { label: "Wikipedia: The Galactus Trilogy", url: "https://en.wikipedia.org/wiki/The_Galactus_Trilogy" }
+  - { label: "Wikipedia: The Fantastic Four: First Steps", url: "https://en.wikipedia.org/wiki/The_Fantastic_Four:_First_Steps" }
+verified: true

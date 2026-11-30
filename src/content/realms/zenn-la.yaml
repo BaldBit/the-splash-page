@@ -1,4 +1,8 @@
 name: Zenn-La
 region: cosmos
 kind: planet
-summary: A peaceful, advanced world whose scientist Norrin Radd became the Silver Surfer to save it from Galactus.
+summary: The homeworld of Norrin Radd, who became the Silver Surfer to save it from Galactus.
+sources:
+  - { label: "Wikipedia: Silver Surfer", url: "https://en.wikipedia.org/wiki/Silver_Surfer" }
+  - { label: "Wikipedia: The Fantastic Four: First Steps", url: "https://en.wikipedia.org/wiki/The_Fantastic_Four:_First_Steps" }
+verified: true

@@ -3,18 +3,17 @@ realName: James "Logan" Howlett
 alignment: hero
 cluster: x-men
 home: earth
-firstAppearance: { title: "The Incredible Hulk #181", date: "1974-11" }
-creators: [Roy Thomas, Len Wein, John Romita Sr.]
+firstAppearance: { title: "The Incredible Hulk #180", date: "1974-10" }
+creators: [Len Wein, John Romita Sr., Herb Trimpe]
 teams: [x-men, avengers]
 powers: [Healing factor, Adamantium skeleton and claws, Animal senses, Long life]
 powerGrid: { intelligence: 2, strength: 4, speed: 2, durability: 4, energy: 1, fighting: 7 }
 summary: >
-  A gruff, nearly unkillable mutant who began as a Hulk villain-of-the-month and became
-  one of Marvel's most popular characters.
+  A gruff, nearly unkillable mutant who was introduced as an antagonist in The Incredible Hulk
+  and became one of Marvel's most popular characters.
 origin: >
-  Born in 19th-century Canada, Logan's mutant healing factor has kept him alive for over a
-  century. The secret Weapon X program bonded unbreakable adamantium to his bones and wiped
-  much of his memory.
+  Born in Canada in the late 19th century, Logan has a mutant healing factor that greatly
+  slows his aging. The Weapon X program later bonded unbreakable adamantium to his skeleton.
 mcu:
   actor: Hugh Jackman
   debut: { title: "Deadpool & Wolverine", year: 2024 }
@@ -37,3 +36,7 @@ images:
     license: "CC BY-SA 3.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
     source: "https://commons.wikimedia.org/wiki/File:Hugh_Jackman_by_Gage_Skidmore_3.jpg"
+sources:
+  - { label: "Wikipedia: Wolverine (character)", url: "https://en.wikipedia.org/wiki/Wolverine_(character)" }
+  - { label: "Wikipedia: Deadpool & Wolverine", url: "https://en.wikipedia.org/wiki/Deadpool_&_Wolverine" }
+verified: true

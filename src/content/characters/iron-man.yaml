@@ -42,3 +42,7 @@ images:
     license: "CC BY-SA 2.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
     source: "https://commons.wikimedia.org/wiki/File:Robert_Downey_Jr_2014_Comic_Con_(cropped).jpg"
+sources:
+  - { label: "Wikipedia: Iron Man", url: "https://en.wikipedia.org/wiki/Iron_Man" }
+  - { label: "Wikipedia: Tony Stark (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Tony_Stark_(Marvel_Cinematic_Universe)" }
+verified: true

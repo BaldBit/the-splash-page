@@ -12,8 +12,8 @@ summary: >
   A ruthless industrialist turned cackling maniac, and the villain who has done the most
   personal damage to Peter Parker's life.
 origin: >
-  His identity was kept secret for two years and revealed in Amazing Spider-Man #39 (1966).
-  A failed formula gives Osborn strength and breaks his mind. In 1973 he kills Gwen Stacy.
+  His identity stays a mystery until The Amazing Spider-Man #39 (1966). Norman Osborn's
+  strength-enhancing Goblin formula also drives him insane. In 1973 he kills Gwen Stacy.
 mcu:
   actor: Willem Dafoe
   debut: { title: "Spider-Man: No Way Home", year: 2021 }
@@ -41,3 +41,7 @@ images:
     license: "CC BY-SA 3.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
     source: "https://commons.wikimedia.org/wiki/File:Willem_Dafoe_Cannes_2019.jpg"
+sources:
+  - { label: "Wikipedia: Green Goblin", url: "https://en.wikipedia.org/wiki/Green_Goblin" }
+  - { label: "Wikipedia: Spider-Man: No Way Home", url: "https://en.wikipedia.org/wiki/Spider-Man:_No_Way_Home" }
+verified: true

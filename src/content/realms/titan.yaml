@@ -1,5 +1,9 @@
 name: Titan
 region: cosmos
 kind: world
-summary: In the comics a moon of Saturn colonised by the Eternals. It is where Thanos was born.
+summary: In the comics, a moon of Saturn and home to the Eternals family Thanos was born into.
 onScreen: "A ruined, distant planet in Avengers: Infinity War (2018)"
+sources:
+  - { label: "Wikipedia: Thanos", url: "https://en.wikipedia.org/wiki/Thanos" }
+  - { label: "Wikipedia: Thanos (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Thanos_(Marvel_Cinematic_Universe)" }
+verified: true

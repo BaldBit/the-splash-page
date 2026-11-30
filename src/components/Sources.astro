@@ -1,0 +1,83 @@
+---
+interface Props {
+  sources: { label: string; url: string }[];
+  verified: boolean;
+  /** compact: one inline line for small cards; full: a section for detail pages. */
+  compact?: boolean;
+}
+
+const { sources, verified, compact = false } = Astro.props;
+---
+
+{
+  compact ? (
+    sources.length === 0 ? (
+      !verified && <p class="compact">Not yet checked against a source.</p>
+    ) : (
+      <p class="compact">
+        {verified ? 'Checked against ' : 'Sources: '}
+        {sources.map((s, i) => (
+          <>
+            {i > 0 && ', '}
+            <a href={s.url}>{s.label.replace(/^Wikipedia: /, '')}</a>
+          </>
+        ))}
+      </p>
+    )
+  ) : (
+    <section class="sources" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Sources</h2>
+      <p class="status" data-verified={String(verified)}>
+        {verified
+          ? 'The facts on this page were checked against these sources.'
+          : 'Not yet checked: treat these facts as a draft.'}
+      </p>
+      {sources.length > 0 && (
+        <ul>
+          {sources.map((s) => (
+            <li>
+              <a href={s.url}>{s.label}</a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
+
+<style>
+  .sources {
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    font-size: 0.88rem;
+  }
+  .sources h2 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+  .status {
+    margin: 0 0 8px;
+    color: var(--text-muted);
+  }
+  .status[data-verified='true']::before {
+    content: '✓ ';
+    color: var(--mcu);
+    font-weight: 700;
+  }
+  ul {
+    margin: 0;
+    padding-left: 18px;
+    columns: 2 260px;
+  }
+  li {
+    break-inside: avoid;
+  }
+  .compact {
+    margin: 4px 0 0;
+    font-size: 0.75rem !important;
+    color: var(--text-muted);
+  }
+  .compact a {
+    color: inherit;
+  }
+</style>

@@ -1,6 +1,10 @@
 name: Sakaar
 region: cosmos
 kind: planet
-summary: A brutal gladiator world. In "Planet Hulk" (2006–07) the Hulk is exiled there and fights his way to its throne.
+summary: 'The setting of "Planet Hulk" (2006–07): Earth''s heroes send the Hulk away, and he conquers the planet where he lands.'
 onScreen: "Thor: Ragnarok (2017), with the Grandmaster running the arena"
 notable: [hulk]
+sources:
+  - { label: "Wikipedia: Planet Hulk", url: "https://en.wikipedia.org/wiki/Planet_Hulk" }
+  - { label: "Wikipedia: Thor: Ragnarok", url: "https://en.wikipedia.org/wiki/Thor:_Ragnarok" }
+verified: true

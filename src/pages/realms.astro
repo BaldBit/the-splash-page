@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { getFactions, getRealms } from '../lib/data';
 import { formatCoverDate } from '../lib/eras';
+import Sources from '../components/Sources.astro';
 
 const realms = await getRealms();
 const factions = await getFactions();
@@ -103,6 +104,7 @@ const nodes = REGIONS.flatMap((region, ri) => {
                           ))}
                         </p>
                       )}
+                      <Sources sources={r.data.sources} verified={r.data.verified} compact />
                     </article>
                   );
                 })}
@@ -147,6 +149,7 @@ const nodes = REGIONS.flatMap((region, ri) => {
                 </p>
               )}
               {f.data.onScreen && <p class="screen">{f.data.onScreen}</p>}
+              <Sources sources={f.data.sources} verified={f.data.verified} compact />
             </article>
           ))
         }

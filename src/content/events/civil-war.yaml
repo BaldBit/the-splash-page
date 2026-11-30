@@ -1,11 +1,11 @@
 title: Civil War
 start: "2006-07"
-end: "2007-01"
+end: "2007-02"
 issues: "Civil War #1–7"
 creators: [Mark Millar, Steve McNiven]
 summary: >
-  After a televised superhero fight in Stamford kills hundreds, the Superhuman Registration Act
-  requires heroes to unmask and work for the government. The hero community splits in two.
+  After a reality-TV superhero fight in Stamford, Connecticut ends in disaster, the Superhuman
+  Registration Act requires heroes to register with the government. The hero community splits in two.
 sides:
   - name: Pro-registration
     stance: hero
@@ -13,11 +13,18 @@ sides:
     note: Led by Tony Stark
   - name: Anti-registration
     stance: hero
-    members: [captain-america, black-panther, spider-man]
-    note: Spider-Man unmasks for Iron Man, then switches sides
+    members: [captain-america, spider-man]
+    note: Spider-Man unmasks in support of the act, then defects after seeing its prison
 outcome: >
-  Captain America surrenders to end the destruction, and soon after he is assassinated (Captain America #25, 2007).
+  Captain America is arrested and then assassinated by a brainwashed Sharon Carter, and Spider-Man's
+  secret identity is now public.
 mcu:
   title: "Captain America: Civil War"
   year: 2016
   note: The Sokovia Accords replace the Registration Act, and the conflict is much smaller. Black Panther and Spider-Man fight on Iron Man's side.
+sources:
+  - { label: "Wikipedia: Civil War (comics)", url: "https://en.wikipedia.org/wiki/Civil_War_(comics)" }
+  - { label: "Wikipedia: Captain America: Civil War", url: "https://en.wikipedia.org/wiki/Captain_America:_Civil_War" }
+  - { label: "Wikipedia: T'Challa (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/T'Challa_(Marvel_Cinematic_Universe)" }
+  - { label: "Wikipedia: Peter Parker (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Peter_Parker_(Marvel_Cinematic_Universe)" }
+verified: true

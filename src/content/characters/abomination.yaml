@@ -12,19 +12,20 @@ summary: >
   A Soviet spy who became a twisted, permanent version of the Hulk, and unlike Banner
   he can never turn back.
 origin: >
-  A Yugoslavian-born KGB agent who infiltrates Banner's base and exposes himself to more
-  gamma radiation than Banner ever received.
+  A KGB agent born in Zagreb, then part of Yugoslavia, infiltrates the New Mexico Air Force base
+  where Banner works, triggers Banner's change into the Hulk, and is transformed by the gamma
+  radiation himself.
 mcu:
   actor: Tim Roth
   debut: { title: "The Incredible Hulk", year: 2008 }
   deviations:
     - aspect: Background
-      comics: A KGB spy
-      mcu: A Russian-born British Royal Marines commando working for General Ross
+      comics: A KGB agent
+      mcu: A Russian-born officer in the British Royal Marines, on loan to General Ross
       kind: changed
     - aspect: Transformation
-      comics: Direct gamma exposure
-      mcu: Super-soldier serum plus a transfusion of Banner's blood
+      comics: Gamma radiation at Banner's base
+      mcu: Injected with experimental serums while hunting the Hulk for General Ross
       kind: changed
 images:
   actor:
@@ -34,3 +35,7 @@ images:
     license: "CC BY-SA 3.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
     source: "https://commons.wikimedia.org/wiki/File:Tim_Roth_by_Gage_Skidmore_2.jpg"
+sources:
+  - { label: "Wikipedia: Abomination (character)", url: "https://en.wikipedia.org/wiki/Abomination_(character)" }
+  - { label: "Wikipedia: The Incredible Hulk (film)", url: "https://en.wikipedia.org/wiki/The_Incredible_Hulk_(film)" }
+verified: true

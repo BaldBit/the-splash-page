@@ -23,3 +23,6 @@ images:
     license: "CC BY 2.0"
     licenseUrl: "https://creativecommons.org/licenses/by/2.0"
     source: "https://commons.wikimedia.org/wiki/File:Cosplay_of_Magneto_at_WonderCon_2012.jpg"
+sources:
+  - { label: "Wikipedia: Magneto (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Magneto_(Marvel_Comics)" }
+verified: true

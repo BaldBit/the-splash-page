@@ -12,8 +12,8 @@ summary: >
   The god of mischief, Thor's adopted brother. A schemer driven by jealousy, and in later
   stories a more complicated antihero.
 origin: >
-  The son of the frost giant king Laufey, adopted by Odin after a war. Raised alongside Thor,
-  he grows resentful of living in his brother's shadow.
+  A frost giant by birth (Loki Laufeyson) from Jotunheim, adopted into Odin's family and
+  raised alongside Thor, whose shadow he resents.
 mcu:
   actor: Tom Hiddleston
   debut: { title: "Thor", year: 2011 }
@@ -41,3 +41,7 @@ images:
     license: "CC BY-SA 4.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
     source: "https://commons.wikimedia.org/wiki/File:Tom_Hiddleston_at_the_2024_Toronto_International_Film_Festival_(cropped).jpg"
+sources:
+  - { label: "Wikipedia: Loki (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Loki_(Marvel_Comics)" }
+  - { label: "Wikipedia: Loki (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Loki_(Marvel_Cinematic_Universe)" }
+verified: true

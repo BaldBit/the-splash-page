@@ -4,12 +4,16 @@ kind: nemesis
 firstMeeting:
   title: "The X-Men #1"
   date: "1963-09"
-  summary: Magneto takes over a U.S. missile base, and Xavier sends his new X-Men to stop him.
+  summary: Magneto attacks Cape Citadel, a U.S. military base, and Xavier's students drive him off in their first mission.
 dynamic: Old friends with opposite answers to the same question. Can mutants live peacefully with humans, or must they rule to survive?
 keyBattles:
   - title: "The X-Men #4"
     date: "1964-03"
     summary: Magneto debuts the Brotherhood of Evil Mutants.
   - title: "Uncanny X-Men #150"
-    date: "1981-10"
-    summary: After nearly killing a young X-Man, Magneto remembers his own past and begins to change.
+    date: "1981-08"
+    summary: Magneto's past as a Holocaust survivor is revealed for the first time.
+sources:
+  - { label: "Wikipedia: Magneto (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Magneto_(Marvel_Comics)" }
+  - { label: "Wikipedia: Brotherhood of Mutants", url: "https://en.wikipedia.org/wiki/Brotherhood_of_Mutants" }
+verified: true

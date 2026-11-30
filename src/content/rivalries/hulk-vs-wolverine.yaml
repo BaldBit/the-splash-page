@@ -4,5 +4,9 @@ kind: rival
 firstMeeting:
   title: "The Incredible Hulk #181"
   date: "1974-11"
-  summary: The Canadian government sends a new agent, codenamed Wolverine, to stop the Hulk.
+  summary: Wolverine makes his full debut as an antagonist fighting the Hulk, after a cameo in the previous issue.
 dynamic: The unstoppable against the unkillable. Their fights are famous for having no clear winner.
+sources:
+  - { label: "Wikipedia: Wolverine (character)", url: "https://en.wikipedia.org/wiki/Wolverine_(character)" }
+  - { label: "Wikipedia: The Incredible Hulk (comic book)", url: "https://en.wikipedia.org/wiki/The_Incredible_Hulk_(comic_book)" }
+verified: true

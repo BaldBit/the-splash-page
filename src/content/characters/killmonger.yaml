@@ -9,11 +9,12 @@ teams: []
 powers: [Peak human conditioning, Military strategist, Expert combatant]
 powerGrid: { intelligence: 4, strength: 3, speed: 2, durability: 3, energy: 1, fighting: 5 }
 summary: >
-  A Wakandan exile who returns to overthrow T'Challa. He was the main villain of "Panther's Rage",
-  often called one of the first long-form comic book graphic novels.
+  A Wakandan raised abroad who returns to overthrow T'Challa. He is the main villain of
+  "Panther's Rage", the storyline that introduced him.
 origin: >
-  Born in Wakanda and exiled with his family after his father worked with Klaue, N'Jadaka grows
-  up in America nursing a hatred of the throne.
+  Born N'Jadaka in Wakanda. Raiders led by M'Demwe, a traitor working with Ulysses Klaue, kill
+  his parents, and M'Demwe takes the gifted boy out into the world, where he grows to resent
+  everything that happened to him.
 mcu:
   actor: Michael B. Jordan
   debut: { title: "Black Panther", year: 2018 }
@@ -23,7 +24,7 @@ mcu:
       mcu: T'Challa's cousin, son of T'Chaka's brother N'Jobu
       kind: invented
     - aspect: Upbringing
-      comics: Born in Wakanda, exiled as a child
+      comics: Born in Wakanda, taken abroad as a boy after his parents are killed
       mcu: Born and raised in Oakland, California
       kind: changed
 images:
@@ -34,3 +35,7 @@ images:
     license: "CC BY 2.0"
     licenseUrl: "https://creativecommons.org/licenses/by/2.0"
     source: "https://commons.wikimedia.org/wiki/File:2018-05-12-_Cannes-L%27acteur_Michael_B._Jordan-2721_(42075892224).jpg"
+sources:
+  - { label: "Wikipedia: Erik Killmonger", url: "https://en.wikipedia.org/wiki/Erik_Killmonger" }
+  - { label: "Wikipedia: Black Panther (film)", url: "https://en.wikipedia.org/wiki/Black_Panther_(film)" }
+verified: true

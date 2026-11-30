@@ -12,8 +12,8 @@ summary: >
   A brilliant, arrogant scientist and one of Spider-Man's oldest and most dangerous enemies.
   For a while, he even took over Peter Parker's body.
 origin: >
-  A lab accident with radiation fuses Octavius's harness of mechanical arms to his body and
-  damages his mind, turning a respected scientist into a criminal.
+  An atomic physicist who built a harness of mechanical arms for his research. A laboratory
+  accident fuses the harness permanently to his body, and he turns to a life of crime.
 mcu:
   actor: Alfred Molina
   debut: { title: "Spider-Man: No Way Home", year: 2021 }
@@ -22,10 +22,6 @@ mcu:
       comics: Peter's own world
       mcu: Pulled from the earlier Sam Raimi film universe (Spider-Man 2, 2004)
       kind: changed
-    - aspect: Ending
-      comics: Remains a villain for decades
-      mcu: Peter repairs his inhibitor chip and Octavius helps him fight the other villains
-      kind: invented
 images:
   portrait:
     src: ../../assets/characters/doctor-octopus-portrait.jpg
@@ -41,3 +37,8 @@ images:
     license: "CC BY 2.0"
     licenseUrl: "https://creativecommons.org/licenses/by/2.0"
     source: "https://commons.wikimedia.org/wiki/File:Alfred_Molina.jpg"
+sources:
+  - { label: "Wikipedia: Doctor Octopus", url: "https://en.wikipedia.org/wiki/Doctor_Octopus" }
+  - { label: "Wikipedia: The Superior Spider-Man", url: "https://en.wikipedia.org/wiki/The_Superior_Spider-Man" }
+  - { label: "Wikipedia: Otto Octavius (film character)", url: "https://en.wikipedia.org/wiki/Otto_Octavius_(film_character)" }
+verified: true

@@ -24,7 +24,7 @@ mcu:
       kind: changed
     - aspect: Smart Hulk
       comics: The "Professor Hulk" merged personality from the 1990s
-      mcu: "Banner merges with the Hulk off-screen before Avengers: Endgame (2019)"
+      mcu: "By Avengers: Endgame (2019), Banner has merged his intelligence with the Hulk's strength"
       kind: changed
 images:
   portrait:
@@ -41,3 +41,8 @@ images:
     license: "CC BY-SA 2.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
     source: "https://commons.wikimedia.org/wiki/File:Mark_Ruffalo_(36201774756)_(cropped).jpg"
+sources:
+  - { label: "Wikipedia: Hulk", url: "https://en.wikipedia.org/wiki/Hulk" }
+  - { label: "Wikipedia: Bruce Banner (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Bruce_Banner_(Marvel_Cinematic_Universe)" }
+  - { label: "Wikipedia: Avengers: Endgame", url: "https://en.wikipedia.org/wiki/Avengers:_Endgame" }
+verified: true

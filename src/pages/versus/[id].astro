@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PowerChart from '../../components/PowerChart.astro';
 import CharacterPhoto from '../../components/CharacterPhoto.astro';
 import DeviationSplit from '../../components/DeviationSplit.astro';
+import Sources from '../../components/Sources.astro';
 import { decimalYear, getRivalries, type Rivalry } from '../../lib/data';
 import { formatCoverDate } from '../../lib/eras';
 
@@ -128,6 +129,8 @@ const sides = [
           .map(({ c }) => <DeviationSplit heading={c.data.name} deviations={c.data.mcu!.deviations} />)
       }
     </section>
+
+    <Sources sources={data.sources} verified={data.verified} />
   </article>
 </Base>
 

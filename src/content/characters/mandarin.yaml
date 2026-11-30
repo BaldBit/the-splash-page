@@ -12,8 +12,8 @@ summary: >
   Iron Man's archenemy: a would-be conqueror whose ten rings, each with a different power,
   come from a crashed alien starship.
 origin: >
-  A disinherited nobleman discovers a crashed Makluan spacecraft, masters its technology and
-  takes ten rings from it, using them to build an empire.
+  Born in China to a wealthy father and an aristocratic English mother who both die young, he
+  finds the starship of a long-dead Makluan, masters its science and takes its ten rings.
 mcu:
   actor: Tony Leung (Wenwu)
   debut: { title: "Shang-Chi and the Legend of the Ten Rings", year: 2021 }
@@ -27,7 +27,7 @@ mcu:
       mcu: Mystical arm bands of unknown origin
       kind: changed
     - aspect: Family
-      comics: Not Shang-Chi's father (that was originally a different villain)
+      comics: Not Shang-Chi's father; that role belongs to Zheng Zu (originally Fu Manchu)
       mcu: Wenwu is Shang-Chi's father, merging two comics roles
       kind: merged
 images:
@@ -38,3 +38,9 @@ images:
     license: "CC BY 3.0"
     licenseUrl: "https://creativecommons.org/licenses/by/3.0"
     source: "https://commons.wikimedia.org/wiki/File:Tony_Leung_Chiu_Wai_(Berlin_Film_Festival_2013)_2_(cropped).jpg"
+sources:
+  - { label: "Wikipedia: Mandarin (character)", url: "https://en.wikipedia.org/wiki/Mandarin_(character)" }
+  - { label: "Wikipedia: Wenwu", url: "https://en.wikipedia.org/wiki/Wenwu" }
+  - { label: "Wikipedia: Shang-Chi", url: "https://en.wikipedia.org/wiki/Shang-Chi" }
+  - { label: "Wikipedia: Iron Man 3", url: "https://en.wikipedia.org/wiki/Iron_Man_3" }
+verified: true

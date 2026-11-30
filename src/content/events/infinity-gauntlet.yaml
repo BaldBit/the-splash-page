@@ -14,14 +14,18 @@ sides:
   - name: The surviving heroes
     stance: hero
     members: [captain-america, iron-man, thor, hulk, spider-man, wolverine, silver-surfer]
-    note: A distraction while Adam Warlock plans the real attack
   - name: Cosmic beings
     stance: neutral
     members: [galactus]
-    note: Universe-level entities who join the fight and are also defeated
 outcome: >
-  Nebula seizes the Gauntlet, then Adam Warlock takes it from her and reverses the deaths.
+  Nebula and Adam Warlock undo Thanos's slaughter, and Warlock later turns the Titan to stone.
 mcu:
   title: "Avengers: Infinity War and Avengers: Endgame"
   year: 2018
   note: The snap ends Infinity War (2018). Endgame (2019) undoes it five years later through time travel, and Iron Man's own snap defeats Thanos.
+sources:
+  - { label: "Wikipedia: The Infinity Gauntlet", url: "https://en.wikipedia.org/wiki/The_Infinity_Gauntlet" }
+  - { label: "Wikipedia: Thanos", url: "https://en.wikipedia.org/wiki/Thanos" }
+  - { label: "Wikipedia: Thanos (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Thanos_(Marvel_Cinematic_Universe)" }
+  - { label: "Wikipedia: Avengers: Endgame", url: "https://en.wikipedia.org/wiki/Avengers:_Endgame" }
+verified: true

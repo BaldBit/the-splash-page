@@ -12,15 +12,15 @@ summary: >
   King of Wakanda, a hidden African nation that is the most technologically advanced on Earth.
   He is mainstream comics' first Black superhero.
 origin: >
-  After his father T'Chaka is killed by the thief Ulysses Klaue, T'Challa earns the mantle of
-  the Black Panther through ritual combat and the heart-shaped herb.
+  After the invader Ulysses Klaue murders his father T'Chaka, T'Challa inherits the title of
+  Black Panther, gaining enhanced abilities from the ritual of the heart-shaped herb.
 mcu:
   actor: Chadwick Boseman
   debut: { title: "Captain America: Civil War", year: 2016 }
   deviations:
     - aspect: Father's death
       comics: Killed by Ulysses Klaue
-      mcu: Killed in a bombing at the UN in Vienna, framed on Bucky Barnes
+      mcu: Killed by a bomb at a UN conference in Vienna, framed on Bucky Barnes
       kind: changed
     - aspect: Successor
       comics: Shuri takes the mantle in 2009 while T'Challa lives
@@ -41,3 +41,7 @@ images:
     license: "CC BY-SA 2.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
     source: "https://commons.wikimedia.org/wiki/File:Chadwick_Boseman_(28017825484)_(cropped_2).jpg"
+sources:
+  - { label: "Wikipedia: Black Panther (character)", url: "https://en.wikipedia.org/wiki/Black_Panther_(character)" }
+  - { label: "Wikipedia: T'Challa (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/T'Challa_(Marvel_Cinematic_Universe)" }
+verified: true

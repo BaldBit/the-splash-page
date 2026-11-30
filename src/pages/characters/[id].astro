@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import PowerChart from '../../components/PowerChart.astro';
 import CharacterPhoto from '../../components/CharacterPhoto.astro';
 import DeviationSplit from '../../components/DeviationSplit.astro';
+import Sources from '../../components/Sources.astro';
 import { eraOf, formatCoverDate } from '../../lib/eras';
 import { CLUSTERS } from '../../lib/clusters';
 import { getEventsFor, getRivalries, opponent } from '../../lib/data';
@@ -163,6 +164,8 @@ const isVillain = data.alignment === 'villain';
         </section>
       )
     }
+
+    <Sources sources={data.sources} verified={data.verified} />
   </article>
 </Base>
 

@@ -4,8 +4,12 @@ kind: nemesis
 firstMeeting:
   title: "Tales to Astonish #90"
   date: "1967-04"
-  summary: Blonsky turns himself into the Abomination and immediately challenges the Hulk.
+  summary: Blonsky is transformed by gamma radiation at Banner's base and becomes the Abomination.
 dynamic: The Hulk faces a version of himself with Banner's power and none of his conscience.
 mcu:
   firstClash: { title: "The Incredible Hulk", year: 2008 }
   summary: The two fight through Harlem, and the Hulk nearly strangles Blonsky with a chain.
+sources:
+  - { label: "Wikipedia: Abomination (character)", url: "https://en.wikipedia.org/wiki/Abomination_(character)" }
+  - { label: "Wikipedia: The Incredible Hulk (film)", url: "https://en.wikipedia.org/wiki/The_Incredible_Hulk_(film)" }
+verified: true

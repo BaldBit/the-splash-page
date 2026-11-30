@@ -4,4 +4,8 @@ firstAppearance: { title: "The X-Men #1", date: "1963-09" }
 leader: professor-x
 base: earth
 summary: Mutant students of Charles Xavier, protecting a world that fears them. Their stories became a long-running metaphor for prejudice.
-onScreen: "Mostly in Fox's films (2000–2020), outside the MCU; the MCU is only beginning to introduce mutants."
+onScreen: "Mostly in 20th Century Fox's X-Men films, outside the MCU."
+sources:
+  - { label: "Wikipedia: X-Men", url: "https://en.wikipedia.org/wiki/X-Men" }
+  - { label: "Wikipedia: Professor X", url: "https://en.wikipedia.org/wiki/Professor_X" }
+verified: true

@@ -3,4 +3,8 @@ alignment: villain
 firstAppearance: { title: "Strange Tales #135", date: "1965-08" }
 leader: red-skull
 summary: '"Cut off one head, two more shall take its place." A secret organisation bent on world domination, opposed by S.H.I.E.L.D.'
-onScreen: "Revealed to have infiltrated S.H.I.E.L.D. in Captain America: The Winter Soldier (2014)."
+onScreen: "Led by the Red Skull in Captain America: The First Avenger (2011)."
+sources:
+  - { label: "Wikipedia: Hydra (comics)", url: "https://en.wikipedia.org/wiki/Hydra_(comics)" }
+  - { label: "Wikipedia: Captain America: The First Avenger", url: "https://en.wikipedia.org/wiki/Captain_America:_The_First_Avenger" }
+verified: true

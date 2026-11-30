@@ -31,12 +31,25 @@ const powerGrid = z.object({
   fighting: rating,
 });
 
-/** Set to true once each fact in the entry has been checked against a source. */
-const verified = z.boolean().default(false);
+/**
+ * Provenance shared by every factual entry. `verified` means each fact in the entry was checked
+ * against the listed sources, so a verified entry must cite at least one.
+ */
+const sourced = <T extends z.ZodRawShape>(shape: T) =>
+  z
+    .object({
+      ...shape,
+      sources: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
+      verified: z.boolean().default(false),
+    })
+    .refine((d) => !d.verified || (d.sources?.length ?? 0) > 0, {
+      message: 'A verified entry must list at least one source',
+      path: ['sources'],
+    });
 
 const realms = defineCollection({
   loader: yaml('realms'),
-  schema: z.object({
+  schema: sourced({
     name: z.string(),
     /** Ring on the realms map, from the centre outwards. */
     region: z.enum(['earth', 'nine-realms', 'cosmos', 'beyond']),
@@ -45,13 +58,12 @@ const realms = defineCollection({
     onScreen: z.string().optional(),
     /** Characters tied to the place who are not natives (natives come from character.home). */
     notable: z.array(reference('characters')).default([]),
-    verified,
   }),
 });
 
 const factions = defineCollection({
   loader: yaml('factions'),
-  schema: z.object({
+  schema: sourced({
     name: z.string(),
     alignment: z.enum(['hero', 'villain', 'neutral']),
     firstAppearance: issue.optional(),
@@ -59,7 +71,6 @@ const factions = defineCollection({
     base: reference('realms').optional(),
     summary: z.string(),
     onScreen: z.string().optional(),
-    verified,
   }),
 });
 
@@ -76,7 +87,7 @@ const photo = (image: SchemaContext['image']) =>
 
 const characters = defineCollection({
   loader: yaml('characters'),
-  schema: ({ image }) => z.object({
+  schema: ({ image }) => sourced({
     name: z.string(),
     realName: z.string(),
     alignment: z.enum(['hero', 'villain', 'antihero']),
@@ -99,13 +110,12 @@ const characters = defineCollection({
       .optional(),
     /** portrait: the character (cosplay); actor: the MCU performer. */
     images: z.object({ portrait: photo(image).optional(), actor: photo(image).optional() }).default({}),
-    verified,
   }),
 });
 
 const rivalries = defineCollection({
   loader: yaml('rivalries'),
-  schema: z.object({
+  schema: sourced({
     a: reference('characters'),
     b: reference('characters'),
     kind: z.enum(['nemesis', 'rival']),
@@ -113,13 +123,12 @@ const rivalries = defineCollection({
     dynamic: z.string(),
     keyBattles: z.array(issue.extend({ summary: z.string() })).default([]),
     mcu: z.object({ firstClash: screenAppearance, summary: z.string() }).optional(),
-    verified,
   }),
 });
 
 const events = defineCollection({
   loader: yaml('events'),
-  schema: z.object({
+  schema: sourced({
     title: z.string(),
     start: coverDate,
     end: coverDate,
@@ -138,7 +147,6 @@ const events = defineCollection({
       .min(1),
     outcome: z.string(),
     mcu: z.object({ title: z.string(), year: z.number().int().optional(), note: z.string() }).optional(),
-    verified,
   }),
 });
 

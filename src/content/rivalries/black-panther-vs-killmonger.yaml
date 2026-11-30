@@ -4,12 +4,16 @@ kind: nemesis
 firstMeeting:
   title: "Jungle Action #6"
   date: "1973-09"
-  summary: Killmonger leads an uprising against T'Challa in the "Panther's Rage" storyline and nearly kills him.
+  summary: Killmonger debuts in the first chapter of "Panther's Rage", the storyline built around his challenge to T'Challa.
 dynamic: A fight over what Wakanda owes the world, and who has the right to rule it.
 mcu:
   firstClash: { title: "Black Panther", year: 2018 }
   summary: Killmonger beats T'Challa in ritual combat for the throne. T'Challa returns and defeats him.
 keyBattles:
   - title: "Jungle Action #17"
-    date: "1975-11"
-    summary: The final chapter of "Panther's Rage" ends with Killmonger's defeat.
+    date: "1975-09"
+    summary: Killmonger is killed at the end of "Panther's Rage". He later returns.
+sources:
+  - { label: "Wikipedia: Erik Killmonger", url: "https://en.wikipedia.org/wiki/Erik_Killmonger" }
+  - { label: "Wikipedia: Black Panther (film)", url: "https://en.wikipedia.org/wiki/Black_Panther_(film)" }
+verified: true

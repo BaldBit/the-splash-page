@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import { getEvents, type ResolvedEvent } from '../../lib/data';
 import { formatCoverDate } from '../../lib/eras';
 import CharacterPhoto from '../../components/CharacterPhoto.astro';
+import Sources from '../../components/Sources.astro';
 
 export const getStaticPaths = (async () => {
   const events = await getEvents();
@@ -70,6 +71,8 @@ const { data, sides } = Astro.props.event;
         </section>
       )
     }
+
+    <Sources sources={data.sources} verified={data.verified} />
   </article>
 </Base>
 

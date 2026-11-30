@@ -4,7 +4,7 @@ alignment: villain
 cluster: avengers
 home: earth
 firstAppearance: { title: "Captain America Comics #1", date: "1941-03" }
-creators: [Joe Simon, Jack Kirby]
+creators: [France Herron, Joe Simon, Jack Kirby]
 teams: [hydra]
 powers: [Master strategist, Expert combatant, Access to advanced weaponry]
 powerGrid: { intelligence: 3, strength: 2, speed: 2, durability: 2, energy: 1, fighting: 4 }
@@ -12,16 +12,16 @@ summary: >
   Captain America's mirror image: a Nazi who embodies everything Steve Rogers stands against
   and keeps returning, decade after decade, to try again.
 origin: >
-  The first Red Skull in 1941 was an impostor; the definitive Johann Shmidt was established later,
-  a bellboy whom Hitler personally trained as the face of Nazi terror.
+  The 1941 Red Skull was George Maxon. The definitive Red Skull, Johann Shmidt, came later: a
+  former hotel bellhop who became Adolf Hitler's protégé during World War II.
 mcu:
   actor: Hugo Weaving
   debut: { title: "Captain America: The First Avenger", year: 2011 }
   deviations:
-    - aspect: Allegiance
-      comics: A Nazi officer
-      mcu: Head of HYDRA, which breaks away from the Nazis
-      kind: changed
+    - aspect: HYDRA
+      comics: A Nazi agent; HYDRA is a separate organisation, introduced in 1965
+      mcu: A Nazi general who leads HYDRA, which began as the Nazis' deep-science division
+      kind: merged
     - aspect: Later role
       comics: Recurring villain in modern-day stories
       mcu: "Becomes the guide to the Soul Stone on Vormir (Avengers: Infinity War, 2018)"
@@ -41,3 +41,8 @@ images:
     license: "CC BY-SA 2.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
     source: "https://commons.wikimedia.org/wiki/File:Hugo_Weaving_(8957650533).jpg"
+sources:
+  - { label: "Wikipedia: Red Skull", url: "https://en.wikipedia.org/wiki/Red_Skull" }
+  - { label: "Wikipedia: Captain America: The First Avenger", url: "https://en.wikipedia.org/wiki/Captain_America:_The_First_Avenger" }
+  - { label: "Wikipedia: Hydra (comics)", url: "https://en.wikipedia.org/wiki/Hydra_(comics)" }
+verified: true

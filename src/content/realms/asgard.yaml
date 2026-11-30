@@ -2,4 +2,9 @@ name: Asgard
 region: nine-realms
 kind: realm
 summary: Home of the Norse gods, ruled by Odin. It is one of the Nine Realms connected by the world tree Yggdrasil and linked to Earth by the Bifrost.
-onScreen: "Destroyed in Thor: Ragnarok (2017); its people resettle in New Asgard, Norway."
+onScreen: "Destroyed in Thor: Ragnarok (2017)."
+sources:
+  - { label: "Wikipedia: Asgard (comics)", url: "https://en.wikipedia.org/wiki/Asgard_(comics)" }
+  - { label: "Wikipedia: Thor (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Thor_(Marvel_Comics)" }
+  - { label: "Wikipedia: Thor (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Thor_(Marvel_Cinematic_Universe)" }
+verified: true

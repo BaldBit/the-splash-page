@@ -1,5 +1,9 @@
 name: Jotunheim
 region: nine-realms
 kind: realm
-summary: Realm of the frost giants and birthplace of Loki, who was taken from it as a baby by Odin.
+summary: Realm of the frost giants (Jötunn) and Loki's homeworld.
 onScreen: "Thor (2011)"
+sources:
+  - { label: "Wikipedia: Loki (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Loki_(Marvel_Comics)" }
+  - { label: "Wikipedia: Thor (film)", url: "https://en.wikipedia.org/wiki/Thor_(film)" }
+verified: true

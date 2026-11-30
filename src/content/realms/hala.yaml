@@ -1,5 +1,9 @@
 name: Hala
 region: cosmos
 kind: planet
-summary: Capital world of the militaristic Kree Empire, fought for decades against the shape-shifting Skrulls.
+summary: Homeworld of the Kree, whose war with the shape-shifting Skrulls ran through The Avengers in 1971.
 onScreen: "Captain Marvel (2019)"
+sources:
+  - { label: "Wikipedia: Kree", url: "https://en.wikipedia.org/wiki/Kree" }
+  - { label: "Wikipedia: Captain Marvel (film)", url: "https://en.wikipedia.org/wiki/Captain_Marvel_(film)" }
+verified: true

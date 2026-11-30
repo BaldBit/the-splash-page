@@ -2,4 +2,8 @@ name: Heralds of Galactus
 alignment: neutral
 firstAppearance: { title: "Fantastic Four #48", date: "1966-03" }
 leader: galactus
-summary: Beings given the Power Cosmic to find planets for Galactus to consume. The Silver Surfer was the first.
+summary: Beings given a share of Galactus's power to find planets for him to consume. The Silver Surfer, the first, debuted with Galactus in 1966.
+sources:
+  - { label: "Wikipedia: Silver Surfer", url: "https://en.wikipedia.org/wiki/Silver_Surfer" }
+  - { label: "Wikipedia: Galactus", url: "https://en.wikipedia.org/wiki/Galactus" }
+verified: true

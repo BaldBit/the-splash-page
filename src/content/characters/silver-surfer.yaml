@@ -12,8 +12,9 @@ summary: >
   A noble alien who traded his freedom to save his world, and became one of Marvel's great
   tragic, philosophical heroes.
 origin: >
-  When Galactus comes to devour Zenn-La, Norrin Radd offers to serve as his herald, finding
-  other worlds for him to consume. Kirby added the character to the Galactus story on his own.
+  Norrin Radd, a young astronomer, saves his homeworld Zenn-La from Galactus by serving as his
+  herald and finding other worlds for him to consume. Jack Kirby conceived the character,
+  drawing "a man from outer space" on a surfboard.
 mcu:
   actor: Julia Garner
   debut: { title: "The Fantastic Four: First Steps", year: 2025 }
@@ -37,3 +38,7 @@ images:
     license: "CC BY-SA 2.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
     source: "https://commons.wikimedia.org/wiki/File:Julia_Garner_(2018).jpg"
+sources:
+  - { label: "Wikipedia: Silver Surfer", url: "https://en.wikipedia.org/wiki/Silver_Surfer" }
+  - { label: "Wikipedia: The Fantastic Four: First Steps", url: "https://en.wikipedia.org/wiki/The_Fantastic_Four:_First_Steps" }
+verified: true

@@ -12,14 +12,15 @@ summary: >
   The Mad Titan: a nihilist warlord obsessed with death, who becomes the universe's greatest
   threat when he gathers the Infinity Gems.
 origin: >
-  Born on Saturn's moon Titan with a deformity that horrifies his people, Thanos falls in love
-  with Death herself and devotes his life to winning her favour through slaughter.
+  Born on Saturn's moon Titan to a family of Eternals, Thanos carries the Deviant gene and looks
+  so unlike his kin that his mother tries to kill him. He later devotes himself to wooing
+  Mistress Death, the living embodiment of death.
 mcu:
   actor: Josh Brolin (Damion Poitier in the 2012 cameo)
   debut: { title: "The Avengers", year: 2012 }
   deviations:
     - aspect: Motive
-      comics: Wins the love of the cosmic entity Death
+      comics: Woos Mistress Death, the cosmic embodiment of death
       mcu: Halves all life so the remaining half has enough resources
       kind: changed
     - aspect: Gamora
@@ -45,3 +46,7 @@ images:
     license: "CC BY-SA 2.0"
     licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
     source: "https://commons.wikimedia.org/wiki/File:Josh_Brolin_SDCC_2014.jpg"
+sources:
+  - { label: "Wikipedia: Thanos", url: "https://en.wikipedia.org/wiki/Thanos" }
+  - { label: "Wikipedia: Thanos (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Thanos_(Marvel_Cinematic_Universe)" }
+verified: true

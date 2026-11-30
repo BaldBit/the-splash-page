@@ -29,3 +29,7 @@ images:
     license: "CC BY 2.0"
     licenseUrl: "https://creativecommons.org/licenses/by/2.0"
     source: "https://commons.wikimedia.org/wiki/File:Galactus_Cosplay_@_DragonCon_%2713.jpg"
+sources:
+  - { label: "Wikipedia: Galactus", url: "https://en.wikipedia.org/wiki/Galactus" }
+  - { label: "Wikipedia: The Fantastic Four: First Steps", url: "https://en.wikipedia.org/wiki/The_Fantastic_Four:_First_Steps" }
+verified: true
