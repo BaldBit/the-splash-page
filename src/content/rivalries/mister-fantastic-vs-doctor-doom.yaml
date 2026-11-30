@@ -1,0 +1,17 @@
+a: mister-fantastic
+b: doctor-doom
+kind: nemesis
+firstMeeting:
+  title: "Fantastic Four #5"
+  date: "1962-07"
+  summary: Doctor Doom debuts, introduced as the team's most frequent nemesis.
+dynamic: College rivals. Doom blames Reed for the lab accident that scarred him and is driven to prove he is the smarter man.
+keyBattles:
+  - title: "Marvel Super Heroes Secret Wars"
+    date: "1984-05"
+    summary: On Battleworld, Doom leads the villains against the heroes and steals the Beyonder's power.
+sources:
+  - { label: "Wikipedia: Doctor Doom", url: "https://en.wikipedia.org/wiki/Doctor_Doom" }
+  - { label: "Wikipedia: Fantastic Four (comic book)", url: "https://en.wikipedia.org/wiki/Fantastic_Four_(comic_book)" }
+  - { label: "Wikipedia: Secret Wars", url: "https://en.wikipedia.org/wiki/Secret_Wars" }
+verified: true

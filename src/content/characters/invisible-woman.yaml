@@ -1,0 +1,49 @@
+name: Invisible Woman
+realName: Susan "Sue" Storm-Richards
+alignment: hero
+cluster: fantastic-four
+home: earth
+firstAppearance: { title: "Fantastic Four #1", date: "1961-11" }
+creators: [Stan Lee, Jack Kirby]
+teams: [fantastic-four]
+powers: [Invisibility, Invisible force fields, Psychokinetic control of objects]
+powerGrid: { intelligence: 3, strength: 2, speed: 3, durability: 6, energy: 5, fighting: 3 }
+summary: >
+  A founding member of the Fantastic Four who can turn herself and other things invisible and
+  project invisible force fields. She is married to Reed Richards.
+origin: >
+  One of the four crew members on Reed's unauthorised rocket flight, Sue gains her powers from
+  the cosmic rays. She and Reed later have two children, Franklin and Valeria.
+mcu:
+  actor: Vanessa Kirby
+  debut: { title: "The Fantastic Four: First Steps", year: 2025 }
+  deviations:
+    - aspect: Franklin's birth
+      comics: Franklin is Sue and Reed's son
+      mcu: Sue gives birth to Franklin in space while the team flees the Silver Surfer
+      kind: changed
+    - aspect: Defeating Galactus
+      comics: Reed threatens Galactus with the Ultimate Nullifier
+      mcu: Sue uses all her power to push Galactus towards a portal
+      kind: changed
+images:
+  portrait:
+    src: ../../assets/characters/invisible-woman-portrait.jpg
+    alt: "A cosplayer dressed as Invisible Woman at a fan convention"
+    credit: "greyloch"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Cosplay_Invisible_Woman_Dracon_Con_2013.jpg"
+  actor:
+    src: ../../assets/characters/invisible-woman-actor.jpg
+    alt: "Vanessa Kirby, who plays Invisible Woman in the MCU"
+    credit: "Hugo Coucke"
+    license: "CC BY 3.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/3.0"
+    source: "https://commons.wikimedia.org/wiki/File:Vanessa_Kirby_in_Paris,_2018.png"
+sources:
+  - { label: "Wikipedia: Invisible Woman", url: "https://en.wikipedia.org/wiki/Invisible_Woman" }
+  - { label: "Wikipedia: Fantastic Four", url: "https://en.wikipedia.org/wiki/Fantastic_Four" }
+  - { label: "Wikipedia: The Galactus Trilogy", url: "https://en.wikipedia.org/wiki/The_Galactus_Trilogy" }
+  - { label: "Wikipedia: The Fantastic Four: First Steps", url: "https://en.wikipedia.org/wiki/The_Fantastic_Four:_First_Steps" }
+verified: true

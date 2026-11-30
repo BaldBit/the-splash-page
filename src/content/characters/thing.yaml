@@ -1,0 +1,39 @@
+name: The Thing
+realName: Ben Grimm
+alignment: hero
+cluster: fantastic-four
+home: earth
+firstAppearance: { title: "Fantastic Four #1", date: "1961-11" }
+creators: [Stan Lee, Jack Kirby]
+teams: [fantastic-four]
+powers: [Superhuman strength, Superhuman stamina and durability, Rock-like hide]
+powerGrid: { intelligence: 3, strength: 6, speed: 2, durability: 6, energy: 1, fighting: 4 }
+summary: >
+  The Fantastic Four's rock-skinned powerhouse, known for his sense of humour and his battle cry,
+  "It's clobberin' time!". Kirby based much of his personality on his own background.
+origin: >
+  A World War II Marine test pilot, Ben flies Reed's experimental rocket. The cosmic rays give him
+  his rocky hide and superhuman strength.
+mcu:
+  actor: Ebon Moss-Bachrach
+  debut: { title: "The Fantastic Four: First Steps", year: 2025 }
+images:
+  portrait:
+    src: ../../assets/characters/thing-portrait.jpg
+    alt: "Cosplayers dressed as the Fantastic Four, including the Thing, at a fan convention"
+    credit: "Carter McKendry from New York, NY, United States"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:NYCC_2016_-_Fantastic_Four_(30109524962).jpg"
+  actor:
+    src: ../../assets/characters/thing-actor.jpg
+    alt: "Ebon Moss-Bachrach, who plays The Thing in the MCU"
+    credit: "Gage Skidmore"
+    license: "CC BY-SA 3.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+    source: "https://commons.wikimedia.org/wiki/File:Ebon_Moss-Bachrach_by_Gage_Skidmore.jpg"
+sources:
+  - { label: "Wikipedia: Thing (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Thing_(Marvel_Comics)" }
+  - { label: "Wikipedia: Fantastic Four", url: "https://en.wikipedia.org/wiki/Fantastic_Four" }
+  - { label: "Wikipedia: The Fantastic Four: First Steps", url: "https://en.wikipedia.org/wiki/The_Fantastic_Four:_First_Steps" }
+verified: true

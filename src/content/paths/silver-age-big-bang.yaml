@@ -1,8 +1,9 @@
 title: "Start here: the Marvel big bang"
 audience: Anyone who has seen the movies and wants to know where it all began
-summary: Between 1961 and 1966 a small team created nearly every hero the MCU is built on. Follow that burst in order.
+summary: Between 1961 and 1966 a small team created nearly every hero the MCU is built on. Follow that burst in order, starting with the comic that began it.
 order: 1
 steps:
+  - { type: factions, id: fantastic-four, note: "November 1961: Lee and Kirby's first superhero team, and the start of the Marvel Age." }
   - { type: characters, id: captain-america, note: "Created in 1941 and brought back in 1964. He is the bridge between the Golden and Silver Ages." }
   - { type: characters, id: hulk, note: "1962: a monster as the hero. Marvel's flawed-hero formula starts here." }
   - { type: characters, id: spider-man, note: "1962: a teenage hero with ordinary money and family problems." }
@@ -10,3 +11,4 @@ steps:
   - { type: factions, id: avengers, note: "The team forms in 1963, almost fifty years before the film." }
   - { type: characters, id: iron-man, note: "A Cold War story the MCU moved to Afghanistan." }
   - { type: characters, id: black-panther, note: "1966: Wakanda arrives in the pages of Fantastic Four." }
+  - { type: rivalries, id: mister-fantastic-vs-doctor-doom, note: "The Fantastic Four's most frequent nemesis, introduced in 1962." }

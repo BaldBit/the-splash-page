@@ -1,0 +1,9 @@
+name: Latveria
+region: earth
+kind: nation
+summary: A small, isolated European country ringed by the Carpathian Mountains and ruled by Doctor Doom. It was first shown in Fantastic Four Annual #2 (1964).
+onScreen: "Doom rules Latveria on Earth-828 in the MCU."
+sources:
+  - { label: "Wikipedia: Latveria", url: "https://en.wikipedia.org/wiki/Latveria" }
+  - { label: "Wikipedia: Victor von Doom (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Victor_von_Doom_(Marvel_Cinematic_Universe)" }
+verified: true

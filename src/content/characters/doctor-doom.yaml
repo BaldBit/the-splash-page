@@ -1,0 +1,50 @@
+name: Doctor Doom
+realName: Victor von Doom
+alignment: villain
+cluster: fantastic-four
+home: latveria
+firstAppearance: { title: "Fantastic Four #5", date: "1962-07" }
+creators: [Stan Lee, Jack Kirby]
+teams: []
+powers: [Genius intellect, Sorcery, Magically forged powered armor, Ruler of Latveria]
+powerGrid: { intelligence: 6, strength: 4, speed: 5, durability: 6, energy: 6, fighting: 4 }
+summary: >
+  Monarch of Latveria and master of both science and sorcery, Doom wants to bring order to the
+  world by ruling it, and to prove he is smarter than Reed Richards.
+origin: >
+  Born to a Latverian healer and a Romani witch, Victor wins a scholarship to Empire State
+  University, where he meets his future rival Reed Richards. Scarred in a laboratory accident he
+  blames on Reed, he hides his face behind a metal mask.
+mcu:
+  actor: Robert Downey Jr.
+  debut: { title: "The Fantastic Four: First Steps", year: 2025 }
+  deviations:
+    - aspect: Screen debut
+      comics: Introduced as the Fantastic Four's most frequent nemesis
+      mcu: "An uncredited mid-credits cameo with his face unseen, ahead of a starring role in Avengers: Doomsday (2026)"
+      kind: changed
+    - aspect: Casting
+      comics: No connection to Tony Stark
+      mcu: Played by Robert Downey Jr., the MCU's former Iron Man
+      kind: invented
+images:
+  portrait:
+    src: ../../assets/characters/doctor-doom-portrait.jpg
+    alt: "A cosplayer dressed as Doctor Doom at a fan convention"
+    credit: "Super Festivals from Ft. Lauderdale, USA"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Cosplay_of_Doctor_Doom_at_Florida_Supercon_2013_(9359723545).jpg"
+  actor:
+    src: ../../assets/characters/iron-man-actor.jpg
+    alt: "Robert Downey Jr., who plays Doctor Doom in the MCU"
+    credit: "Gage Skidmore"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Robert_Downey_Jr_2014_Comic_Con_(cropped).jpg"
+sources:
+  - { label: "Wikipedia: Doctor Doom", url: "https://en.wikipedia.org/wiki/Doctor_Doom" }
+  - { label: "Wikipedia: Fantastic Four (comic book)", url: "https://en.wikipedia.org/wiki/Fantastic_Four_(comic_book)" }
+  - { label: "Wikipedia: The Fantastic Four: First Steps", url: "https://en.wikipedia.org/wiki/The_Fantastic_Four:_First_Steps" }
+  - { label: "Wikipedia: Avengers: Doomsday", url: "https://en.wikipedia.org/wiki/Avengers:_Doomsday" }
+verified: true

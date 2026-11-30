@@ -1,0 +1,43 @@
+name: Human Torch
+realName: Johnny Storm
+alignment: hero
+cluster: fantastic-four
+home: earth
+firstAppearance: { title: "Fantastic Four #1", date: "1961-11" }
+creators: [Stan Lee, Jack Kirby]
+teams: [fantastic-four]
+powers: [Pyrokinesis, Fiery form that lets him fly, Heat absorption]
+powerGrid: { intelligence: 2, strength: 2, speed: 5, durability: 2, energy: 5, fighting: 2 }
+summary: >
+  Sue Storm's brother, who can burst into flame and fly. "Flame on!" is his catchphrase.
+origin: >
+  Johnny gains his powers on Reed's rocket flight. Lee and Kirby based him on an earlier Marvel
+  character, the android Human Torch created by Carl Burgos.
+mcu:
+  actor: Joseph Quinn
+  debut: { title: "The Fantastic Four: First Steps", year: 2025 }
+  deviations:
+    - aspect: Role against Galactus
+      comics: Fetches the Ultimate Nullifier from Galactus's world
+      mcu: Decodes the Silver Surfer's transmissions and learns she is Shalla-Bal
+      kind: changed
+images:
+  portrait:
+    src: ../../assets/characters/human-torch-portrait.jpg
+    alt: "A cosplayer dressed as Human Torch at a fan convention"
+    credit: "The Conmunity -  Pop Culture Geek from Los Angeles, CA, USA"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Wizard_World_Anaheim_2011_-_Human_Torch_(5674466803).jpg"
+  actor:
+    src: ../../assets/characters/human-torch-actor.jpg
+    alt: "Joseph Quinn, who plays Human Torch in the MCU"
+    credit: "France RC - Roster Con"
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+    source: "https://commons.wikimedia.org/wiki/File:Joseph_Quinn_en_2022.jpg"
+sources:
+  - { label: "Wikipedia: Human Torch (Johnny Storm)", url: "https://en.wikipedia.org/wiki/Human_Torch_(Johnny_Storm)" }
+  - { label: "Wikipedia: The Galactus Trilogy", url: "https://en.wikipedia.org/wiki/The_Galactus_Trilogy" }
+  - { label: "Wikipedia: The Fantastic Four: First Steps", url: "https://en.wikipedia.org/wiki/The_Fantastic_Four:_First_Steps" }
+verified: true

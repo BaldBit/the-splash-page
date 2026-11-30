@@ -1,0 +1,50 @@
+name: Mister Fantastic
+realName: Reed Richards
+alignment: hero
+cluster: fantastic-four
+home: earth
+firstAppearance: { title: "Fantastic Four #1", date: "1961-11" }
+creators: [Stan Lee, Jack Kirby]
+teams: [fantastic-four]
+powers: [Genius-level intellect, Superhuman elasticity, Limited shapeshifting]
+powerGrid: { intelligence: 7, strength: 2, speed: 2, durability: 4, energy: 1, fighting: 2 }
+summary: >
+  The scientist who leads the Fantastic Four: an engineer, physicist, biologist and chemist
+  whose body can stretch to great lengths.
+origin: >
+  Reed designs an experimental rocket. Ben Grimm pilots it on an unauthorised test flight with
+  Reed, Sue Storm and Johnny Storm aboard, and cosmic rays in space give all four of them powers.
+mcu:
+  actor: Pedro Pascal (John Krasinski played a variant in 2022)
+  debut: { title: "Doctor Strange in the Multiverse of Madness", year: 2022 }
+  deviations:
+    - aspect: Setting
+      comics: The main Marvel universe
+      mcu: Earth-828, a retro-futuristic world in the 1960s, separate from the main MCU timeline
+      kind: changed
+    - aspect: First screen version
+      comics: One Reed Richards
+      mcu: An Earth-838 variant in the Illuminati appears first, and is killed by the Scarlet Witch
+      kind: invented
+images:
+  portrait:
+    src: ../../assets/characters/mister-fantastic-portrait.jpg
+    alt: "A cosplayer dressed as Mister Fantastic at a fan convention"
+    credit: "William Tung"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:WonderCon_2019_-_Mister_Fantastic_Cosplay.jpg"
+  actor:
+    src: ../../assets/characters/mister-fantastic-actor.jpg
+    alt: "Pedro Pascal, who plays Mister Fantastic in the MCU"
+    credit: "Gage Skidmore"
+    license: "CC BY-SA 3.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+    source: "https://commons.wikimedia.org/wiki/File:Pedro_Pascal_by_Gage_Skidmore.jpg"
+sources:
+  - { label: "Wikipedia: Mister Fantastic", url: "https://en.wikipedia.org/wiki/Mister_Fantastic" }
+  - { label: "Wikipedia: Fantastic Four", url: "https://en.wikipedia.org/wiki/Fantastic_Four" }
+  - { label: "Wikipedia: Reed Richards (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Reed_Richards_(Marvel_Cinematic_Universe)" }
+  - { label: "Wikipedia: Doctor Strange in the Multiverse of Madness", url: "https://en.wikipedia.org/wiki/Doctor_Strange_in_the_Multiverse_of_Madness" }
+  - { label: "Wikipedia: The Fantastic Four: First Steps", url: "https://en.wikipedia.org/wiki/The_Fantastic_Four:_First_Steps" }
+verified: true

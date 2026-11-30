@@ -1,0 +1,11 @@
+name: Fantastic Four
+alignment: hero
+firstAppearance: { title: "Fantastic Four #1", date: "1961-11" }
+leader: mister-fantastic
+base: earth
+summary: Four astronauts given powers by cosmic rays. Their debut was Stan Lee and Jack Kirby's first superhero team, and it ushered in a new realism that began the Marvel Age.
+onScreen: "The Fantastic Four: First Steps (2025), set in a retro-futuristic 1960s on Earth-828."
+sources:
+  - { label: "Wikipedia: Fantastic Four", url: "https://en.wikipedia.org/wiki/Fantastic_Four" }
+  - { label: "Wikipedia: The Fantastic Four: First Steps", url: "https://en.wikipedia.org/wiki/The_Fantastic_Four:_First_Steps" }
+verified: true
