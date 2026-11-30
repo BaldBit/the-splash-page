@@ -1,0 +1,13 @@
+title: "Multiverse 101: Kang, the TVA and the Stones"
+audience: Viewers who finished Loki and wondered what the comics say about variants, Kang and the multiverse
+summary: Variants, the Sacred Timeline, the Infinity Stones and the beings above them all, in the order that makes them click.
+order: 4
+steps:
+  - { type: universes, id: earth-616, note: "Start here: the comics' main universe, and why it is called 616." }
+  - { type: universes, id: mcu-main, note: "How the MCU numbers its own universe." }
+  - { type: characters, id: kang, note: "The conqueror with countless variants, first seen in 1963." }
+  - { type: characters, id: immortus, note: "Kang's future self, who guards timelines instead of conquering them." }
+  - { type: characters, id: iron-lad, note: "Kang as a teenager, horrified by who he will become." }
+  - { type: universes, id: earth-838, note: "The multiverse made real on screen in Multiverse of Madness." }
+  - { type: stones, id: soul, note: "The Infinity Stones began in the comics as the Soul Gems." }
+  - { type: entities, id: living-tribunal, note: "The judge of every reality, and the One-Above-All above it." }

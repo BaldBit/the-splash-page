@@ -1,0 +1,341 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sources from '../../components/Sources.astro';
+import CharacterPhoto from '../../components/CharacterPhoto.astro';
+import { getUniverses } from '../../lib/data';
+
+const universes = await getUniverses();
+const MEDIUM = { comics: 'Comics', mcu: 'MCU', both: 'Comics and MCU' } as const;
+
+const wiki = (t: string) => ({ label: `Wikipedia: ${t}`, url: `https://en.wikipedia.org/wiki/${encodeURIComponent(t.replaceAll(' ', '_'))}` });
+const pageSources = [
+  'Multiverse (Marvel Comics)',
+  'Multiverse (Marvel Cinematic Universe)',
+  'Earth-616',
+  'Time Variance Authority (Marvel Cinematic Universe)',
+  'Loki (TV series)',
+  'Kang the Conqueror',
+  'Immortus',
+  'Iron Lad',
+  'Ant-Man and the Wasp: Quantumania',
+].map(wiki);
+
+/** The Kang family. Character links point at full profiles where the site has one. */
+const comicsKangs = [
+  { name: 'Rama-Tut', note: 'A criminal from the year 3000 who conquers ancient Egypt', when: 'Fantastic Four #19 (1963)', id: 'kang' },
+  { name: 'Kang the Conqueror', note: 'His best-known identity', when: 'The Avengers #8 (1964)', id: 'kang' },
+  { name: 'Immortus', note: 'His future self, lord of Limbo', when: 'The Avengers #10 (1964)', id: 'immortus' },
+  { name: 'Iron Lad', note: 'His teenage self, who rejects his destiny', when: 'Young Avengers #1 (2005)', id: 'iron-lad' },
+  { name: 'Scarlet Centurion, Victor Timely and Mister Gryphon', note: 'Further identities across time' },
+];
+const mcuKangs = [
+  { name: 'He Who Remains', note: 'Ended the first multiversal war and created the TVA; killed by Sylvie', when: 'Loki (2021)' },
+  { name: 'Victor Timely', note: 'Another Kang variant, met in season two', when: 'Loki (2023)' },
+  { name: 'Kang the Conqueror', note: 'Exiled to the Quantum Realm by his own variants', when: 'Quantumania (2023)', id: 'kang' },
+  { name: 'The Council of Kangs', note: 'Countless variants, led by Immortus, plotting a multiversal uprising', when: 'Quantumania mid-credits (2023)' },
+];
+---
+
+<Base title="The multiverse" description="Earth-616, the Sacred Timeline, the TVA, He Who Remains and the Kang Dynasty explained.">
+  <article class="container">
+    <header class="page-head">
+      <p class="eyebrow"><a href="/cosmos/">Cosmos</a> · Explainer</p>
+      <h1>The multiverse and the Kang Dynasty</h1>
+      <p class="lede">
+        Marvel's stories happen in one universe out of countless others. The comics and the MCU explain that idea in
+        different ways, and one man, Kang, has more versions of himself than anyone else.
+      </p>
+    </header>
+
+    <div class="two-col">
+      <section class="card panel">
+        <span class="eyebrow">In the comics</span>
+        <h2>Numbered Earths</h2>
+        <p>
+          Marvel had long shown alternate histories in <em>What If</em>, narrated by Uatu the Watcher. In the early 1980s a
+          Captain Britain story gave the main universe a number: <strong>Earth-616</strong>. Others followed, such as
+          Earth-1610 for the Ultimate line.
+        </p>
+        <p>
+          In the 2015 <em>Secret Wars</em>, universes collide in "incursions" and destroy each other, until Doctor Doom steals
+          the Beyonders' power and fuses what is left into a single Battleworld.
+        </p>
+      </section>
+      <section class="card panel mcu">
+        <span class="eyebrow">In the MCU</span>
+        <h2>The Sacred Timeline</h2>
+        <p>
+          In <em>Loki</em>, the Time Variance Authority (TVA) protects one "Sacred Timeline" and prunes every branch. Its
+          creator, He Who Remains, built it to stop his own variants from starting another multiversal war.
+        </p>
+        <p>
+          When Sylvie kills him, the multiverse is set free and new timelines branch out. <em>Multiverse of Madness</em>
+          adds incursions: universes that destroy each other when one leaves too large a footprint in another.
+        </p>
+      </section>
+    </div>
+
+    <figure class="card diagram">
+      <svg viewBox="0 0 900 260" role="img" aria-labelledby="tl-diagram-caption">
+        <defs>
+          <!-- userSpaceOnUse: a horizontal line has a zero-height bounding box, which breaks the default units. -->
+          <linearGradient id="trunk" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="860" y2="0">
+            <stop offset="0" stop-color="var(--hero)" />
+            <stop offset="1" stop-color="var(--cluster-time)" />
+          </linearGradient>
+        </defs>
+        <line x1="40" y1="130" x2="860" y2="130" stroke="url(#trunk)" stroke-width="6" stroke-linecap="round" />
+        <text x="40" y="112" class="label strong">Sacred Timeline</text>
+        {
+          [140, 240, 340].map((x, i) => (
+            <g class="pruned">
+              <path d={`M${x},130 q30,${i % 2 ? 40 : -40} 70,${i % 2 ? 50 : -50}`} />
+              <text x={x + 76} y={i % 2 ? 190 : 82}>✕</text>
+            </g>
+          ))
+        }
+        <text x="190" y="235" class="label">The TVA prunes branches</text>
+        <line x1="470" y1="40" x2="470" y2="220" class="divider" />
+        <text x="480" y="56" class="label">He Who Remains dies</text>
+        {
+          [520, 580, 640, 700, 760, 820].map((x, i) => (
+            <path class="branch" d={`M${x},130 q40,${i % 2 ? 50 : -50} 80,${i % 2 ? 70 : -70}`} />
+          ))
+        }
+        <text x="600" y="235" class="label">Timelines branch freely</text>
+      </svg>
+      <figcaption id="tl-diagram-caption" class="muted">
+        The MCU's timeline, before and after the end of <em>Loki</em> season one.
+      </figcaption>
+    </figure>
+
+    <section class="section" aria-labelledby="universes-heading">
+      <h2 id="universes-heading">Notable universes</h2>
+      <div class="universes">
+        {
+          universes.map((u) => (
+            <article class="card universe" id={u.id} data-medium={u.data.medium}>
+              <header>
+                <span class="designation">{u.data.designation}</span>
+                <span class="chip">{MEDIUM[u.data.medium]}</span>
+              </header>
+              <h3>{u.data.name}</h3>
+              <p>{u.data.summary}</p>
+              {u.notable.length > 0 && (
+                <ul class="faces">
+                  {u.notable.map((c) => (
+                    <li>
+                      <a href={`/characters/${c.id}/`} title={c.data.name}>
+                        <CharacterPhoto character={c} width={36} ratio={1} round />
+                        <span class="sr-only">{c.data.name}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <Sources sources={u.data.sources} verified={u.data.verified} compact />
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="kang-heading">
+      <h2 id="kang-heading">The Kang Dynasty</h2>
+      <p class="muted intro">
+        Kang the Conqueror is Nathaniel Richards, a 31st-century man who travels through time. Every era he visits seems to
+        produce another version of him. The comics and the MCU built their Kangs differently.
+      </p>
+      <div class="two-col">
+        <div class="card panel">
+          <span class="eyebrow">In the comics</span>
+          <ol class="kangs">
+            {
+              comicsKangs.map((k) => (
+                <li>
+                  <strong>{k.id ? <a href={`/characters/${k.id}/`}>{k.name}</a> : k.name}</strong>
+                  {k.when && <span class="when">{k.when}</span>}
+                  <span class="muted">{k.note}</span>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+        <div class="card panel mcu">
+          <span class="eyebrow">In the MCU · Jonathan Majors</span>
+          <ol class="kangs">
+            {
+              mcuKangs.map((k) => (
+                <li>
+                  <strong>{k.id ? <a href={`/characters/${k.id}/`}>{k.name}</a> : k.name}</strong>
+                  {k.when && <span class="when">{k.when}</span>}
+                  <span class="muted">{k.note}</span>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="muted small">
+            Majors was dropped from future MCU projects after his December 2023 conviction, so Kang's future on screen is
+            open.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section">
+      <Sources sources={pageSources} verified />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .page-head .eyebrow a {
+    color: inherit;
+  }
+  .two-col {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  }
+  .panel {
+    padding: 20px 24px;
+  }
+  .panel h2 {
+    font-size: 1.3rem;
+    margin: 4px 0 10px;
+  }
+  .panel p {
+    font-size: 0.95rem;
+  }
+  .panel.mcu {
+    border-top: 4px solid var(--mcu);
+  }
+  .panel.mcu > .eyebrow {
+    color: var(--mcu);
+  }
+
+  .diagram {
+    margin: 16px 0 0;
+    padding: 16px;
+  }
+  .diagram svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .diagram figcaption {
+    font-size: 0.82rem;
+    text-align: center;
+  }
+  .pruned path {
+    fill: none;
+    stroke: var(--text-muted);
+    stroke-width: 2.5;
+    stroke-dasharray: 5 5;
+  }
+  .pruned text {
+    fill: var(--villain);
+    font-weight: 700;
+  }
+  .branch {
+    fill: none;
+    stroke: var(--cluster-time);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .divider {
+    stroke: var(--border);
+    stroke-dasharray: 4 6;
+  }
+  .label {
+    font-size: 15px;
+    fill: var(--text-muted);
+  }
+  .label.strong {
+    fill: var(--text);
+    font-weight: 700;
+  }
+
+  .universes {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  }
+  .universe {
+    padding: 16px 18px;
+    scroll-margin-top: 80px;
+  }
+  .universe:target {
+    box-shadow: 0 0 0 3px var(--cluster-time);
+  }
+  .universe header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .universe[data-medium='mcu'] .chip {
+    --chip-color: var(--mcu);
+  }
+  .universe[data-medium='comics'] .chip {
+    --chip-color: var(--villain);
+  }
+  .designation {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--cluster-time);
+  }
+  .universe h3 {
+    margin: 2px 0 6px;
+    font-size: 1rem;
+  }
+  .universe p {
+    font-size: 0.9rem;
+    margin: 0 0 8px;
+  }
+  .faces {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 6px;
+  }
+  .faces :global(.photo) {
+    width: 36px;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .intro {
+    max-width: 720px;
+  }
+  .kangs {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+    display: grid;
+    gap: 12px;
+  }
+  .kangs li {
+    display: grid;
+    gap: 2px;
+    padding-left: 14px;
+    border-left: 3px solid var(--cluster-time);
+    font-size: 0.92rem;
+  }
+  .when {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .small {
+    font-size: 0.8rem;
+    margin: 14px 0 0;
+  }
+</style>

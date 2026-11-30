@@ -1,0 +1,23 @@
+name: Immortus
+realName: Nathaniel Richards
+alignment: villain
+cluster: multiverse
+firstAppearance: { title: "The Avengers #10", date: "1964-11" }
+creators: [Stan Lee, Jack Kirby]
+teams: []
+powers: [Mastery of time, Immortality, Lord of Limbo]
+powerGrid: { intelligence: 6, strength: 2, speed: 2, durability: 3, energy: 6, fighting: 3 }
+summary: "Kang's future self, the lord of the realm of Limbo, who protects timelines instead of conquering them."
+origin: "The Time-Keepers, time travellers from the end of the universe, offer Kang immortality if he will preserve timelines rather than conquer them. He accepts and reinvents himself as Immortus."
+mcu:
+  actor: Jonathan Majors
+  debut: { title: "Ant-Man and the Wasp: Quantumania", year: 2023 }
+  deviations:
+    - aspect: Role
+      comics: "Kang's own future self, serving the Time-Keepers"
+      mcu: "One of many Kang variants, leading the Council of Kangs in a mid-credits scene"
+      kind: changed
+sources:
+  - { label: "Wikipedia: Immortus", url: "https://en.wikipedia.org/wiki/Immortus" }
+  - { label: "Wikipedia: Ant-Man and the Wasp: Quantumania", url: "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp:_Quantumania" }
+verified: true

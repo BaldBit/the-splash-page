@@ -1,0 +1,12 @@
+name: "Soul Stone"
+ability: "Manipulate the soul of a person"
+mcuColor: orange
+comicsColor: green
+gauntlet: little
+mcuFirst: { title: "Avengers: Infinity War", year: 2018 }
+comicsFirst: { title: "Marvel Premiere #1", date: "1972-04" }
+order: 6
+sources:
+  - { label: "Wikipedia: Infinity Stones", url: "https://en.wikipedia.org/wiki/Infinity_Stones" }
+  - { label: "Wikipedia: Infinity Gems", url: "https://en.wikipedia.org/wiki/Infinity_Gems" }
+verified: true

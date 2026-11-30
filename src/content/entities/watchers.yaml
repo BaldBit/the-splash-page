@@ -1,0 +1,12 @@
+name: "The Watchers"
+tier: race
+firstAppearance: { title: "Fantastic Four #13", date: "1963-04" }
+creators: [Stan Lee, Jack Kirby]
+summary: "One of the oldest species in the universe, sworn to observe everything and never interfere. Uatu the Watcher narrates the What If comics."
+onScreen: "Uatu narrates What If...? (2021\u20132024), voiced by Jeffrey Wright."
+sources:
+  - { label: "Wikipedia: Watchers (comics)", url: "https://en.wikipedia.org/wiki/Watchers_(comics)" }
+  - { label: "Wikipedia: Uatu", url: "https://en.wikipedia.org/wiki/Uatu" }
+  - { label: "Wikipedia: Multiverse (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Multiverse_(Marvel_Comics)" }
+  - { label: "Wikipedia: The Watcher (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/The_Watcher_(Marvel_Cinematic_Universe)" }
+verified: true

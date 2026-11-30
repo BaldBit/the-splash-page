@@ -1,0 +1,14 @@
+name: Iron Lad
+realName: Nathaniel Richards
+alignment: hero
+cluster: multiverse
+firstAppearance: { title: "Young Avengers #1", date: "2005-04" }
+creators: [Allan Heinberg, Jim Cheung]
+teams: []
+powers: [Thought-controlled neurokinetic armor, Flight, Energy blasts, Time travel]
+powerGrid: { intelligence: 5, strength: 4, speed: 4, durability: 5, energy: 4, fighting: 3 }
+summary: "The teenage Nathaniel Richards, who learns he is destined to become Kang the Conqueror and is horrified by it."
+origin: "Kang takes his teenage self through time to show him the glory to come, hoping to inspire him. It backfires: Nate is horrified by the life of evil his future self shows him."
+sources:
+  - { label: "Wikipedia: Iron Lad", url: "https://en.wikipedia.org/wiki/Iron_Lad" }
+verified: true

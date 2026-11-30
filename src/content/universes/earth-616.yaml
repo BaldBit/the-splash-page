@@ -1,0 +1,10 @@
+designation: "Earth-616"
+name: "The main Marvel Comics universe"
+medium: comics
+order: 1
+summary: "Where most Marvel comics take place. The designation was coined in the early 1980s by the creators of Captain Britain, including Alan Moore."
+notable: [spider-man, iron-man, captain-america]
+sources:
+  - { label: "Wikipedia: Earth-616", url: "https://en.wikipedia.org/wiki/Earth-616" }
+  - { label: "Wikipedia: Multiverse (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Multiverse_(Marvel_Comics)" }
+verified: true

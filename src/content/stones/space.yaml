@@ -1,0 +1,12 @@
+name: "Space Stone"
+ability: "Create portals to teleport; telekinesis"
+mcuColor: blue
+comicsColor: purple
+gauntlet: middle
+container: "The Tesseract"
+mcuFirst: { title: "Thor", year: 2011 }
+order: 1
+sources:
+  - { label: "Wikipedia: Infinity Stones", url: "https://en.wikipedia.org/wiki/Infinity_Stones" }
+  - { label: "Wikipedia: Infinity Gems", url: "https://en.wikipedia.org/wiki/Infinity_Gems" }
+verified: true

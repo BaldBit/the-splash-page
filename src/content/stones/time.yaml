@@ -1,0 +1,13 @@
+name: "Time Stone"
+ability: "Control and manipulate time"
+mcuColor: green
+comicsColor: orange
+gauntlet: thumb
+container: "The Eye of Agamotto"
+mcuFirst: { title: "Doctor Strange", year: 2016 }
+comicsFirst: { title: "Marvel Team-Up #55", date: "1977-03" }
+order: 5
+sources:
+  - { label: "Wikipedia: Infinity Stones", url: "https://en.wikipedia.org/wiki/Infinity_Stones" }
+  - { label: "Wikipedia: Infinity Gems", url: "https://en.wikipedia.org/wiki/Infinity_Gems" }
+verified: true

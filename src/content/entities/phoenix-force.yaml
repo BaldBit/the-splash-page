@@ -1,0 +1,8 @@
+name: "The Phoenix Force"
+tier: force
+firstAppearance: { title: "Uncanny X-Men #101", date: "1976-10" }
+creators: [Chris Claremont, Dave Cockrum]
+summary: "A cosmic entity whose primary host is Jean Grey of the X-Men."
+sources:
+  - { label: "Wikipedia: Phoenix Force (comics)", url: "https://en.wikipedia.org/wiki/Phoenix_Force_(comics)" }
+verified: true

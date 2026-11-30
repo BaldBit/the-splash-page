@@ -1,0 +1,9 @@
+name: "The Beyonder"
+tier: force
+firstAppearance: { title: "Secret Wars #1", date: "1984-05" }
+creators: [Jim Shooter, Mike Zeck]
+summary: "A nigh-omnipotent reality warper who creates Battleworld and gathers heroes and villains there for the first Secret Wars."
+sources:
+  - { label: "Wikipedia: Beyonder", url: "https://en.wikipedia.org/wiki/Beyonder" }
+  - { label: "Wikipedia: Secret Wars", url: "https://en.wikipedia.org/wiki/Secret_Wars" }
+verified: true

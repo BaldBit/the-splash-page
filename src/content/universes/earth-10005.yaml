@@ -1,0 +1,10 @@
+designation: "Earth-10005"
+name: "The Fox X-Men universe"
+medium: mcu
+order: 6
+summary: "Deadpool & Wolverine (2024) gives this name to the main reality of 20th Century Fox's X-Men films, Deadpool's home universe."
+notable: [wolverine]
+sources:
+  - { label: "Wikipedia: Deadpool & Wolverine", url: "https://en.wikipedia.org/wiki/Deadpool_&_Wolverine" }
+  - { label: "Wikipedia: Multiverse (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Multiverse_(Marvel_Cinematic_Universe)" }
+verified: true

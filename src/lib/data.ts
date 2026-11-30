@@ -95,6 +95,28 @@ export async function getRealms() {
   );
 }
 
+export async function getUniverses() {
+  const [universes, characters] = await Promise.all([getCollection('universes'), getCharacters()]);
+  return universes
+    .sort((a, b) => a.data.order - b.data.order)
+    .map((u) => ({ ...u, notable: characters.filter((c) => u.data.notable.some((n) => n.id === c.id)) }));
+}
+
+export async function getStones() {
+  const stones = await getCollection('stones');
+  return stones.sort((a, b) => a.data.order - b.data.order);
+}
+
+export async function getEntities() {
+  const entities = await getCollection('entities');
+  return Promise.all(
+    entities.map(async (e) => ({
+      ...e,
+      character: e.data.character ? await must('characters', e.data.character.id, `Entity "${e.id}"`) : undefined,
+    })),
+  );
+}
+
 export async function getPaths() {
   const paths = await getCollection('paths');
   return paths.sort((a, b) => a.data.order - b.data.order);
@@ -106,6 +128,9 @@ const STEP_META = {
   events: { label: 'Event', href: (id: string) => `/events/${id}/` },
   realms: { label: 'Realm', href: (id: string) => `/realms/#${id}` },
   factions: { label: 'Faction', href: (id: string) => `/realms/#${id}` },
+  universes: { label: 'Universe', href: (id: string) => `/cosmos/multiverse/#${id}` },
+  stones: { label: 'Infinity Stone', href: (id: string) => `/cosmos/infinity-stones/#${id}` },
+  entities: { label: 'Higher power', href: (id: string) => `/cosmos/#${id}` },
 } as const;
 
 /** Resolves a learning-path step to a title and link, failing the build if it points nowhere. */
@@ -117,6 +142,8 @@ export async function resolveStep(step: CollectionEntry<'paths'>['data']['steps'
     title = r.title;
   } else if (entry.collection === 'events') {
     title = entry.data.title;
+  } else if (entry.collection === 'universes') {
+    title = `${entry.data.designation}: ${entry.data.name}`;
   } else {
     title = entry.data.name;
   }

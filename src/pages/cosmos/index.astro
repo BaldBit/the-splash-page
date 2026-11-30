@@ -1,0 +1,190 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sources from '../../components/Sources.astro';
+import { getEntities } from '../../lib/data';
+import { TIERS } from '../../lib/cosmic';
+import { formatCoverDate } from '../../lib/eras';
+
+const entities = await getEntities();
+const tiers = TIERS.map((t, i) => ({ ...t, level: i, members: entities.filter((e) => e.data.tier === t.id) })).filter(
+  (t) => t.members.length > 0,
+);
+---
+
+<Base title="Cosmos" description="The multiverse, the Infinity Stones and the higher powers of the Marvel universe.">
+  <div class="container">
+    <header class="page-head">
+      <p class="eyebrow">Cosmos</p>
+      <h1>Beyond gods and heroes</h1>
+      <p class="lede">
+        Marvel's universe sits inside a multiverse, and above it all are beings that make Thor look small. Start with the
+        multiverse or the Infinity Stones, or climb the ladder of higher powers below.
+      </p>
+    </header>
+
+    <div class="features">
+      <a class="card lift feature" href="/cosmos/multiverse/">
+        <span class="eyebrow">Explainer</span>
+        <h2>The multiverse and the Kang Dynasty</h2>
+        <p class="muted">Earth-616, variants, the Sacred Timeline, the TVA, He Who Remains and every Kang.</p>
+      </a>
+      <a class="card lift feature" href="/cosmos/infinity-stones/">
+        <span class="eyebrow">Explainer</span>
+        <h2>The Infinity Stones</h2>
+        <p class="muted">Six stones, two sets of colours, and how the comics' Soul Gems became the MCU's endgame.</p>
+      </a>
+    </div>
+
+    <section class="section" aria-labelledby="powers-heading">
+      <h2 id="powers-heading">The higher powers</h2>
+      <p class="muted note">
+        A reading guide from the top down. Marvel has never published one fixed ranking, so treat the order as a rough
+        map rather than official canon.
+      </p>
+
+      <ol class="ladder">
+        {
+          tiers.map((tier) => (
+            <li class="tier" style={`--level:${tier.level}`}>
+              <div class="tier-head">
+                <span class="rank">{tier.level + 1}</span>
+                <div>
+                  <h3>{tier.name}</h3>
+                  <p class="muted">{tier.blurb}</p>
+                </div>
+              </div>
+              <div class="beings">
+                {tier.members.map((e) => (
+                  <article class="card being" id={e.id}>
+                    <h4>{e.data.name}</h4>
+                    <p class="meta muted">
+                      {e.data.firstAppearance.title} · {formatCoverDate(e.data.firstAppearance.date)} · {e.data.creators.join(', ')}
+                    </p>
+                    <p>{e.data.summary}</p>
+                    {e.data.onScreen ? <p class="screen">{e.data.onScreen}</p> : <p class="screen none">Not yet in the MCU.</p>}
+                    {e.character && (
+                      <p class="more">
+                        <a href={`/characters/${e.character.id}/`}>Full profile →</a>
+                      </p>
+                    )}
+                    <Sources sources={e.data.sources} verified={e.data.verified} compact />
+                  </article>
+                ))}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .features {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  }
+  .feature {
+    display: grid;
+    gap: 6px;
+    padding: 24px;
+    text-decoration: none;
+    background:
+      radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--cluster-time) 22%, transparent), transparent 55%),
+      var(--surface);
+  }
+  .feature h2 {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+  .feature p {
+    margin: 0;
+  }
+  .note {
+    max-width: 680px;
+  }
+
+  /* The ladder narrows towards the top: higher tiers are indented further from the edges. */
+  .ladder {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+    display: grid;
+    gap: 14px;
+  }
+  .tier {
+    --inset: calc((4 - var(--level)) * 4%);
+    margin: 0 var(--inset);
+    padding: 16px;
+    border-radius: var(--radius);
+    border: 1px solid color-mix(in srgb, var(--era-modern) calc(60% - var(--level) * 10%), var(--border));
+    background: color-mix(in srgb, var(--era-modern) calc(16% - var(--level) * 3%), transparent);
+  }
+  .tier-head {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .tier-head h3 {
+    margin: 0;
+  }
+  .tier-head p {
+    margin: 0;
+    font-size: 0.88rem;
+  }
+  .rank {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-family: var(--font-display);
+    font-weight: 700;
+    background: var(--era-modern);
+    color: var(--surface);
+  }
+  .beings {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
+  .being {
+    padding: 14px 16px;
+    scroll-margin-top: 80px;
+  }
+  .being:target {
+    box-shadow: 0 0 0 3px var(--era-modern);
+  }
+  .being h4 {
+    margin: 0 0 2px;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+  }
+  .being p {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+  }
+  .meta {
+    font-size: 0.78rem !important;
+  }
+  .screen {
+    font-weight: 600;
+    color: var(--mcu);
+    font-size: 0.82rem !important;
+  }
+  .screen.none {
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+  .more a {
+    font-weight: 600;
+  }
+  @media (max-width: 640px) {
+    .tier {
+      margin: 0;
+    }
+  }
+</style>

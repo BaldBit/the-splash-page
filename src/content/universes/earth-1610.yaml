@@ -1,0 +1,10 @@
+designation: "Earth-1610"
+name: "The Ultimate universe"
+medium: comics
+order: 3
+summary: "Ultimate Marvel retold the classic characters with new origins from 2000. It is the home universe of Miles Morales."
+notable: []
+sources:
+  - { label: "Wikipedia: Ultimate Marvel", url: "https://en.wikipedia.org/wiki/Ultimate_Marvel" }
+  - { label: "Wikipedia: Earth-616", url: "https://en.wikipedia.org/wiki/Earth-616" }
+verified: true

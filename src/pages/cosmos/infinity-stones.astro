@@ -1,0 +1,273 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sources from '../../components/Sources.astro';
+import { getStones } from '../../lib/data';
+import { formatCoverDate } from '../../lib/eras';
+
+const stones = await getStones();
+
+// Where each gem sits on the gauntlet drawing (viewBox 0 0 300 340).
+const SLOT = {
+  thumb: [62, 190],
+  index: [104, 92],
+  middle: [150, 78],
+  ring: [194, 92],
+  little: [232, 122],
+  back: [150, 228],
+} as const;
+const FINGER = { thumb: 'Thumb', index: 'Index finger', middle: 'Middle finger', ring: 'Ring finger', little: 'Little finger', back: 'Back of hand' } as const;
+
+const wiki = (t: string) => ({ label: `Wikipedia: ${t}`, url: `https://en.wikipedia.org/wiki/${encodeURIComponent(t.replaceAll(' ', '_'))}` });
+const pageSources = ['Infinity Stones', 'Infinity Gems', 'Thanos'].map(wiki);
+---
+
+<Base title="Infinity Stones" description="The six Infinity Stones in the MCU and the comics' Infinity Gems, compared.">
+  <article class="container">
+    <header class="page-head">
+      <p class="eyebrow"><a href="/cosmos/">Cosmos</a> · Explainer</p>
+      <h1>The Infinity Stones</h1>
+      <p class="lede">
+        Six stones that together can rewrite existence. The MCU spent ten years collecting them, but they began in 1972 as
+        a single "Soul Gem" in the comics.
+      </p>
+    </header>
+
+    <div class="hero-grid">
+      <figure class="card gauntlet">
+        <svg viewBox="0 0 300 340" role="img" aria-label="The Infinity Gauntlet with the six stones in their MCU positions">
+          <g class="glove">
+            <rect x="80" y="150" width="150" height="150" rx="40" />
+            <rect x="88" y="62" width="34" height="110" rx="17" />
+            <rect x="133" y="46" width="34" height="120" rx="17" />
+            <rect x="177" y="62" width="34" height="110" rx="17" />
+            <rect x="216" y="94" width="30" height="92" rx="15" />
+            <rect x="30" y="160" width="80" height="34" rx="17" transform="rotate(-28 70 177)" />
+            <rect x="96" y="290" width="118" height="44" rx="10" class="cuff" />
+          </g>
+          {
+            stones.map((s) => {
+              const [x, y] = SLOT[s.data.gauntlet];
+              return (
+                <a href={`#${s.id}`}>
+                  <title>{`${s.data.name} (${s.data.mcuColor})`}</title>
+                  <circle cx={x} cy={y} r={s.data.gauntlet === 'back' ? 20 : 12} class="gem" data-color={s.data.mcuColor} />
+                </a>
+              );
+            })
+          }
+        </svg>
+        <figcaption class="muted">MCU colours and positions. Click a stone for details.</figcaption>
+      </figure>
+
+      <div class="card panel">
+        <h2>Two origin stories</h2>
+        <h3>In the comics</h3>
+        <p>
+          A single "Soul Gem" appears in <em>Marvel Premiere</em> #1 (1972). By 1976 a <em>Captain Marvel</em> story reveals
+          there are six. Renamed the Infinity Gems, they power Thanos's <em>The Infinity Gauntlet</em> (1991). In 2017
+          Marvel recoloured them to match the films, and later stories add extras such as the Ego Gem and a Death Stone.
+        </p>
+        <h3>In the MCU</h3>
+        <p>
+          The Collector explains that the stones are the remnants of six singularities that existed before the Big Bang. In
+          <em>Infinity War</em> Thanos collects them and wipes out half of all life, the Blip. He then destroys the stones, so
+          the Avengers travel back in time to borrow them from the past and undo it.
+        </p>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="stones-heading">
+      <h2 id="stones-heading">The six stones</h2>
+      <div class="stones">
+        {
+          stones.map((s) => (
+            <article class="card stone" id={s.id} data-color={s.data.mcuColor}>
+              <header>
+                <span class="swatch" data-color={s.data.mcuColor} aria-hidden="true" />
+                <h3>{s.data.name}</h3>
+              </header>
+              <p>{s.data.ability}</p>
+              <dl>
+                <dt>First in the MCU</dt>
+                <dd>
+                  {s.data.mcuFirst.title} ({s.data.mcuFirst.year})
+                </dd>
+                {s.data.container && (
+                  <>
+                    <dt>Hidden in</dt>
+                    <dd>{s.data.container}</dd>
+                  </>
+                )}
+                <dt>On the gauntlet</dt>
+                <dd>{FINGER[s.data.gauntlet]}</dd>
+                <dt>Colour</dt>
+                <dd class="colors">
+                  <span>
+                    <i class="dot" data-color={s.data.comicsColor} /> {s.data.comicsColor} in the comics
+                  </span>
+                  <span>
+                    <i class="dot" data-color={s.data.mcuColor} /> {s.data.mcuColor} on screen
+                  </span>
+                </dd>
+                {s.data.comicsFirst && (
+                  <>
+                    <dt>First in the comics</dt>
+                    <dd>
+                      {s.data.comicsFirst.title} ({formatCoverDate(s.data.comicsFirst.date)})
+                    </dd>
+                  </>
+                )}
+              </dl>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <div class="section">
+      <Sources sources={pageSources} verified />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .page-head .eyebrow a {
+    color: inherit;
+  }
+  [data-color='blue'] {
+    --stone: #3b82f6;
+  }
+  [data-color='yellow'] {
+    --stone: #eab308;
+  }
+  [data-color='red'] {
+    --stone: #ef4444;
+  }
+  [data-color='purple'] {
+    --stone: #a855f7;
+  }
+  [data-color='green'] {
+    --stone: #22c55e;
+  }
+  [data-color='orange'] {
+    --stone: #f97316;
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    align-items: start;
+  }
+  .gauntlet {
+    margin: 0;
+    padding: 16px;
+  }
+  .gauntlet svg {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  .gauntlet figcaption {
+    text-align: center;
+    font-size: 0.8rem;
+  }
+  .glove rect {
+    fill: #c99a1a;
+    stroke: #8a6810;
+    stroke-width: 3;
+  }
+  .glove .cuff {
+    fill: #a87f12;
+  }
+  .gem {
+    fill: var(--stone);
+    stroke: color-mix(in srgb, var(--stone) 60%, #000);
+    stroke-width: 3;
+    filter: drop-shadow(0 0 6px var(--stone));
+    cursor: pointer;
+  }
+  a:hover .gem,
+  a:focus-visible .gem {
+    stroke: #fff;
+  }
+  .panel {
+    padding: 20px 24px;
+  }
+  .panel h2 {
+    font-size: 1.3rem;
+  }
+  .panel h3 {
+    font-size: 0.95rem;
+    margin: 14px 0 4px;
+  }
+  .panel p {
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  .stones {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  }
+  .stone {
+    padding: 16px 18px;
+    border-top: 4px solid var(--stone);
+    scroll-margin-top: 80px;
+  }
+  .stone:target {
+    box-shadow: 0 0 0 3px var(--stone);
+  }
+  .stone header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .stone h3 {
+    margin: 0;
+  }
+  .swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    transform: rotate(45deg);
+    background: var(--stone);
+    box-shadow: 0 0 10px var(--stone);
+  }
+  .stone p {
+    margin: 8px 0;
+    font-size: 0.92rem;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 12px;
+    margin: 0;
+    font-size: 0.85rem;
+  }
+  dt {
+    color: var(--text-muted);
+  }
+  dd {
+    margin: 0;
+  }
+  .colors {
+    display: grid;
+    gap: 2px;
+  }
+  .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--stone);
+    vertical-align: -1px;
+  }
+  @media (max-width: 720px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

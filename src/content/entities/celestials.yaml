@@ -1,0 +1,10 @@
+name: "The Celestials"
+tier: race
+firstAppearance: { title: "The Eternals #2", date: "1976-08" }
+creators: [Jack Kirby]
+summary: "Ancient cosmic beings, older than every incarnation of the multiverse."
+onScreen: "Ego in Guardians of the Galaxy Vol. 2 (2017) and Arishem in Eternals (2021) are Celestials."
+sources:
+  - { label: "Wikipedia: Celestials (comics)", url: "https://en.wikipedia.org/wiki/Celestials_(comics)" }
+  - { label: "Wikipedia: Celestials (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Celestials_(Marvel_Cinematic_Universe)" }
+verified: true

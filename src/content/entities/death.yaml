@@ -1,0 +1,10 @@
+name: "Death"
+tier: abstract
+firstAppearance: { title: "Captain Marvel #26", date: "1973-06" }
+creators: [Mike Friedrich, Jim Starlin]
+summary: "The nigh-omnipotent personification of death. Thanos's devotion to her drives The Infinity Gauntlet."
+onScreen: "Played by Aubrey Plaza in Agatha All Along (2024)."
+sources:
+  - { label: "Wikipedia: Death (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Death_(Marvel_Comics)" }
+  - { label: "Wikipedia: Thanos", url: "https://en.wikipedia.org/wiki/Thanos" }
+verified: true

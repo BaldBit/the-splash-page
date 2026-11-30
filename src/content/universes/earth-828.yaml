@@ -1,0 +1,10 @@
+designation: "Earth-828"
+name: "The Fantastic Four universe"
+medium: mcu
+order: 5
+summary: "The retro-futuristic world of The Fantastic Four: First Steps (2025). It sits outside the Sacred Timeline but is still monitored by the TVA."
+notable: [mister-fantastic, invisible-woman, galactus, doctor-doom]
+sources:
+  - { label: "Wikipedia: Multiverse (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Multiverse_(Marvel_Cinematic_Universe)" }
+  - { label: "Wikipedia: The Fantastic Four: First Steps", url: "https://en.wikipedia.org/wiki/The_Fantastic_Four:_First_Steps" }
+verified: true

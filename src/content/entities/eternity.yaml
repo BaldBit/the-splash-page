@@ -1,0 +1,9 @@
+name: "Eternity"
+tier: abstract
+firstAppearance: { title: "Strange Tales #138", date: "1965-11" }
+creators: [Stan Lee, Steve Ditko]
+summary: "The living embodiment of the universe, introduced in Doctor Strange's \"Eternity Saga\"."
+onScreen: "Appears in Thor: Love and Thunder (2022)."
+sources:
+  - { label: "Wikipedia: Eternity (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Eternity_(Marvel_Comics)" }
+verified: true

@@ -1,0 +1,10 @@
+designation: "Earth-838"
+name: "The Illuminati universe"
+medium: mcu
+order: 4
+summary: "Visited in Doctor Strange in the Multiverse of Madness (2022), where it is guarded by the Illuminati, whose members include versions of Reed Richards and Charles Xavier."
+notable: [mister-fantastic, professor-x]
+sources:
+  - { label: "Wikipedia: Multiverse (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Multiverse_(Marvel_Cinematic_Universe)" }
+  - { label: "Wikipedia: Doctor Strange in the Multiverse of Madness", url: "https://en.wikipedia.org/wiki/Doctor_Strange_in_the_Multiverse_of_Madness" }
+verified: true

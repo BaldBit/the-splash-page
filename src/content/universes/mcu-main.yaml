@@ -1,0 +1,9 @@
+designation: "Earth-616 (MCU)"
+name: "The MCU's main universe"
+medium: mcu
+order: 2
+summary: "Home to most MCU films. The films call it Earth-616 starting with Doctor Strange in the Multiverse of Madness (2022), although Marvel's reference books long labelled it Earth-199999."
+notable: [iron-man, thor, black-panther]
+sources:
+  - { label: "Wikipedia: Multiverse (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Multiverse_(Marvel_Cinematic_Universe)" }
+verified: true

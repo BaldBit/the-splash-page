@@ -1,0 +1,9 @@
+name: "The One-Above-All"
+tier: supreme
+firstAppearance: { title: "Fantastic Four #511", date: "2004-05" }
+creators: [Mark Waid, Mike Wieringo]
+summary: "The supreme being of the Marvel multiverse. Even the Living Tribunal takes orders from it."
+sources:
+  - { label: "Wikipedia: One-Above-All", url: "https://en.wikipedia.org/wiki/One-Above-All" }
+  - { label: "Wikipedia: Living Tribunal", url: "https://en.wikipedia.org/wiki/Living_Tribunal" }
+verified: true

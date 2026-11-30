@@ -1,0 +1,13 @@
+name: "Power Stone"
+ability: "Manipulate energy; increased strength"
+mcuColor: purple
+comicsColor: red
+gauntlet: index
+container: "The Orb"
+mcuFirst: { title: "Guardians of the Galaxy", year: 2014 }
+comicsFirst: { title: "Marvel Team-Up #55", date: "1977-03" }
+order: 4
+sources:
+  - { label: "Wikipedia: Infinity Stones", url: "https://en.wikipedia.org/wiki/Infinity_Stones" }
+  - { label: "Wikipedia: Infinity Gems", url: "https://en.wikipedia.org/wiki/Infinity_Gems" }
+verified: true

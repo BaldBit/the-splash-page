@@ -1,0 +1,10 @@
+name: "Galactus"
+tier: force
+firstAppearance: { title: "Fantastic Four #48", date: "1966-03" }
+creators: [Stan Lee, Jack Kirby]
+summary: "The Devourer of Worlds, a survivor of the universe before the Big Bang who must consume the life energy of planets."
+onScreen: "Played by Ralph Ineson in The Fantastic Four: First Steps (2025)."
+character: galactus
+sources:
+  - { label: "Wikipedia: Galactus", url: "https://en.wikipedia.org/wiki/Galactus" }
+verified: true

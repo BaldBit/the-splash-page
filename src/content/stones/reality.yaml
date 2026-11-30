@@ -1,0 +1,12 @@
+name: "Reality Stone"
+ability: "Alter reality"
+mcuColor: red
+comicsColor: yellow
+gauntlet: ring
+container: "The Aether"
+mcuFirst: { title: "Thor: The Dark World", year: 2013 }
+order: 3
+sources:
+  - { label: "Wikipedia: Infinity Stones", url: "https://en.wikipedia.org/wiki/Infinity_Stones" }
+  - { label: "Wikipedia: Infinity Gems", url: "https://en.wikipedia.org/wiki/Infinity_Gems" }
+verified: true

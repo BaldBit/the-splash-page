@@ -150,9 +150,56 @@ const events = defineCollection({
   }),
 });
 
+/** A universe in the Marvel multiverse, e.g. Earth-616. */
+const universes = defineCollection({
+  loader: yaml('universes'),
+  schema: sourced({
+    designation: z.string(),
+    name: z.string(),
+    medium: z.enum(['comics', 'mcu', 'both']),
+    summary: z.string(),
+    notable: z.array(reference('characters')).default([]),
+    order: z.number().int(),
+  }),
+});
+
+const stoneColor = z.enum(['blue', 'yellow', 'red', 'purple', 'green', 'orange']);
+
+/** One of the six Infinity Stones (Infinity Gems in the comics). */
+const stones = defineCollection({
+  loader: yaml('stones'),
+  schema: sourced({
+    name: z.string(),
+    ability: z.string(),
+    mcuColor: stoneColor,
+    /** Original comics colour (1972–2016); Marvel Legacy (2017) recoloured the Gems to match the films. */
+    comicsColor: stoneColor,
+    gauntlet: z.enum(['thumb', 'index', 'middle', 'ring', 'little', 'back']),
+    container: z.string().optional(),
+    mcuFirst: z.object({ title: z.string(), year: z.number().int() }),
+    comicsFirst: issue.optional(),
+    order: z.number().int(),
+  }),
+});
+
+/** Higher powers, grouped into tiers defined in lib/cosmic.ts. */
+const entities = defineCollection({
+  loader: yaml('entities'),
+  schema: sourced({
+    name: z.string(),
+    tier: z.enum(['supreme', 'judge', 'abstract', 'force', 'race']),
+    firstAppearance: issue,
+    creators: z.array(z.string()).min(1),
+    summary: z.string(),
+    onScreen: z.string().optional(),
+    /** A character page that covers the same being, if there is one. */
+    character: reference('characters').optional(),
+  }),
+});
+
 /** A learning-path step points at an entry in one of the collections above. */
 const step = z.object({
-  type: z.enum(['characters', 'rivalries', 'events', 'realms', 'factions']),
+  type: z.enum(['characters', 'rivalries', 'events', 'realms', 'factions', 'universes', 'stones', 'entities']),
   id: z.string(),
   note: z.string(),
 });
@@ -168,4 +215,4 @@ const paths = defineCollection({
   }),
 });
 
-export const collections = { realms, factions, characters, rivalries, events, paths };
+export const collections = { realms, factions, characters, rivalries, events, universes, stones, entities, paths };

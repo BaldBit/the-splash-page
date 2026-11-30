@@ -1,0 +1,9 @@
+name: "The Living Tribunal"
+tier: judge
+firstAppearance: { title: "Strange Tales #157", date: "1967-06" }
+creators: [Stan Lee, Marie Severin, Herb Trimpe]
+summary: "An entity that oversees and keeps balance across every reality in the multiverse."
+onScreen: "Planned to judge Thanos in Avengers: Endgame, but cut from the film."
+sources:
+  - { label: "Wikipedia: Living Tribunal", url: "https://en.wikipedia.org/wiki/Living_Tribunal" }
+verified: true

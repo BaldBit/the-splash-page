@@ -1,0 +1,13 @@
+name: "Mind Stone"
+ability: "Control minds, enhance the user's intelligence and create new life"
+mcuColor: yellow
+comicsColor: blue
+gauntlet: back
+container: "Loki's scepter, then Vision's forehead"
+mcuFirst: { title: "The Avengers", year: 2012 }
+comicsFirst: { title: "Captain Marvel #41", date: "1975-11" }
+order: 2
+sources:
+  - { label: "Wikipedia: Infinity Stones", url: "https://en.wikipedia.org/wiki/Infinity_Stones" }
+  - { label: "Wikipedia: Infinity Gems", url: "https://en.wikipedia.org/wiki/Infinity_Gems" }
+verified: true
