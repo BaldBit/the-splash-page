@@ -1,0 +1,39 @@
+name: Silver Surfer
+realName: Norrin Radd
+alignment: hero
+cluster: cosmic
+home: zenn-la
+firstAppearance: { title: "Fantastic Four #48", date: "1966-03" }
+creators: [Jack Kirby, Stan Lee]
+teams: [heralds-of-galactus, defenders]
+powers: [Power Cosmic, Faster-than-light flight, Near-invulnerability, Matter manipulation]
+powerGrid: { intelligence: 3, strength: 7, speed: 7, durability: 6, energy: 6, fighting: 2 }
+summary: >
+  A noble alien who traded his freedom to save his world, and became one of Marvel's great
+  tragic, philosophical heroes.
+origin: >
+  When Galactus comes to devour Zenn-La, Norrin Radd offers to serve as his herald, finding
+  other worlds for him to consume. Kirby added the character to the Galactus story on his own.
+mcu:
+  actor: Julia Garner
+  debut: { title: "The Fantastic Four: First Steps", year: 2025 }
+  deviations:
+    - aspect: Who wears the mantle
+      comics: Norrin Radd
+      mcu: Shalla-Bal, who in the comics is Norrin's love on Zenn-La
+      kind: changed
+images:
+  portrait:
+    src: ../../assets/characters/silver-surfer-portrait.jpg
+    alt: "A cosplayer dressed as Silver Surfer at a fan convention"
+    credit: "Ewen Roberts from San Diego, CA, United States"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:The_Silver_Surfer_(4836179419).jpg"
+  actor:
+    src: ../../assets/characters/silver-surfer-actor.jpg
+    alt: "Julia Garner, who plays Silver Surfer in the MCU"
+    credit: "Greg2600"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Julia_Garner_(2018).jpg"

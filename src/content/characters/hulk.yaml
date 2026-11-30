@@ -1,0 +1,43 @@
+name: Hulk
+realName: Bruce Banner
+alignment: hero
+cluster: avengers
+home: earth
+firstAppearance: { title: "The Incredible Hulk #1", date: "1962-05" }
+creators: [Stan Lee, Jack Kirby]
+teams: [avengers, defenders]
+powers: [Strength that grows with his anger, Regeneration, Near-invulnerability]
+powerGrid: { intelligence: 2, strength: 7, speed: 3, durability: 7, energy: 1, fighting: 4 }
+summary: >
+  A shy physicist who turns into a raging giant, a story about the monster inside everyone
+  and the cost of nuclear science.
+origin: >
+  Banner is caught in a gamma bomb test while saving teenager Rick Jones, who had wandered onto
+  the test site. In the first issue the Hulk was grey, then changed to green from issue #2.
+mcu:
+  actor: Mark Ruffalo (Edward Norton in 2008)
+  debut: { title: "The Incredible Hulk", year: 2008 }
+  deviations:
+    - aspect: How he becomes the Hulk
+      comics: Saving Rick Jones from a gamma bomb test
+      mcu: A gamma radiation experiment tied to super-soldier research
+      kind: changed
+    - aspect: Smart Hulk
+      comics: The "Professor Hulk" merged personality from the 1990s
+      mcu: "Banner merges with the Hulk off-screen before Avengers: Endgame (2019)"
+      kind: changed
+images:
+  portrait:
+    src: ../../assets/characters/hulk-portrait.jpg
+    alt: "A cosplayer dressed as Hulk at a fan convention"
+    credit: "GabboT"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:C2E2_2014_Contest_-_Incredeible_Hulk_(14105521161).jpg"
+  actor:
+    src: ../../assets/characters/hulk-actor.jpg
+    alt: "Mark Ruffalo, who plays Hulk in the MCU"
+    credit: "Gage Skidmore from Peoria, AZ, United States of America"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Mark_Ruffalo_(36201774756)_(cropped).jpg"

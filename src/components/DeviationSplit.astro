@@ -1,0 +1,128 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Deviation = NonNullable<CollectionEntry<'characters'>['data']['mcu']>['deviations'][number];
+
+interface Props {
+  deviations: Deviation[];
+  /** Shown above the rows when several characters' deviations are listed together. */
+  heading?: string;
+}
+
+const { deviations, heading } = Astro.props;
+const KIND_LABEL = { changed: 'Changed', merged: 'Merged', invented: 'MCU invention', omitted: 'Left out' };
+---
+
+<div class="split">
+  {heading && <h3>{heading}</h3>}
+  <div class="cols" aria-hidden="true">
+    <span class="eyebrow">In the comics</span>
+    <span class="eyebrow mcu">In the MCU</span>
+  </div>
+  {
+    deviations.map((d) => (
+      <article class="row">
+        <header>
+          <h4>{d.aspect}</h4>
+          <span class="chip" data-kind={d.kind}>
+            {KIND_LABEL[d.kind]}
+          </span>
+        </header>
+        <div class="sides">
+          <p class="comics">
+            <span class="label">Comics</span>
+            {d.comics}
+          </p>
+          <span class="arrow" aria-hidden="true">
+            →
+          </span>
+          <p class="screen">
+            <span class="label">MCU</span>
+            {d.mcu}
+          </p>
+        </div>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .split {
+    display: grid;
+    gap: 12px;
+  }
+  h3 {
+    margin: 8px 0 0;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 28px 1fr;
+    padding: 0 4px;
+  }
+  .cols .mcu {
+    grid-column: 3;
+    color: var(--mcu);
+  }
+  .row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+  .row header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  h4 {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .sides {
+    display: grid;
+    grid-template-columns: 1fr 28px 1fr;
+    align-items: stretch;
+  }
+  .sides p {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.92rem;
+  }
+  .comics {
+    background: var(--surface-2);
+  }
+  .screen {
+    background: color-mix(in srgb, var(--mcu) 12%, transparent);
+  }
+  .arrow {
+    display: grid;
+    place-items: center;
+    color: var(--text-muted);
+  }
+  .label {
+    display: none;
+  }
+  @media (max-width: 640px) {
+    .cols {
+      display: none;
+    }
+    .sides {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .arrow {
+      display: none;
+    }
+    .label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+  }
+</style>

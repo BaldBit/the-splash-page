@@ -1,0 +1,43 @@
+name: Loki
+realName: Loki Laufeyson
+alignment: villain
+cluster: avengers
+home: jotunheim
+firstAppearance: { title: "Journey into Mystery #85", date: "1962-10" }
+creators: [Stan Lee, Larry Lieber, Jack Kirby]
+teams: []
+powers: [Sorcery, Shapeshifting, Illusions, Near-immortality]
+powerGrid: { intelligence: 5, strength: 4, speed: 4, durability: 4, energy: 6, fighting: 3 }
+summary: >
+  The god of mischief, Thor's adopted brother. A schemer driven by jealousy, and in later
+  stories a more complicated antihero.
+origin: >
+  The son of the frost giant king Laufey, adopted by Odin after a war. Raised alongside Thor,
+  he grows resentful of living in his brother's shadow.
+mcu:
+  actor: Tom Hiddleston
+  debut: { title: "Thor", year: 2011 }
+  deviations:
+    - aspect: Character arc
+      comics: Mostly a villain for decades before later redemption stories
+      mcu: Shifts from villain to sympathetic antihero within a few films
+      kind: changed
+    - aspect: Variants and the TVA
+      comics: The Time Variance Authority exists, but Loki is not central to it
+      mcu: The Loki series (2021) builds its story around a time-displaced Loki and the TVA
+      kind: changed
+images:
+  portrait:
+    src: ../../assets/characters/loki-portrait.jpg
+    alt: "A cosplayer dressed as Loki at a fan convention"
+    credit: "William Tung from USA"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:WonderCon_2015_-_Loki_cosplay_-_without_background.jpg"
+  actor:
+    src: ../../assets/characters/loki-actor.jpg
+    alt: "Tom Hiddleston, who plays Loki in the MCU"
+    credit: "Kevin Payravi"
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+    source: "https://commons.wikimedia.org/wiki/File:Tom_Hiddleston_at_the_2024_Toronto_International_Film_Festival_(cropped).jpg"

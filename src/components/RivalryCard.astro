@@ -1,0 +1,62 @@
+---
+import type { Rivalry } from '../lib/data';
+import { formatCoverDate } from '../lib/eras';
+import CharacterPhoto from './CharacterPhoto.astro';
+
+interface Props {
+  rivalry: Rivalry;
+}
+
+const { id, a, b, data } = Astro.props.rivalry;
+---
+
+<a class="card lift rivalry" href={`/versus/${id}/`}>
+  <span class="faces" aria-hidden="true">
+    <CharacterPhoto character={a} width={64} ratio={1} round />
+    <CharacterPhoto character={b} width={64} ratio={1} round />
+  </span>
+  <span class="eyebrow">{data.kind} · since {formatCoverDate(data.firstMeeting.date)}</span>
+  <span class="sides">
+    <span data-alignment={a.data.alignment}>{a.data.name}</span>
+    <span class="x" aria-label="versus">×</span>
+    <span data-alignment={b.data.alignment}>{b.data.name}</span>
+  </span>
+  <span class="dynamic muted">{data.dynamic}</span>
+</a>
+
+<style>
+  .rivalry {
+    display: grid;
+    gap: 8px;
+    padding: 20px;
+    text-decoration: none;
+  }
+  .faces {
+    display: flex;
+  }
+  .faces :global(.photo) {
+    width: 64px;
+  }
+  .faces :global(.photo + .photo) {
+    margin-left: -14px;
+  }
+  .faces :global(img),
+  .faces :global(.placeholder) {
+    border: 3px solid var(--surface);
+  }
+  .sides {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .sides [data-alignment] {
+    color: var(--accent);
+  }
+  .x {
+    color: var(--text-muted);
+    margin: 0 6px;
+  }
+  .dynamic {
+    font-size: 0.9rem;
+  }
+</style>

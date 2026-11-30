@@ -1,0 +1,40 @@
+name: Professor X
+realName: Charles Xavier
+alignment: hero
+cluster: x-men
+home: earth
+firstAppearance: { title: "The X-Men #1", date: "1963-09" }
+creators: [Stan Lee, Jack Kirby]
+teams: [x-men]
+powers: [World's most powerful telepath, Mind control, Cerebro mutant detection]
+powerGrid: { intelligence: 5, strength: 2, speed: 2, durability: 2, energy: 5, fighting: 3 }
+summary: >
+  Founder of the X-Men and a school for young mutants, who dreams of mutants and humans
+  living together peacefully.
+origin: >
+  A mutant telepath from a wealthy family, Xavier befriends Magneto, then splits from him
+  over how mutants should answer human fear. He founds his school to train mutants to protect
+  a world that hates them.
+mcu:
+  actor: Patrick Stewart
+  debut: { title: "Doctor Strange in the Multiverse of Madness", year: 2022 }
+  deviations:
+    - aspect: Role
+      comics: Leader and mentor of the X-Men in the main universe
+      mcu: Appears only as an alternate-universe member of the Illuminati, killed by the Scarlet Witch
+      kind: changed
+images:
+  portrait:
+    src: ../../assets/characters/professor-x-portrait.jpg
+    alt: "A cosplayer dressed as Professor X at a fan convention"
+    credit: "William Tung from USA"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:SDCC13_-_Professor_X.jpg"
+  actor:
+    src: ../../assets/characters/professor-x-actor.jpg
+    alt: "Patrick Stewart, who plays Professor X in the MCU"
+    credit: "Gage Skidmore"
+    license: "CC BY-SA 3.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+    source: "https://commons.wikimedia.org/wiki/File:Patrick_Stewart_by_Gage_Skidmore_2.jpg"

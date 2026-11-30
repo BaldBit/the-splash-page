@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPaths } from '../../lib/data';
+
+const paths = await getPaths();
+---
+
+<Base title="Learn" description="Guided routes through the Marvel universe for MCU fans.">
+  <div class="container">
+    <header class="page-head">
+      <p class="eyebrow">Learning paths</p>
+      <h1>Guided routes for the curious MCU fan</h1>
+      <p class="lede">Each route is a short, ordered tour through characters, rivalries, events and realms, with a note at every stop on why it matters.</p>
+    </header>
+    <div class="list">
+      {
+        paths.map((p, i) => (
+          <a class="card lift path" href={`/paths/${p.id}/`}>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="eyebrow">{p.data.steps.length} stops</span>
+            <h2>{p.data.title}</h2>
+            <p>{p.data.summary}</p>
+            <p class="muted small">For: {p.data.audience}</p>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</Base>
+
+<style>
+  .list {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  }
+  .path {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding: 24px;
+    text-decoration: none;
+  }
+  .num {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--mcu);
+  }
+  .path h2 {
+    font-size: 1.3rem;
+    margin: 0;
+  }
+  .path p {
+    margin: 0;
+  }
+  .small {
+    font-size: 0.82rem;
+  }
+</style>

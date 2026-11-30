@@ -1,0 +1,188 @@
+---
+import type { GetStaticPaths } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPaths, resolveStep } from '../../lib/data';
+
+export const getStaticPaths = (async () => {
+  const paths = await getPaths();
+  return paths.map((path) => ({ params: { id: path.id }, props: { path } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  path: CollectionEntry<'paths'>;
+}
+
+const { id, data } = Astro.props.path;
+const steps = await Promise.all(data.steps.map((s) => resolveStep(s, id)));
+---
+
+<Base title={data.title} description={data.summary}>
+  <article class="container" data-path={id}>
+    <header class="page-head">
+      <p class="eyebrow">Learning path · {steps.length} stops</p>
+      <h1>{data.title}</h1>
+      <p class="lede">{data.summary}</p>
+      <p class="muted">For: {data.audience}</p>
+    </header>
+
+    <div class="progress card" aria-live="polite">
+      <span class="bar"><span class="fill" style="width:0%"></span></span>
+      <span class="count">0 of {steps.length} explored</span>
+    </div>
+
+    <ol class="route">
+      {
+        steps.map((s, i) => (
+          <li class="stop">
+            <span class="num" aria-hidden="true">
+              {i + 1}
+            </span>
+            <div class="card body">
+              <span class="eyebrow">{s.label}</span>
+              <h2>
+                <a href={s.href}>{s.title}</a>
+              </h2>
+              <p>{s.note}</p>
+              <label class="done">
+                <input type="checkbox" data-step={`${s.type}/${s.id}`} />
+                Mark as explored
+              </label>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </article>
+</Base>
+
+<script>
+  // Progress is a per-browser convenience, so localStorage is enough; the page still works if storage is blocked.
+  const article = document.querySelector<HTMLElement>('[data-path]')!;
+  const key = `path-progress:${article.dataset.path}`;
+  const boxes = [...article.querySelectorAll<HTMLInputElement>('input[data-step]')];
+  const fill = article.querySelector<HTMLElement>('.fill')!;
+  const count = article.querySelector<HTMLElement>('.count')!;
+
+  const load = (): string[] => {
+    try {
+      return JSON.parse(localStorage.getItem(key) ?? '[]');
+    } catch {
+      return [];
+    }
+  };
+  const save = (done: string[]) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(done));
+    } catch {
+      /* storage unavailable: progress just won't persist */
+    }
+  };
+  const update = () => {
+    const done = boxes.filter((b) => b.checked);
+    boxes.forEach((b) => b.closest('.stop')!.classList.toggle('is-done', b.checked));
+    fill.style.width = `${(done.length / boxes.length) * 100}%`;
+    count.textContent = `${done.length} of ${boxes.length} explored`;
+    save(done.map((b) => b.dataset.step!));
+  };
+
+  const saved = new Set(load());
+  boxes.forEach((b) => {
+    b.checked = saved.has(b.dataset.step!);
+    b.addEventListener('change', update);
+  });
+  update();
+</script>
+
+<style>
+  .progress {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    margin-bottom: var(--space);
+    position: sticky;
+    top: 72px;
+    z-index: 2;
+  }
+  .bar {
+    flex: 1;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .fill {
+    display: block;
+    height: 100%;
+    background: var(--mcu);
+    transition: width 250ms;
+  }
+  .count {
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .route {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: relative;
+  }
+  .route::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 20px;
+    bottom: 20px;
+    width: 2px;
+    background: var(--border);
+  }
+  .stop {
+    position: relative;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .num {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+  .is-done .num {
+    background: var(--mcu);
+    border-color: var(--mcu);
+    color: var(--surface);
+  }
+  .body {
+    padding: 16px 20px;
+  }
+  .body h2 {
+    font-size: 1.25rem;
+    margin: 2px 0 6px;
+  }
+  .body p {
+    margin: 0 0 10px;
+  }
+  .done {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  .done input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--mcu);
+  }
+</style>

@@ -1,0 +1,47 @@
+name: Thanos
+realName: Thanos of Titan
+alignment: villain
+cluster: cosmic
+home: titan
+firstAppearance: { title: "Iron Man #55", date: "1973-02" }
+creators: [Jim Starlin, Mike Friedrich]
+teams: []
+powers: [Titanic strength and durability, Genius intellect, Cosmic energy, Master strategist]
+powerGrid: { intelligence: 6, strength: 7, speed: 4, durability: 6, energy: 6, fighting: 4 }
+summary: >
+  The Mad Titan: a nihilist warlord obsessed with death, who becomes the universe's greatest
+  threat when he gathers the Infinity Gems.
+origin: >
+  Born on Saturn's moon Titan with a deformity that horrifies his people, Thanos falls in love
+  with Death herself and devotes his life to winning her favour through slaughter.
+mcu:
+  actor: Josh Brolin (Damion Poitier in the 2012 cameo)
+  debut: { title: "The Avengers", year: 2012 }
+  deviations:
+    - aspect: Motive
+      comics: Wins the love of the cosmic entity Death
+      mcu: Halves all life so the remaining half has enough resources
+      kind: changed
+    - aspect: Gamora
+      comics: His adopted daughter who betrays him
+      mcu: Also his adopted daughter, whom he sacrifices to gain the Soul Stone
+      kind: invented
+    - aspect: Titan
+      comics: A moon of Saturn
+      mcu: A distant planet already ruined by overpopulation
+      kind: changed
+images:
+  portrait:
+    src: ../../assets/characters/thanos-portrait.jpg
+    alt: "A cosplayer dressed as Thanos at a fan convention"
+    credit: "Super Festivals from Ft. Lauderdale, USA"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Cosplay_of_Thanos_at_GalaxyCon_Richmond_2020_(49666476501).jpg"
+  actor:
+    src: ../../assets/characters/thanos-actor.jpg
+    alt: "Josh Brolin, who plays Thanos in the MCU"
+    credit: "Gage Skidmore"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Josh_Brolin_SDCC_2014.jpg"

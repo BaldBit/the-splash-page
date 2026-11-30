@@ -1,0 +1,47 @@
+name: Spider-Man
+realName: Peter Parker
+alignment: hero
+cluster: spider-verse
+home: earth
+firstAppearance: { title: "Amazing Fantasy #15", date: "1962-08" }
+creators: [Stan Lee, Steve Ditko]
+teams: [avengers]
+powers: [Wall-crawling, Spider-sense, Super strength and agility, Web-shooters he invented]
+powerGrid: { intelligence: 4, strength: 4, speed: 3, durability: 3, energy: 1, fighting: 4 }
+summary: >
+  A teenager with money problems and spider powers who learns, at great cost, that great
+  power brings great responsibility.
+origin: >
+  Bitten by a radioactive spider, Peter uses his powers for fame and lets a fleeing thief go.
+  The same thief later kills his Uncle Ben.
+mcu:
+  actor: Tom Holland
+  debut: { title: "Captain America: Civil War", year: 2016 }
+  deviations:
+    - aspect: The death that defines him
+      comics: Uncle Ben, killed by a burglar Peter could have stopped
+      mcu: "Aunt May, killed by the Green Goblin in Spider-Man: No Way Home (2021)"
+      kind: changed
+    - aspect: Mentor and suit
+      comics: Self-made suit; no Tony Stark mentorship
+      mcu: Recruited and equipped by Tony Stark
+      kind: invented
+    - aspect: MJ
+      comics: Mary Jane Watson
+      mcu: Michelle Jones, a new character who goes by MJ
+      kind: changed
+images:
+  portrait:
+    src: ../../assets/characters/spider-man-portrait.jpg
+    alt: "Cosplayers dressed as Spider-Man and other spider-heroes at a fan convention"
+    credit: "LostplanetKD73"
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+    source: "https://commons.wikimedia.org/wiki/File:Winter_Con_2016_Cosplay_of_Iron_Spider,_Spider-Man,_Spider-Gwen,_and_Silk.jpg"
+  actor:
+    src: ../../assets/characters/spider-man-actor.jpg
+    alt: "Tom Holland, who plays Spider-Man in the MCU"
+    credit: "Gage Skidmore"
+    license: "CC BY-SA 3.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+    source: "https://commons.wikimedia.org/wiki/File:Tom_Holland_by_Gage_Skidmore.jpg"

@@ -1,0 +1,43 @@
+name: Black Panther
+realName: T'Challa
+alignment: hero
+cluster: avengers
+home: wakanda
+firstAppearance: { title: "Fantastic Four #52", date: "1966-07" }
+creators: [Stan Lee, Jack Kirby]
+teams: [avengers]
+powers: [Heart-shaped herb enhancement, Vibranium suit, Genius strategist, King of Wakanda]
+powerGrid: { intelligence: 5, strength: 3, speed: 3, durability: 3, energy: 1, fighting: 5 }
+summary: >
+  King of Wakanda, a hidden African nation that is the most technologically advanced on Earth.
+  He is mainstream comics' first Black superhero.
+origin: >
+  After his father T'Chaka is killed by the thief Ulysses Klaue, T'Challa earns the mantle of
+  the Black Panther through ritual combat and the heart-shaped herb.
+mcu:
+  actor: Chadwick Boseman
+  debut: { title: "Captain America: Civil War", year: 2016 }
+  deviations:
+    - aspect: Father's death
+      comics: Killed by Ulysses Klaue
+      mcu: Killed in a bombing at the UN in Vienna, framed on Bucky Barnes
+      kind: changed
+    - aspect: Successor
+      comics: Shuri takes the mantle in 2009 while T'Challa lives
+      mcu: Shuri becomes Black Panther in Wakanda Forever (2022) after T'Challa's death, following Boseman's passing
+      kind: changed
+images:
+  portrait:
+    src: ../../assets/characters/black-panther-portrait.jpg
+    alt: "A cosplayer dressed as Black Panther at a fan convention"
+    credit: "danifesto"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Cosplay_of_the_Black_Panther_ComicCon_2009.jpg"
+  actor:
+    src: ../../assets/characters/black-panther-actor.jpg
+    alt: "Chadwick Boseman, who plays Black Panther in the MCU"
+    credit: "Gage Skidmore from Peoria, AZ, United States of America"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Chadwick_Boseman_(28017825484)_(cropped_2).jpg"

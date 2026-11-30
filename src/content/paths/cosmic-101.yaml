@@ -1,0 +1,12 @@
+title: "Cosmic Marvel 101"
+audience: Anyone who wondered who Thanos was before Infinity War
+summary: Gods, heralds and world-eaters. This is the side of Marvel that powers the MCU's Infinity Saga.
+order: 3
+steps:
+  - { type: characters, id: galactus, note: "The cosmic threat everyone else is measured against." }
+  - { type: rivalries, id: silver-surfer-vs-galactus, note: "The 1966 Galactus Trilogy, Marvel's first cosmic epic." }
+  - { type: realms, id: zenn-la, note: "The world the Surfer gave up his freedom to save." }
+  - { type: characters, id: thanos, note: "Introduced in 1973 by Jim Starlin." }
+  - { type: realms, id: titan, note: "A moon in the comics and a dead planet on film." }
+  - { type: events, id: infinity-gauntlet, note: "The 1991 story behind Infinity War and Endgame." }
+  - { type: rivalries, id: iron-man-vs-thanos, note: "How the films turned a cosmic villain into Tony Stark's enemy." }

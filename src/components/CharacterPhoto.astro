@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  character: CollectionEntry<'characters'>;
+  /** portrait = the character (cosplay photo); actor = the MCU performer. */
+  kind?: 'portrait' | 'actor';
+  /** Rendered width in CSS pixels at its largest; drives the generated image sizes. */
+  width: number;
+  /** Width / height. Photos are cropped to fill. */
+  ratio?: number;
+  round?: boolean;
+  /** Show the photographer and license under the image. Small thumbnails rely on the credits page instead. */
+  credit?: boolean;
+  /** Load immediately with high priority: for the main image above the fold. */
+  eager?: boolean;
+  class?: string;
+}
+
+const { character, kind = 'portrait', width, ratio = 4 / 5, round = false, credit = false, eager = false, class: className } = Astro.props;
+const photo = character.data.images[kind];
+const initials = character.data.name
+  .replace(/^The /, '')
+  .split(/[\s-]+/)
+  .map((w) => w[0])
+  .join('')
+  .slice(0, 2);
+const height = Math.round(width / ratio);
+---
+
+<figure class:list={['photo', { round }, className]} data-alignment={character.data.alignment} style={`--ratio:${ratio}`}>
+  {
+    photo ? (
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        width={width}
+        height={height}
+        widths={[width, width * 2]}
+        sizes={`${width}px`}
+        fit="cover"
+        position="top"
+        title={`Photo: ${photo.credit} (${photo.license})`}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : 'auto'}
+      />
+    ) : (
+      <div class="placeholder" role="img" aria-label={`${character.data.name} (no free-licensed photo available)`}>
+        <span>{initials}</span>
+      </div>
+    )
+  }
+  {
+    credit && photo && (
+      <figcaption>
+        Photo: <a href={photo.source}>{photo.credit}</a>,{' '}
+        {photo.licenseUrl ? <a href={photo.licenseUrl}>{photo.license}</a> : photo.license}
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .photo {
+    margin: 0;
+    min-width: 0;
+  }
+  img,
+  .placeholder {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--ratio);
+    object-fit: cover;
+    object-position: 50% 15%;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+  }
+  .round img,
+  .round .placeholder {
+    border-radius: 50%;
+  }
+  .placeholder {
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 60%),
+      repeating-linear-gradient(135deg, transparent 0 10px, color-mix(in srgb, var(--accent) 8%, transparent) 10px 11px),
+      var(--surface-2);
+  }
+  .placeholder span {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1rem, 30cqi, 4rem);
+    color: var(--accent);
+    letter-spacing: -0.04em;
+  }
+  .photo {
+    container-type: inline-size;
+  }
+  figcaption {
+    margin-top: 6px;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+  }
+  figcaption a {
+    color: inherit;
+  }
+</style>

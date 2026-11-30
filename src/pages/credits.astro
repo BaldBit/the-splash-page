@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import CharacterPhoto from '../components/CharacterPhoto.astro';
+import { getCharacters } from '../lib/data';
+
+const characters = await getCharacters();
+const KIND_LABEL = { portrait: 'Cosplay portrait', actor: 'MCU actor' } as const;
+const rows = characters.flatMap((c) =>
+  (['portrait', 'actor'] as const).flatMap((kind) => {
+    const photo = c.data.images[kind];
+    return photo ? [{ c, kind, photo }] : [];
+  }),
+);
+---
+
+<Base title="Photo credits" description="Credits and licenses for every photo on Continuity Atlas.">
+  <div class="container">
+    <header class="page-head">
+      <p class="eyebrow">Credits</p>
+      <h1>Photo credits</h1>
+      <p class="lede">
+        All photos come from Wikimedia Commons under Creative Commons or public-domain terms, resized and cropped for this
+        site. Portraits show fans in cosplay, not official artwork. Images under CC BY-SA remain under that license.
+      </p>
+    </header>
+
+    <ul class="credits">
+      {
+        rows.map(({ c, kind, photo }) => (
+          <li class="card">
+            <CharacterPhoto character={c} kind={kind} width={72} ratio={1} round />
+            <div>
+              <strong>
+                <a href={`/characters/${c.id}/`}>{c.data.name}</a>
+              </strong>
+              <span class="muted"> · {KIND_LABEL[kind]}</span>
+              <p>
+                <a href={photo.source}>{photo.alt}</a>
+                <br />
+                by {photo.credit}, {photo.licenseUrl ? <a href={photo.licenseUrl}>{photo.license}</a> : photo.license}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .credits {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  }
+  .credits li {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 14px;
+    align-items: center;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+  }
+  .credits p {
+    margin: 4px 0 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .credits p a {
+    color: var(--text);
+  }
+</style>

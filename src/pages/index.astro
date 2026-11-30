@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import UniverseMap from '../components/UniverseMap.astro';
+import { getPaths } from '../lib/data';
+
+const paths = await getPaths();
+---
+
+<Base title="Continuity Atlas">
+  <div class="container">
+    <header class="page-head">
+      <p class="eyebrow">A visual guide to the comics behind the movies</p>
+      <h1>Who they were on the page, and what the screen changed.</h1>
+      <p class="lede">
+        Zoom from teams to characters to the comic issue where each rivalry began. Then follow the timeline to see
+        how long each story took to reach the screen.
+      </p>
+    </header>
+
+    <UniverseMap />
+
+    <section class="section" aria-labelledby="next-heading">
+      <h2 id="next-heading">New here? Take a guided route</h2>
+      <div class="grid">
+        {
+          paths.map((p) => (
+            <a class="card lift path" href={`/paths/${p.id}/`}>
+              <span class="eyebrow">{p.data.steps.length} stops</span>
+              <h3>{p.data.title}</h3>
+              <p class="muted">{p.data.summary}</p>
+            </a>
+          ))
+        }
+        <a class="card lift path" href="/timeline/">
+          <span class="eyebrow">Explore</span>
+          <h3>Comics → film timeline</h3>
+          <p class="muted">Every first appearance from 1941 onwards, linked to the film that adapted it.</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .path {
+    display: block;
+    padding: 20px;
+    text-decoration: none;
+  }
+  .path h3 {
+    margin-top: 6px;
+  }
+  .path p {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+</style>

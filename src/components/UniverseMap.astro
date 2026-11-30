@@ -1,0 +1,514 @@
+---
+import { CLUSTERS } from '../lib/clusters';
+import { getCharacters, getRivalries } from '../lib/data';
+import { formatCoverDate } from '../lib/eras';
+import { layoutUniverse, MAP_HEIGHT, MAP_WIDTH } from '../lib/mapLayout';
+import { getImage } from 'astro:assets';
+
+const characters = await getCharacters();
+const rivalries = await getRivalries();
+const { position, clusters } = layoutUniverse(characters, rivalries);
+
+// Small square face crops for the nodes, generated at build time.
+const faces = new Map(
+  await Promise.all(
+    characters
+      .filter((c) => c.data.images.portrait)
+      .map(async (c) => {
+        const img = await getImage({ src: c.data.images.portrait!.src, width: 256, height: 256, fit: 'cover', position: 'top', format: 'webp' });
+        return [c.id, img.src] as const;
+      }),
+  ),
+);
+
+const edges = rivalries.map((r) => {
+  const p0 = position(r.a.id);
+  const p1 = position(r.b.id);
+  // Bow each edge slightly so edges between the same nodes don't overlap and labels have room.
+  const dx = p1.x - p0.x;
+  const dy = p1.y - p0.y;
+  const c = { x: (p0.x + p1.x) / 2 - dy * 0.15, y: (p0.y + p1.y) / 2 + dx * 0.15 };
+  const mid = { x: 0.25 * p0.x + 0.5 * c.x + 0.25 * p1.x, y: 0.25 * p0.y + 0.5 * c.y + 0.25 * p1.y };
+  return { r, d: `M${p0.x},${p0.y} Q${c.x},${c.y} ${p1.x},${p1.y}`, mid };
+});
+---
+
+<section class="map-shell card" aria-labelledby="map-title">
+  <div class="map-toolbar">
+    <div>
+      <h2 id="map-title" class="eyebrow">Universe map</h2>
+      <ol class="levels" aria-label="Zoom levels">
+        <li data-for="clusters">Clusters</li>
+        <li data-for="characters">Characters</li>
+        <li data-for="details">Relationships</li>
+        <li data-for="profile">Profiles</li>
+      </ol>
+    </div>
+    <div class="buttons" role="group" aria-label="Map zoom">
+      <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+      <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+      <button type="button" data-zoom="reset">Reset</button>
+    </div>
+  </div>
+
+  <svg
+    class="map"
+    viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
+    data-level="clusters"
+    style="--u:1.4;--g:1;--gf:1"
+    role="group"
+    aria-label="Map of heroes, villains and their rivalries. Scroll or pinch to zoom, drag to pan."
+  >
+    <defs>
+      <clipPath id="face-clip" clipPathUnits="objectBoundingBox">
+        <circle cx="0.5" cy="0.5" r="0.5" />
+      </clipPath>
+    </defs>
+    <g class="viewport">
+      {
+        clusters.map((c) => (
+          <g class="cluster" data-cluster={c.id} data-x={c.x} data-y={c.y} data-r={c.r} style={`--cluster:${c.color}`}>
+            <circle cx={c.x} cy={c.y} r={c.r} />
+            <text class="cluster-label" x={c.x} y={c.y - c.r - 18}>
+              {c.name}
+            </text>
+            <text class="cluster-count" x={c.x} y={c.y + c.r + 14}>
+              {c.count} characters · click to zoom
+            </text>
+          </g>
+        ))
+      }
+
+      {
+        edges.map(({ r, d, mid }) => (
+          <g class="edge" data-a={r.a.id} data-b={r.b.id} data-kind={r.data.kind}>
+            <path d={d} />
+            <a href={`/versus/${r.id}/`} class="edge-label">
+              <text x={mid.x} y={mid.y}>
+                <tspan x={mid.x} class="edge-kind">{r.data.kind}</tspan>
+                <tspan x={mid.x} dy="1.3em">
+                  met in {r.data.firstMeeting.title} · {formatCoverDate(r.data.firstMeeting.date)}
+                </tspan>
+              </text>
+            </a>
+          </g>
+        ))
+      }
+
+      {
+        characters.map((c) => {
+          const p = position(c.id);
+          return (
+            <a class="node" href={`/characters/${c.id}/`} data-id={c.id} data-x={p.x} data-y={p.y} data-alignment={c.data.alignment}>
+              <title>{`${c.data.name} (${c.data.alignment})`}</title>
+              <circle cx={p.x} cy={p.y} />
+              {faces.has(c.id) && (
+                <g transform={`translate(${p.x},${p.y})`}>
+                  <g class="face">
+                    <image href={faces.get(c.id)} x="-0.5" y="-0.5" width="1" height="1" clip-path="url(#face-clip)" preserveAspectRatio="xMidYMin slice" />
+                  </g>
+                </g>
+              )}
+              <text class="node-label" x={p.x} y={p.y}>
+                {c.data.name}
+              </text>
+              <text class="node-info" x={p.x} y={p.y}>
+                <tspan x={p.x}>{c.data.realName}</tspan>
+                <tspan x={p.x} dy="1.4em">
+                  First: {c.data.firstAppearance.title} · {formatCoverDate(c.data.firstAppearance.date)}
+                </tspan>
+                {c.data.mcu && (
+                  <tspan x={p.x} dy="1.4em">
+                    MCU: {c.data.mcu.debut.title} ({c.data.mcu.debut.year})
+                  </tspan>
+                )}
+                <tspan x={p.x} dy="1.8em" class="open">
+                  Open profile →
+                </tspan>
+              </text>
+            </a>
+          );
+        })
+      }
+    </g>
+  </svg>
+
+  <p class="hint muted">Scroll or pinch to zoom, drag to pan. Click a cluster to dive in, click a character to zoom to its profile, and click again to open its page.</p>
+</section>
+
+<details class="map-list">
+  <summary>Browse the map as a list</summary>
+  <div class="list-grid">
+    {
+      clusters.map((c) => (
+        <div>
+          <h3>{CLUSTERS[c.id].name}</h3>
+          <ul>
+            {characters
+              .filter((ch) => ch.data.cluster === c.id)
+              .map((ch) => (
+                <li>
+                  <a href={`/characters/${ch.id}/`}>{ch.data.name}</a> <span class="muted">· {ch.data.alignment}</span>
+                </li>
+              ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</details>
+
+<script>
+  import { select, zoom, zoomIdentity, type D3ZoomEvent } from 'd3';
+
+  const svg = document.querySelector<SVGSVGElement>('svg.map');
+  if (svg) {
+    const root = select(svg);
+    const viewport = root.select<SVGGElement>('.viewport');
+    const [, , width, height] = svg.getAttribute('viewBox')!.split(' ').map(Number);
+
+    // Semantic zoom: the zoom factor picks which layer of detail the CSS shows.
+    const levelFor = (k: number) => (k < 1.6 ? 'clusters' : k < 3 ? 'characters' : k < 8 ? 'details' : 'profile');
+
+    // Text and nodes are sized in screen pixels, not map units, so they stay readable on any
+    // screen width. --u converts screen px to map units at the current zoom; --g makes detail
+    // grow gently as you zoom in (k^0.25) instead of staying fixed or scaling with the map;
+    // --gf grows nodes faster (k^0.6).
+    let currentK = 1;
+    const applySizing = () => {
+      const screenPerUnit = (svg.getBoundingClientRect().width / width) * currentK;
+      svg.style.setProperty('--u', String(1 / screenPerUnit));
+      svg.style.setProperty('--g', String(Math.pow(currentK, 0.25)));
+      // Nodes and faces grow faster than text, so zooming into one character makes it the focus.
+      svg.style.setProperty('--gf', String(Math.pow(currentK, 0.6)));
+    };
+    new ResizeObserver(applySizing).observe(svg);
+
+    const behavior = zoom<SVGSVGElement, unknown>()
+      .scaleExtent([0.8, 20])
+      .translateExtent([
+        [-200, -200],
+        [width + 200, height + 200],
+      ])
+      .on('zoom', (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
+        const { k } = event.transform;
+        viewport.attr('transform', event.transform.toString());
+        currentK = k;
+        applySizing();
+        svg.dataset.level = levelFor(k);
+      });
+    root.call(behavior).on('dblclick.zoom', null);
+
+    const zoomTo = (x: number, y: number, k: number) =>
+      root
+        .transition()
+        .duration(650)
+        .call(behavior.transform, zoomIdentity.translate(width / 2, height / 2).scale(k).translate(-x, -y));
+
+    svg.querySelectorAll<SVGGElement>('.cluster').forEach((g) => {
+      g.addEventListener('click', () => {
+        if (svg.dataset.level !== 'clusters') return;
+        const r = Number(g.dataset.r);
+        zoomTo(Number(g.dataset.x), Number(g.dataset.y), Math.min(height / (r * 2.2), 3.2));
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const action = button.dataset.zoom;
+        if (action === 'reset') root.transition().duration(500).call(behavior.transform, zoomIdentity);
+        else root.transition().duration(300).call(behavior.scaleBy, action === 'in' ? 1.6 : 1 / 1.6);
+      });
+    });
+
+    svg.querySelectorAll<SVGAElement>('.node').forEach((node) => {
+      node.addEventListener('click', (e) => {
+        if (svg.dataset.level === 'profile') return;
+        e.preventDefault();
+        // Centre slightly below the node so its profile text, which sits underneath, is in view.
+        const k = 12;
+        const screenPerUnit = (svg.getBoundingClientRect().width / width) * k;
+        zoomTo(Number(node.dataset.x), Number(node.dataset.y) + 70 / screenPerUnit, k);
+      });
+    });
+
+    // Highlight a character's rivalries on hover or keyboard focus.
+    const edges = [...svg.querySelectorAll<SVGGElement>('.edge')];
+    const focusOn = (id: string | null) => {
+      svg.classList.toggle('has-focus', id !== null);
+      edges.forEach((e) => e.classList.toggle('active', id !== null && (e.dataset.a === id || e.dataset.b === id)));
+    };
+    svg.querySelectorAll<SVGAElement>('.node').forEach((node) => {
+      const id = node.dataset.id!;
+      node.addEventListener('mouseenter', () => focusOn(id));
+      node.addEventListener('mouseleave', () => focusOn(null));
+      node.addEventListener('focus', () => focusOn(id));
+      node.addEventListener('blur', () => focusOn(null));
+    });
+  }
+</script>
+
+<style>
+  .map-shell {
+    padding: 0;
+    overflow: hidden;
+  }
+  .map-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .map-toolbar h2 {
+    margin: 0;
+  }
+  .levels {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 6px 0 0;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .levels li + li::before {
+    content: '→ ';
+  }
+  .buttons {
+    display: flex;
+    gap: 6px;
+  }
+  button {
+    font: inherit;
+    font-weight: 600;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+  }
+  button:hover {
+    border-color: var(--text-muted);
+  }
+
+  .map {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 78vh;
+    aspect-ratio: 16 / 11;
+    background:
+      radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0) 0 0 / 28px 28px,
+      var(--surface);
+    cursor: grab;
+    touch-action: none;
+  }
+  @media (max-width: 700px) {
+    /* A taller canvas on narrow screens leaves room for a zoomed-in profile. */
+    .map {
+      aspect-ratio: 4 / 5;
+      max-height: 70vh;
+    }
+  }
+  .map:active {
+    cursor: grabbing;
+  }
+
+  /* Clusters */
+  .cluster circle {
+    fill: color-mix(in srgb, var(--cluster) 10%, transparent);
+    stroke: color-mix(in srgb, var(--cluster) 45%, transparent);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 6;
+    vector-effect: non-scaling-stroke;
+    transition: fill 200ms;
+  }
+  .map[data-level='clusters'] .cluster {
+    cursor: zoom-in;
+  }
+  .map[data-level='clusters'] .cluster:hover circle {
+    fill: color-mix(in srgb, var(--cluster) 18%, transparent);
+  }
+  .cluster-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: calc(30px * var(--u));
+    text-anchor: middle;
+    fill: var(--cluster);
+    letter-spacing: -0.02em;
+    pointer-events: none;
+    transition: opacity 250ms;
+  }
+  .cluster-count {
+    dominant-baseline: hanging;
+    font-size: calc(12px * var(--u));
+    text-anchor: middle;
+    fill: var(--text-muted);
+    pointer-events: none;
+    transition: opacity 250ms;
+  }
+
+  /* Edges */
+  .edge path {
+    fill: none;
+    stroke: var(--text-muted);
+    stroke-opacity: 0.35;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+    transition: stroke-opacity 200ms, stroke 200ms;
+  }
+  .edge[data-kind='nemesis'] path {
+    stroke: var(--villain);
+    stroke-opacity: 0.45;
+  }
+  .edge[data-kind='rival'] path {
+    stroke-dasharray: 5 4;
+  }
+  .has-focus .edge path {
+    stroke-opacity: 0.08;
+  }
+  .has-focus .edge.active path {
+    stroke-opacity: 1;
+    stroke-width: 2.5;
+  }
+  .edge-label text {
+    font-size: calc(8.5px * var(--u) * var(--g));
+    text-anchor: middle;
+    fill: var(--text-muted);
+    paint-order: stroke;
+    stroke: var(--surface);
+    stroke-width: calc(3px * var(--u) * var(--g));
+    transition: opacity 250ms;
+  }
+  .edge-kind {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    fill: var(--text);
+  }
+  .edge-label:hover text {
+    fill: var(--text);
+    text-decoration: underline;
+  }
+
+  /* Nodes */
+  .node circle {
+    r: calc(9px * var(--u) * var(--gf));
+    fill: var(--accent);
+    stroke: var(--surface);
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke;
+  }
+  .face {
+    transform: scale(calc(15 * var(--u) * var(--gf)));
+    pointer-events: none;
+  }
+  .node:hover circle,
+  .node:focus-visible circle {
+    stroke: var(--text);
+  }
+  .node-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: calc(11px * var(--u) * var(--g));
+    fill: var(--text);
+    text-anchor: middle;
+    transform: translateY(calc(var(--u) * (9px * var(--gf) + 14px * var(--g))));
+    paint-order: stroke;
+    stroke: var(--surface);
+    stroke-width: calc(3px * var(--u) * var(--g));
+    transition: opacity 250ms;
+  }
+
+  /* Semantic zoom levels */
+  .map[data-level='clusters'] :is(.node-label, .edge-label) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .node-info {
+    font-size: calc(9px * var(--u) * var(--g));
+    fill: var(--text-muted);
+    text-anchor: middle;
+    transform: translateY(calc(var(--u) * (9px * var(--gf) + 30px * var(--g))));
+    paint-order: stroke;
+    stroke: var(--surface);
+    stroke-width: calc(3px * var(--u) * var(--g));
+    transition: opacity 250ms;
+  }
+  .node-info .open {
+    font-weight: 700;
+    fill: var(--accent);
+  }
+  .map:not([data-level='profile']) .node-info {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .map:not([data-level='profile']) .node {
+    cursor: zoom-in;
+  }
+  .map:is([data-level='characters'], [data-level='profile']) .edge-label {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .map:not([data-level='clusters']) :is(.cluster-label, .cluster-count) {
+    opacity: 0.25;
+  }
+  .map:not([data-level='clusters']) .cluster-count {
+    opacity: 0;
+  }
+
+  .levels {
+    flex-wrap: wrap;
+  }
+  .levels li {
+    white-space: nowrap;
+    padding: 1px 8px;
+    border-radius: 999px;
+  }
+  .map-shell:has(.map[data-level='clusters']) [data-for='clusters'],
+  .map-shell:has(.map[data-level='characters']) [data-for='characters'],
+  .map-shell:has(.map[data-level='details']) [data-for='details'],
+  .map-shell:has(.map[data-level='profile']) [data-for='profile'] {
+    background: var(--text);
+    color: var(--bg);
+  }
+  .levels li::before {
+    color: var(--text-muted);
+  }
+
+  .hint {
+    margin: 0;
+    padding: 10px 18px;
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .map-list {
+    margin-top: 12px;
+  }
+  .map-list summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .list-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    margin-top: 12px;
+  }
+  .list-grid ul {
+    padding-left: 18px;
+    margin: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
+</style>

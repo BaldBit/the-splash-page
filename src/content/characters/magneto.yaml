@@ -1,0 +1,25 @@
+name: Magneto
+realName: Max Eisenhardt (also called Erik Lehnsherr)
+alignment: villain
+cluster: x-men
+home: earth
+firstAppearance: { title: "The X-Men #1", date: "1963-09" }
+creators: [Stan Lee, Jack Kirby]
+teams: [brotherhood-of-mutants]
+powers: [Control of magnetism, Force fields, Flight, Strategic genius]
+powerGrid: { intelligence: 6, strength: 2, speed: 5, durability: 4, energy: 6, fighting: 4 }
+summary: >
+  The master of magnetism, who began as a would-be conqueror and grew into one of Marvel's
+  most sympathetic villains: a survivor determined that mutants will never be victims.
+origin: >
+  His early appearances gave no backstory. In the 1980s writer Chris Claremont established
+  that he survived the Holocaust as a child, which explains his belief that mutants must
+  defend themselves at any cost.
+images:
+  portrait:
+    src: ../../assets/characters/magneto-portrait.jpg
+    alt: "A cosplayer dressed as Magneto at a fan convention"
+    credit: "Pat Loika"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Cosplay_of_Magneto_at_WonderCon_2012.jpg"

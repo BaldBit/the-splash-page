@@ -1,0 +1,193 @@
+---
+import Base from '../layouts/Base.astro';
+import Timeline from '../components/Timeline.astro';
+import { decimalYear, getCharacters } from '../lib/data';
+import { formatCoverDate } from '../lib/eras';
+
+const characters = await getCharacters();
+const adapted = characters
+  .filter((c) => c.data.mcu)
+  .map((c) => {
+    const comic = decimalYear(c.data.firstAppearance.date);
+    const film = c.data.mcu!.debut.year + 0.4;
+    return { c, comic, film, gap: Math.round(film - comic) };
+  })
+  .sort((a, b) => b.gap - a.gap);
+const notAdapted = characters.filter((c) => !c.data.mcu);
+
+const MIN = 1935;
+const MAX = new Date().getFullYear() + 1;
+const pct = (y: number) => ((y - MIN) / (MAX - MIN)) * 100;
+const ticks = [1940, 1960, 1980, 2000, 2020];
+---
+
+<Base title="Timeline" description="Comic first appearances and their MCU adaptations on one zoomable timeline.">
+  <div class="container">
+    <header class="page-head">
+      <p class="eyebrow">Timeline</p>
+      <h1>From the page to the screen</h1>
+      <p class="lede">
+        The top lane shows when characters and events first appeared in print. The bottom lane shows when the MCU adapted
+        them. Zoom into an era to see the detail.
+      </p>
+    </header>
+
+    <Timeline />
+
+    <section class="section" aria-labelledby="gap-heading">
+      <h2 id="gap-heading">How long each character waited for the MCU</h2>
+      <p class="muted">Each bar runs from the character's first comic to their MCU debut, sorted by the longest wait.</p>
+
+      <div class="card dumbbell">
+        <div class="scale" aria-hidden="true">
+          {ticks.map((t) => <span style={`left:${pct(t)}%`}>{t}</span>)}
+        </div>
+        <table>
+          <caption class="sr-only">Years between first comic appearance and MCU debut</caption>
+          <thead class="sr-only">
+            <tr><th>Character</th><th>Comic debut</th><th>MCU debut</th><th>Gap</th></tr>
+          </thead>
+          <tbody>
+            {
+              adapted.map(({ c, comic, film, gap }) => (
+                <tr data-alignment={c.data.alignment}>
+                  <th scope="row">
+                    <a href={`/characters/${c.id}/`}>{c.data.name}</a>
+                  </th>
+                  <td class="track">
+                    <span class="sr-only">
+                      {c.data.firstAppearance.title}, {formatCoverDate(c.data.firstAppearance.date)}
+                    </span>
+                    <span class="line" style={`left:${pct(comic)}%;width:${pct(film) - pct(comic)}%`} />
+                    <span class="dot comic" style={`left:${pct(comic)}%`} title={c.data.firstAppearance.title} />
+                    <span class="dot film" style={`left:${pct(film)}%`} title={c.data.mcu!.debut.title} />
+                  </td>
+                  <td class="sr-only">{c.data.mcu!.debut.title}, {c.data.mcu!.debut.year}</td>
+                  <td class="gap">{gap} yrs</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <ul class="legend">
+          <li><span class="dot comic" />First comic</li>
+          <li><span class="dot film" />MCU debut</li>
+        </ul>
+      </div>
+      {
+        notAdapted.length > 0 && (
+          <p class="muted">
+            Not in the MCU yet:{' '}
+            {notAdapted.map((c, i) => (
+              <>
+                {i > 0 && ', '}
+                <a href={`/characters/${c.id}/`}>{c.data.name}</a>
+              </>
+            ))}
+            .
+          </p>
+        )
+      }
+    </section>
+  </div>
+</Base>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .dumbbell {
+    padding: 16px 20px;
+  }
+  .scale {
+    position: relative;
+    height: 18px;
+    margin-left: 150px;
+    margin-right: 64px;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+  .scale span {
+    position: absolute;
+    transform: translateX(-50%);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th {
+    width: 150px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 6px 0;
+  }
+  th a {
+    text-decoration: none;
+  }
+  .track {
+    position: relative;
+    height: 30px;
+    background: linear-gradient(var(--border), var(--border)) center / 100% 1px no-repeat;
+  }
+  .line {
+    position: absolute;
+    top: 50%;
+    height: 4px;
+    transform: translateY(-50%);
+    background: linear-gradient(90deg, var(--accent), var(--mcu));
+    border-radius: 2px;
+  }
+  .dot {
+    position: absolute;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid var(--surface);
+  }
+  .dot.comic {
+    background: var(--accent, var(--hero));
+  }
+  .dot.film {
+    background: var(--mcu);
+  }
+  .gap {
+    width: 64px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .legend {
+    display: flex;
+    gap: 18px;
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .legend .dot {
+    position: relative;
+    display: inline-block;
+    top: 0;
+    transform: none;
+    margin-right: 6px;
+    vertical-align: -1px;
+  }
+  @media (max-width: 640px) {
+    th {
+      width: 100px;
+    }
+    .scale {
+      margin-left: 100px;
+    }
+  }
+</style>

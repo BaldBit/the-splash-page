@@ -1,0 +1,342 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PowerChart from '../../components/PowerChart.astro';
+import CharacterPhoto from '../../components/CharacterPhoto.astro';
+import DeviationSplit from '../../components/DeviationSplit.astro';
+import { eraOf, formatCoverDate } from '../../lib/eras';
+import { CLUSTERS } from '../../lib/clusters';
+import { getEventsFor, getRivalries, opponent } from '../../lib/data';
+
+export const getStaticPaths = (async () => {
+  const characters = await getCollection('characters');
+  return characters.map((character) => ({ params: { id: character.id }, props: { character } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  character: CollectionEntry<'characters'>;
+}
+
+const { character } = Astro.props;
+const { id, data } = character;
+const era = eraOf(data.firstAppearance.date);
+const rivalries = await getRivalries(id);
+const events = await getEventsFor(id);
+const home = data.home ? await getEntry(data.home) : undefined;
+const teams = (await Promise.all(data.teams.map((t) => getEntry(t)))).filter((t) => t !== undefined);
+const isVillain = data.alignment === 'villain';
+---
+
+<Base title={data.name} description={data.summary}>
+  <article class="container profile" data-alignment={data.alignment}>
+    <header class="hero-band">
+      <CharacterPhoto character={character} width={260} credit eager class="portrait" />
+      <div class="intro">
+        <p class="eyebrow accent">{data.alignment} · {CLUSTERS[data.cluster].name}</p>
+        <h1>{data.name}</h1>
+        <p class="real-name">{data.realName}</p>
+        <p class="summary">{data.summary}</p>
+        {!data.verified && <p class="unverified" role="note">Draft entry: these facts have not been checked against a source yet.</p>}
+      </div>
+
+      <aside class="issue-card" aria-label="First appearance">
+        <span class="eyebrow">First appearance</span>
+        <strong class="issue-title">{data.firstAppearance.title}</strong>
+        <span class="issue-date">{formatCoverDate(data.firstAppearance.date)}</span>
+        <span class="chip" data-era={era.id}>{era.name}</span>
+        <dl>
+          <dt>Created by</dt>
+          <dd>{data.creators.join(', ')}</dd>
+          {
+            home && (
+              <>
+                <dt>Home</dt>
+                <dd>
+                  <a href={`/realms/#${home.id}`}>{home.data.name}</a>
+                </dd>
+              </>
+            )
+          }
+          {
+            teams.length > 0 && (
+              <>
+                <dt>Affiliations</dt>
+                <dd>
+                  {teams.map((t, i) => (
+                    <>
+                      {i > 0 && ', '}
+                      <a href={`/realms/#${t.id}`}>{t.data.name}</a>
+                    </>
+                  ))}
+                </dd>
+              </>
+            )
+          }
+        </dl>
+      </aside>
+    </header>
+
+    <div class="info-grid">
+      <section class="card panel origin">
+        <h2>Origin in the comics</h2>
+        <p>{data.origin}</p>
+        <h3>Powers and abilities</h3>
+        <ul class="tags">
+          {data.powers.map((p) => <li class="chip">{p}</li>)}
+        </ul>
+      </section>
+
+      <section class="card panel">
+        <h2>Power profile</h2>
+        <PowerChart series={[{ name: data.name, alignment: data.alignment, grid: data.powerGrid }]} />
+        <p class="footnote muted">Approximate 1–7 ratings in the style of the Official Handbook power grids.</p>
+      </section>
+
+      {
+        data.mcu && (
+          <section class="card panel mcu-card">
+            <h2>On screen</h2>
+            {data.images.actor && <CharacterPhoto character={character} kind="actor" width={120} ratio={1} round credit class="actor" />}
+            <p class="eyebrow">MCU debut</p>
+            <p class="big">{data.mcu.debut.title}</p>
+            <p class="muted">
+              {data.mcu.debut.year} · played by {data.mcu.actor}
+            </p>
+            <p class="gap">
+              <strong>{data.mcu.debut.year - Number(data.firstAppearance.date.slice(0, 4))} years</strong> after the first comic
+            </p>
+          </section>
+        )
+      }
+    </div>
+
+    {
+      rivalries.length > 0 && (
+        <section aria-labelledby="rogues-heading">
+          <h2 id="rogues-heading">{isVillain ? 'Nemeses' : 'Rogues gallery'}</h2>
+          <div class="rogues">
+            {rivalries.map((r) => {
+              const foe = opponent(r, id);
+              return (
+                <a class="card lift rogue" href={`/versus/${r.id}/`} data-alignment={foe.data.alignment}>
+                  <CharacterPhoto character={foe} width={56} ratio={1} round class="avatar" />
+                  <span>
+                    <strong>{foe.data.name}</strong>
+                    <span class="muted small">
+                      {r.data.kind} · since {r.data.firstMeeting.title}
+                    </span>
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      data.mcu && data.mcu.deviations.length > 0 && (
+        <section aria-labelledby="dev-heading">
+          <h2 id="dev-heading">Comics vs MCU</h2>
+          <DeviationSplit deviations={data.mcu.deviations} />
+        </section>
+      )
+    }
+
+    {
+      events.length > 0 && (
+        <section aria-labelledby="events-heading">
+          <h2 id="events-heading">Major events</h2>
+          <ul class="event-list">
+            {events.map(({ event, side }) => (
+              <li>
+                <a class="card lift" href={`/events/${event.id}/`}>
+                  <strong>{event.data.title}</strong>
+                  <span class="muted small">
+                    {formatCoverDate(event.data.start)} · on the side of <span class="chip" data-stance={side.stance}>{side.name}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  .profile {
+    display: grid;
+    gap: calc(var(--space) * 1.5);
+  }
+  .hero-band {
+    display: grid;
+    gap: var(--space);
+    grid-template-columns: 220px minmax(0, 1fr) 300px;
+    align-items: start;
+  }
+  .intro {
+    border-left: 4px solid var(--accent);
+    padding-left: 20px;
+  }
+  .accent {
+    color: var(--accent);
+  }
+  .real-name {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-top: -0.25em;
+  }
+  .summary {
+    font-size: 1.15rem;
+  }
+
+  /* A first-appearance card styled like a comic cover corner box. */
+  .issue-card {
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 2px solid var(--text);
+    box-shadow: 6px 6px 0 var(--accent);
+  }
+  .issue-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    line-height: 1.2;
+  }
+  .issue-date {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .issue-card dl {
+    margin: 10px 0 0;
+    font-size: 0.88rem;
+  }
+  .issue-card dt {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+  .issue-card dd {
+    margin: 0;
+  }
+
+  .info-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  }
+  .panel {
+    padding: 20px 24px;
+  }
+  .panel h2 {
+    font-size: 1.15rem;
+  }
+  .panel h3 {
+    font-size: 0.95rem;
+    margin-top: 18px;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .tags .chip::before {
+    background: var(--accent);
+  }
+  .footnote {
+    font-size: 0.75rem;
+    margin: 8px 0 0;
+    text-align: center;
+  }
+  .mcu-card {
+    border-top: 4px solid var(--mcu);
+  }
+  .big {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 4px 0;
+  }
+  .gap {
+    margin-top: 16px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--mcu) 12%, transparent);
+  }
+
+  .rogues {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+  .rogue {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    text-decoration: none;
+  }
+  .rogue > span:last-child {
+    display: grid;
+  }
+  .rogue :global(.avatar) {
+    flex-shrink: 0;
+    width: 56px;
+  }
+  .mcu-card :global(.actor) {
+    width: 120px;
+    margin-bottom: 12px;
+  }
+  .hero-band :global(.portrait img) {
+    box-shadow: 6px 6px 0 var(--accent);
+  }
+  .small {
+    font-size: 0.82rem;
+  }
+  .event-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .event-list a {
+    display: grid;
+    gap: 4px;
+    padding: 14px 16px;
+    text-decoration: none;
+  }
+
+  @media (max-width: 1000px) {
+    .hero-band {
+      grid-template-columns: 180px minmax(0, 1fr);
+    }
+    .issue-card {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 600px) {
+    .hero-band {
+      grid-template-columns: 1fr;
+    }
+    .hero-band :global(.portrait) {
+      max-width: 240px;
+    }
+  }
+</style>

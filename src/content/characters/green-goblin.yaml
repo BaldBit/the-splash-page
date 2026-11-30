@@ -1,0 +1,43 @@
+name: Green Goblin
+realName: Norman Osborn
+alignment: villain
+cluster: spider-verse
+home: earth
+firstAppearance: { title: "The Amazing Spider-Man #14", date: "1964-07" }
+creators: [Stan Lee, Steve Ditko]
+teams: []
+powers: [Enhanced strength and intellect, Goblin glider, Pumpkin bombs]
+powerGrid: { intelligence: 4, strength: 4, speed: 3, durability: 4, energy: 4, fighting: 3 }
+summary: >
+  A ruthless industrialist turned cackling maniac, and the villain who has done the most
+  personal damage to Peter Parker's life.
+origin: >
+  His identity was kept secret for two years and revealed in Amazing Spider-Man #39 (1966).
+  A failed formula gives Osborn strength and breaks his mind. In 1973 he kills Gwen Stacy.
+mcu:
+  actor: Willem Dafoe
+  debut: { title: "Spider-Man: No Way Home", year: 2021 }
+  deviations:
+    - aspect: Which universe
+      comics: Peter's own world
+      mcu: Brought in from the earlier Sam Raimi film universe through the multiverse
+      kind: changed
+    - aspect: Defining victim
+      comics: Gwen Stacy
+      mcu: Aunt May
+      kind: changed
+images:
+  portrait:
+    src: ../../assets/characters/green-goblin-portrait.jpg
+    alt: "A cosplayer dressed as Green Goblin at a fan convention"
+    credit: "William Tung from USA"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Wondercon_2016_-_Green_Goblin_Cosplay_(25478311013).jpg"
+  actor:
+    src: ../../assets/characters/green-goblin-actor.jpg
+    alt: "Willem Dafoe, who plays Green Goblin in the MCU"
+    credit: "Georges Biard"
+    license: "CC BY-SA 3.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+    source: "https://commons.wikimedia.org/wiki/File:Willem_Dafoe_Cannes_2019.jpg"

@@ -1,0 +1,15 @@
+a: iron-man
+b: thanos
+kind: rival
+firstMeeting:
+  title: "Iron Man #55"
+  date: "1973-02"
+  summary: Thanos debuts in an Iron Man story, in which Iron Man and Drax battle his henchmen.
+dynamic: In the comics Thanos is a cosmic threat to everyone, but on film he becomes Tony Stark's defining enemy.
+keyBattles:
+  - title: "The Infinity Gauntlet #1–6"
+    date: "1991-07"
+    summary: Iron Man is among the heroes who attack the all-powerful Thanos.
+mcu:
+  firstClash: { title: "Avengers: Infinity War", year: 2018 }
+  summary: On Titan, Tony draws blood from Thanos and is spared. In Endgame he takes the stones and snaps Thanos's army away.

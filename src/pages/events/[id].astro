@@ -1,0 +1,137 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import { getEvents, type ResolvedEvent } from '../../lib/data';
+import { formatCoverDate } from '../../lib/eras';
+import CharacterPhoto from '../../components/CharacterPhoto.astro';
+
+export const getStaticPaths = (async () => {
+  const events = await getEvents();
+  return events.map((event) => ({ params: { id: event.id }, props: { event } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  event: ResolvedEvent;
+}
+
+const { data, sides } = Astro.props.event;
+---
+
+<Base title={data.title} description={data.summary}>
+  <article class="container event">
+    <header class="page-head">
+      <p class="eyebrow">Event · {formatCoverDate(data.start)} – {formatCoverDate(data.end)}</p>
+      <h1>{data.title}</h1>
+      <p class="lede">{data.summary}</p>
+      <p class="muted meta">
+        <strong>{data.issues}</strong> · by {data.creators.join(', ')}
+      </p>
+      {!data.verified && <p class="unverified" role="note">Draft entry: these facts have not been checked against a source yet.</p>}
+    </header>
+
+    <section aria-labelledby="sides-heading">
+      <h2 id="sides-heading">Who took part</h2>
+      <div class="sides" style={`--n:${sides.length}`}>
+        {
+          sides.map((s) => (
+            <section class="card side" data-stance={s.stance}>
+              <header>
+                <span class="eyebrow">{s.stance}</span>
+                <h3>{s.name}</h3>
+                {s.note && <p class="muted">{s.note}</p>}
+              </header>
+              <ul>
+                {s.members.map((m) => (
+                  <li>
+                    <a href={`/characters/${m.id}/`} data-alignment={m.data.alignment}>
+                      <CharacterPhoto character={m} width={36} ratio={1} round class="mini" />
+                      {m.data.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="card panel" aria-labelledby="outcome-heading">
+      <h2 id="outcome-heading">What happened</h2>
+      <p>{data.outcome}</p>
+    </section>
+
+    {
+      data.mcu && (
+        <section class="card panel screen" aria-labelledby="mcu-heading">
+          <p class="eyebrow">On screen{data.mcu.year ? ` · ${data.mcu.year}` : ''}</p>
+          <h2 id="mcu-heading">{data.mcu.title}</h2>
+          <p>{data.mcu.note}</p>
+        </section>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  .event {
+    display: grid;
+    gap: calc(var(--space) * 1.25);
+  }
+  .meta {
+    font-size: 0.9rem;
+  }
+  .sides {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  }
+  .side {
+    padding: 18px 20px;
+    border-top: 5px solid var(--accent);
+  }
+  .side .eyebrow {
+    color: var(--accent);
+  }
+  .side h3 {
+    margin: 2px 0 4px;
+  }
+  .side header p {
+    font-size: 0.85rem;
+    margin: 0 0 8px;
+  }
+  .side ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .side a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .side :global(.mini) {
+    width: 36px;
+    flex-shrink: 0;
+  }
+  .side :global(.mini img),
+  .side :global(.mini .placeholder) {
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .panel {
+    padding: 20px 24px;
+  }
+  .panel p {
+    margin: 0;
+  }
+  .screen {
+    border-left: 5px solid var(--mcu);
+  }
+  .screen .eyebrow {
+    color: var(--mcu);
+  }
+</style>

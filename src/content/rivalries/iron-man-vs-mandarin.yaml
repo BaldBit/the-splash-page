@@ -1,0 +1,11 @@
+a: iron-man
+b: mandarin
+kind: nemesis
+firstMeeting:
+  title: "Tales of Suspense #50"
+  date: "1964-02"
+  summary: Iron Man travels to China to investigate the Mandarin and survives his first encounter with the ten rings.
+dynamic: Technology against technology. Stark's engineering is matched by alien science he cannot fully understand.
+mcu:
+  firstClash: { title: "Iron Man 3", year: 2013 }
+  summary: Tony faces a fake Mandarin staged by Aldrich Killian. The real Mandarin never fights Iron Man on screen.

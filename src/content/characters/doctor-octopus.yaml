@@ -1,0 +1,43 @@
+name: Doctor Octopus
+realName: Otto Octavius
+alignment: villain
+cluster: spider-verse
+home: earth
+firstAppearance: { title: "The Amazing Spider-Man #3", date: "1963-07" }
+creators: [Stan Lee, Steve Ditko]
+teams: [sinister-six]
+powers: [Four mind-controlled mechanical arms, Genius scientist, Strategist]
+powerGrid: { intelligence: 6, strength: 4, speed: 2, durability: 3, energy: 1, fighting: 3 }
+summary: >
+  A brilliant, arrogant scientist and one of Spider-Man's oldest and most dangerous enemies.
+  For a while, he even took over Peter Parker's body.
+origin: >
+  A lab accident with radiation fuses Octavius's harness of mechanical arms to his body and
+  damages his mind, turning a respected scientist into a criminal.
+mcu:
+  actor: Alfred Molina
+  debut: { title: "Spider-Man: No Way Home", year: 2021 }
+  deviations:
+    - aspect: Which universe
+      comics: Peter's own world
+      mcu: Pulled from the earlier Sam Raimi film universe (Spider-Man 2, 2004)
+      kind: changed
+    - aspect: Ending
+      comics: Remains a villain for decades
+      mcu: Peter repairs his inhibitor chip and Octavius helps him fight the other villains
+      kind: invented
+images:
+  portrait:
+    src: ../../assets/characters/doctor-octopus-portrait.jpg
+    alt: "A cosplayer dressed as Doctor Octopus at a fan convention"
+    credit: "Kyle Nishioka"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:DragonCon_2012_-_Marvel_photoshoot_-_Doctor_Octopus_Cosplayer.jpg"
+  actor:
+    src: ../../assets/characters/doctor-octopus-actor.jpg
+    alt: "Alfred Molina, who plays Doctor Octopus in the MCU"
+    credit: "Kevin Tostado from San Diego, USA"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Alfred_Molina.jpg"

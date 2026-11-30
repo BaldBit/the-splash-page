@@ -1,0 +1,39 @@
+name: Wolverine
+realName: James "Logan" Howlett
+alignment: hero
+cluster: x-men
+home: earth
+firstAppearance: { title: "The Incredible Hulk #181", date: "1974-11" }
+creators: [Roy Thomas, Len Wein, John Romita Sr.]
+teams: [x-men, avengers]
+powers: [Healing factor, Adamantium skeleton and claws, Animal senses, Long life]
+powerGrid: { intelligence: 2, strength: 4, speed: 2, durability: 4, energy: 1, fighting: 7 }
+summary: >
+  A gruff, nearly unkillable mutant who began as a Hulk villain-of-the-month and became
+  one of Marvel's most popular characters.
+origin: >
+  Born in 19th-century Canada, Logan's mutant healing factor has kept him alive for over a
+  century. The secret Weapon X program bonded unbreakable adamantium to his bones and wiped
+  much of his memory.
+mcu:
+  actor: Hugh Jackman
+  debut: { title: "Deadpool & Wolverine", year: 2024 }
+  deviations:
+    - aspect: Which Wolverine
+      comics: The main-universe Logan, a long-standing X-Man
+      mcu: A variant from another universe who failed his own X-Men, recruited by Deadpool
+      kind: changed
+images:
+  portrait:
+    src: ../../assets/characters/wolverine-portrait.jpg
+    alt: "A cosplayer dressed as Wolverine at a fan convention"
+    credit: "Angel Vaughn"
+    license: "Public domain"
+    source: "https://commons.wikimedia.org/wiki/File:Cosplay_World_2024_-_Cosplay_of_Lego_Wolverine.jpg"
+  actor:
+    src: ../../assets/characters/wolverine-actor.jpg
+    alt: "Hugh Jackman, who plays Wolverine in the MCU"
+    credit: "Gage Skidmore"
+    license: "CC BY-SA 3.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+    source: "https://commons.wikimedia.org/wiki/File:Hugh_Jackman_by_Gage_Skidmore_3.jpg"

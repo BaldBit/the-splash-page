@@ -1,0 +1,140 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Grid = CollectionEntry<'characters'>['data']['powerGrid'];
+
+interface Props {
+  /** One series for a profile, two to compare a rivalry. */
+  series: { name: string; alignment: string; grid: Grid }[];
+  size?: number;
+}
+
+const { series, size = 300 } = Astro.props;
+const AXES: { key: keyof Grid; label: string }[] = [
+  { key: 'intelligence', label: 'Intelligence' },
+  { key: 'strength', label: 'Strength' },
+  { key: 'speed', label: 'Speed' },
+  { key: 'durability', label: 'Durability' },
+  { key: 'energy', label: 'Energy' },
+  { key: 'fighting', label: 'Fighting' },
+];
+const MAX = 7;
+const c = size / 2;
+const R = size / 2 - 52;
+const point = (i: number, v: number) => {
+  const a = (Math.PI * 2 * i) / AXES.length - Math.PI / 2;
+  return [c + Math.cos(a) * (R * v) / MAX, c + Math.sin(a) * (R * v) / MAX] as const;
+};
+const ring = (v: number) => AXES.map((_, i) => point(i, v).join(',')).join(' ');
+const shape = (g: Grid) => AXES.map((ax, i) => point(i, g[ax.key]).join(',')).join(' ');
+const describe = series
+  .map((s) => `${s.name}: ${AXES.map((ax) => `${ax.label} ${s.grid[ax.key]}`).join(', ')}`)
+  .join('. ');
+---
+
+<figure class="power">
+  <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`Power profile out of 7. ${describe}.`}>
+    {[1, 2, 3, 4, 5, 6, 7].map((v) => <polygon class:list={['ring', { outer: v === MAX }]} points={ring(v)} />)}
+    {
+      AXES.map((_, i) => {
+        const [x, y] = point(i, MAX);
+        return <line class="spoke" x1={c} y1={c} x2={x} y2={y} />;
+      })
+    }
+    {
+      series.map((s) => (
+        <g class="series" data-alignment={s.alignment}>
+          <polygon points={shape(s.grid)} />
+          {AXES.map((ax, i) => {
+            const [x, y] = point(i, s.grid[ax.key]);
+            return <circle cx={x} cy={y} r="3.5" />;
+          })}
+        </g>
+      ))
+    }
+    {
+      AXES.map((ax, i) => {
+        const [x, y] = point(i, MAX + 1.6);
+        return (
+          <text x={x} y={y} class="axis-label">
+            {ax.label}
+            {series.length === 1 && <tspan x={x} dy="1.2em" class="value">{series[0].grid[ax.key]}</tspan>}
+          </text>
+        );
+      })
+    }
+  </svg>
+  {
+    series.length > 1 && (
+      <figcaption class="legend">
+        {series.map((s) => (
+          <span data-alignment={s.alignment}>
+            <i />
+            {s.name}
+          </span>
+        ))}
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .power {
+    margin: 0;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    overflow: visible;
+  }
+  .ring {
+    fill: none;
+    stroke: var(--border);
+  }
+  .ring.outer {
+    stroke: var(--text-muted);
+    stroke-opacity: 0.5;
+  }
+  .spoke {
+    stroke: var(--border);
+  }
+  .series polygon {
+    fill: color-mix(in srgb, var(--accent) 22%, transparent);
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+  .series circle {
+    fill: var(--accent);
+  }
+  .axis-label {
+    font-size: 11px;
+    font-weight: 600;
+    fill: var(--text-muted);
+    text-anchor: middle;
+    dominant-baseline: middle;
+  }
+  .value {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    fill: var(--text);
+  }
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .legend i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 6px;
+    background: var(--accent);
+  }
+</style>

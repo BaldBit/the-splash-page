@@ -1,0 +1,23 @@
+title: Civil War
+start: "2006-07"
+end: "2007-01"
+issues: "Civil War #1–7"
+creators: [Mark Millar, Steve McNiven]
+summary: >
+  After a televised superhero fight in Stamford kills hundreds, the Superhuman Registration Act
+  requires heroes to unmask and work for the government. The hero community splits in two.
+sides:
+  - name: Pro-registration
+    stance: hero
+    members: [iron-man]
+    note: Led by Tony Stark
+  - name: Anti-registration
+    stance: hero
+    members: [captain-america, black-panther, spider-man]
+    note: Spider-Man unmasks for Iron Man, then switches sides
+outcome: >
+  Captain America surrenders to end the destruction, and soon after he is assassinated (Captain America #25, 2007).
+mcu:
+  title: "Captain America: Civil War"
+  year: 2016
+  note: The Sokovia Accords replace the Registration Act, and the conflict is much smaller. Black Panther and Spider-Man fight on Iron Man's side.

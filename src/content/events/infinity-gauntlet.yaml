@@ -1,0 +1,27 @@
+title: The Infinity Gauntlet
+start: "1991-07"
+end: "1991-12"
+issues: "The Infinity Gauntlet #1–6"
+creators: [Jim Starlin, George Pérez, Ron Lim]
+summary: >
+  Thanos gathers all six Infinity Gems, becomes all-powerful, and erases half of all life in
+  the universe to impress Death. The surviving heroes and cosmic beings launch a desperate assault.
+sides:
+  - name: Thanos
+    stance: villain
+    members: [thanos]
+    note: Wields the complete Gauntlet
+  - name: The surviving heroes
+    stance: hero
+    members: [captain-america, iron-man, thor, hulk, spider-man, wolverine, silver-surfer]
+    note: A distraction while Adam Warlock plans the real attack
+  - name: Cosmic beings
+    stance: neutral
+    members: [galactus]
+    note: Universe-level entities who join the fight and are also defeated
+outcome: >
+  Nebula seizes the Gauntlet, then Adam Warlock takes it from her and reverses the deaths.
+mcu:
+  title: "Avengers: Infinity War and Avengers: Endgame"
+  year: 2018
+  note: The snap ends Infinity War (2018). Endgame (2019) undoes it five years later through time travel, and Iron Man's own snap defeats Thanos.

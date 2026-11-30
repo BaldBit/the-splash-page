@@ -1,0 +1,13 @@
+title: "An MCU fan's guide to the X-Men"
+audience: Viewers who know the Avengers but only know the X-Men from the Fox films
+summary: The X-Men were born the same month as the Avengers, but film rights kept them out of the MCU for years. Here is what you missed.
+order: 2
+steps:
+  - { type: factions, id: x-men, note: "Same cover month as the Avengers, September 1963." }
+  - { type: characters, id: professor-x, note: "The dreamer, and his one MCU appearance." }
+  - { type: characters, id: magneto, note: "The villain who became the X-Men's moral counterpoint." }
+  - { type: rivalries, id: professor-x-vs-magneto, note: "The friendship at the centre of the whole saga." }
+  - { type: factions, id: brotherhood-of-mutants, note: "Magneto's answer to the X-Men." }
+  - { type: characters, id: wolverine, note: "He started out as a Hulk villain." }
+  - { type: rivalries, id: hulk-vs-wolverine, note: "The fight that introduced him." }
+  - { type: events, id: secret-wars-1984, note: "Where the X-Men and Avengers share a battlefield, with an announced MCU film to come." }

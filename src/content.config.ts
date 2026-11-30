@@ -1,0 +1,163 @@
+import { defineCollection, reference, z, type SchemaContext } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { CLUSTER_IDS } from './lib/clusters';
+
+const yaml = (dir: string) => glob({ pattern: '**/*.yaml', base: `./src/content/${dir}` });
+
+/** Cover date as YYYY or YYYY-MM. Cover dates run ~2-3 months ahead of on-sale dates. */
+const coverDate = z.string().regex(/^\d{4}(-\d{2})?$/, 'Use YYYY or YYYY-MM');
+
+/** A comic issue citation, e.g. "Tales of Suspense #39" with its cover date. */
+const issue = z.object({ title: z.string(), date: coverDate });
+
+const screenAppearance = z.object({ title: z.string(), year: z.number().int() });
+
+const deviation = z.object({
+  aspect: z.string(),
+  comics: z.string(),
+  mcu: z.string(),
+  /** changed = altered, merged = combined with another character/story, invented = MCU-only, omitted = left out. */
+  kind: z.enum(['changed', 'merged', 'invented', 'omitted']),
+});
+
+/** 1-7 ratings in the style of the Official Handbook power grid. Approximate, for comparison only. */
+const rating = z.number().int().min(1).max(7);
+const powerGrid = z.object({
+  intelligence: rating,
+  strength: rating,
+  speed: rating,
+  durability: rating,
+  energy: rating,
+  fighting: rating,
+});
+
+/** Set to true once each fact in the entry has been checked against a source. */
+const verified = z.boolean().default(false);
+
+const realms = defineCollection({
+  loader: yaml('realms'),
+  schema: z.object({
+    name: z.string(),
+    /** Ring on the realms map, from the centre outwards. */
+    region: z.enum(['earth', 'nine-realms', 'cosmos', 'beyond']),
+    kind: z.enum(['planet', 'nation', 'realm', 'dimension', 'world']),
+    summary: z.string(),
+    onScreen: z.string().optional(),
+    /** Characters tied to the place who are not natives (natives come from character.home). */
+    notable: z.array(reference('characters')).default([]),
+    verified,
+  }),
+});
+
+const factions = defineCollection({
+  loader: yaml('factions'),
+  schema: z.object({
+    name: z.string(),
+    alignment: z.enum(['hero', 'villain', 'neutral']),
+    firstAppearance: issue.optional(),
+    leader: reference('characters').optional(),
+    base: reference('realms').optional(),
+    summary: z.string(),
+    onScreen: z.string().optional(),
+    verified,
+  }),
+});
+
+/** A freely licensed photo; credit and license are required so every image can be attributed. */
+const photo = (image: SchemaContext['image']) =>
+  z.object({
+    src: image(),
+    alt: z.string(),
+    credit: z.string(),
+    license: z.string(),
+    licenseUrl: z.string().url().optional(),
+    source: z.string().url(),
+  });
+
+const characters = defineCollection({
+  loader: yaml('characters'),
+  schema: ({ image }) => z.object({
+    name: z.string(),
+    realName: z.string(),
+    alignment: z.enum(['hero', 'villain', 'antihero']),
+    cluster: z.enum(CLUSTER_IDS),
+    home: reference('realms').optional(),
+    firstAppearance: issue,
+    creators: z.array(z.string()).min(1),
+    /** Faction membership; a faction's member list is derived from this. */
+    teams: z.array(reference('factions')).default([]),
+    powers: z.array(z.string()).min(1),
+    powerGrid,
+    summary: z.string(),
+    origin: z.string(),
+    mcu: z
+      .object({
+        actor: z.string(),
+        debut: screenAppearance,
+        deviations: z.array(deviation).default([]),
+      })
+      .optional(),
+    /** portrait: the character (cosplay); actor: the MCU performer. */
+    images: z.object({ portrait: photo(image).optional(), actor: photo(image).optional() }).default({}),
+    verified,
+  }),
+});
+
+const rivalries = defineCollection({
+  loader: yaml('rivalries'),
+  schema: z.object({
+    a: reference('characters'),
+    b: reference('characters'),
+    kind: z.enum(['nemesis', 'rival']),
+    firstMeeting: issue.extend({ summary: z.string() }),
+    dynamic: z.string(),
+    keyBattles: z.array(issue.extend({ summary: z.string() })).default([]),
+    mcu: z.object({ firstClash: screenAppearance, summary: z.string() }).optional(),
+    verified,
+  }),
+});
+
+const events = defineCollection({
+  loader: yaml('events'),
+  schema: z.object({
+    title: z.string(),
+    start: coverDate,
+    end: coverDate,
+    issues: z.string(),
+    creators: z.array(z.string()).min(1),
+    summary: z.string(),
+    sides: z
+      .array(
+        z.object({
+          name: z.string(),
+          stance: z.enum(['hero', 'villain', 'neutral']),
+          members: z.array(reference('characters')).min(1),
+          note: z.string().optional(),
+        }),
+      )
+      .min(1),
+    outcome: z.string(),
+    mcu: z.object({ title: z.string(), year: z.number().int().optional(), note: z.string() }).optional(),
+    verified,
+  }),
+});
+
+/** A learning-path step points at an entry in one of the collections above. */
+const step = z.object({
+  type: z.enum(['characters', 'rivalries', 'events', 'realms', 'factions']),
+  id: z.string(),
+  note: z.string(),
+});
+
+const paths = defineCollection({
+  loader: yaml('paths'),
+  schema: z.object({
+    title: z.string(),
+    audience: z.string(),
+    summary: z.string(),
+    order: z.number().int(),
+    steps: z.array(step).min(1),
+  }),
+});
+
+export const collections = { realms, factions, characters, rivalries, events, paths };

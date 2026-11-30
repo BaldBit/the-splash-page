@@ -1,0 +1,304 @@
+---
+import Base from '../layouts/Base.astro';
+import { getFactions, getRealms } from '../lib/data';
+import { formatCoverDate } from '../lib/eras';
+
+const realms = await getRealms();
+const factions = await getFactions();
+
+const REGIONS = [
+  { id: 'earth', name: 'Earth', r: 0, blurb: 'Where most stories happen.' },
+  { id: 'nine-realms', name: 'The Nine Realms', r: 150, blurb: 'Worlds of Norse myth, joined by the world tree Yggdrasil.' },
+  { id: 'cosmos', name: 'The cosmos', r: 245, blurb: 'Alien empires, gladiator worlds and the homes of cosmic beings.' },
+  { id: 'beyond', name: 'Beyond', r: 335, blurb: 'Other dimensions and worlds outside normal space.' },
+] as const;
+
+const SIZE = 780;
+const C = SIZE / 2;
+const nodes = REGIONS.flatMap((region, ri) => {
+  const members = realms.filter((r) => r.data.region === region.id).sort((a, b) => a.data.name.localeCompare(b.data.name));
+  return members.map((realm, i) => {
+    if (region.r === 0) {
+      // Earth sits at the centre; places on Earth (like Wakanda) orbit just inside its circle.
+      const isPlanet = realm.data.kind === 'planet';
+      return { realm, x: C, y: isPlanet ? C - 12 : C + 34, small: !isPlanet };
+    }
+    const angle = (i / members.length) * Math.PI * 2 - Math.PI / 2 + ri * 0.6;
+    return { realm, x: C + Math.cos(angle) * region.r, y: C + Math.sin(angle) * region.r, small: false };
+  });
+});
+---
+
+<Base title="Realms" description="A map of the Marvel universe's worlds, realms, dimensions and factions.">
+  <div class="container">
+    <header class="page-head">
+      <p class="eyebrow">Realms and factions</p>
+      <h1>The map beyond Earth</h1>
+      <p class="lede">
+        Marvel's universe is arranged in layers: Earth, the Nine Realms of Asgard, the wider cosmos, and dimensions
+        beyond it. Click a world to read about it.
+      </p>
+    </header>
+
+    <div class="layout">
+      <figure class="card map">
+        <svg viewBox={`0 0 ${SIZE} ${SIZE}`} role="group" aria-label="Concentric map of realms, from Earth outwards">
+          <defs>
+            <radialGradient id="core">
+              <stop offset="0%" stop-color="var(--hero)" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="var(--hero)" stop-opacity="0.05" />
+            </radialGradient>
+          </defs>
+          {
+            REGIONS.slice(1)
+              .reverse()
+              .map((region) => (
+                <g class="ring" data-region={region.id}>
+                  <circle cx={C} cy={C} r={region.r} />
+                  <text x={C} y={C - region.r - 10}>
+                    {region.name}
+                  </text>
+                </g>
+              ))
+          }
+          <circle class="core" cx={C} cy={C} r="70" fill="url(#core)" />
+          {
+            nodes.map(({ realm, x, y, small }) => (
+              <a href={`#${realm.id}`} class="node" data-region={realm.data.region} data-kind={realm.data.kind}>
+                <title>{`${realm.data.name}: ${realm.data.summary}`}</title>
+                <circle cx={x} cy={y} r={small ? 7 : 13} />
+                <text x={x} y={y + (small ? 22 : 30)}>
+                  {realm.data.name}
+                </text>
+              </a>
+            ))
+          }
+        </svg>
+      </figure>
+
+      <div class="regions">
+        {
+          REGIONS.map((region) => (
+            <section class="region" data-region={region.id}>
+              <h2>{region.name}</h2>
+              <p class="muted">{region.blurb}</p>
+              {realms
+                .filter((r) => r.data.region === region.id)
+                .map((r) => {
+                  const people = [...r.natives, ...r.notable];
+                  return (
+                    <article class="card realm" id={r.id}>
+                      <header>
+                        <h3>{r.data.name}</h3>
+                        <span class="chip">{r.data.kind}</span>
+                      </header>
+                      <p>{r.data.summary}</p>
+                      {r.data.onScreen && <p class="screen">On screen: {r.data.onScreen}</p>}
+                      {people.length > 0 && (
+                        <p class="people">
+                          {people.map((c) => (
+                            <a class="chip" data-alignment={c.data.alignment} href={`/characters/${c.id}/`}>
+                              {c.data.name}
+                            </a>
+                          ))}
+                        </p>
+                      )}
+                    </article>
+                  );
+                })}
+            </section>
+          ))
+        }
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="factions-heading">
+      <h2 id="factions-heading">Factions</h2>
+      <p class="muted">Teams, empires and secret organisations. Membership is drawn from each character's affiliations.</p>
+      <div class="factions">
+        {
+          factions.map((f) => (
+            <article class="card faction" id={f.id} data-stance={f.data.alignment}>
+              <span class="eyebrow">{f.data.alignment}</span>
+              <h3>{f.data.name}</h3>
+              {f.data.firstAppearance && (
+                <p class="muted small">
+                  Since {f.data.firstAppearance.title} · {formatCoverDate(f.data.firstAppearance.date)}
+                </p>
+              )}
+              <p>{f.data.summary}</p>
+              {f.leader && (
+                <p class="small">
+                  Led by <a href={`/characters/${f.leader.id}/`}>{f.leader.data.name}</a>
+                  {f.base && (
+                    <>
+                      {' '}· based on <a href={`#${f.base.id}`}>{f.base.data.name}</a>
+                    </>
+                  )}
+                </p>
+              )}
+              {f.members.length > 0 && (
+                <p class="people">
+                  {f.members.map((c) => (
+                    <a class="chip" data-alignment={c.data.alignment} href={`/characters/${c.id}/`}>
+                      {c.data.name}
+                    </a>
+                  ))}
+                </p>
+              )}
+              {f.data.onScreen && <p class="screen">{f.data.onScreen}</p>}
+            </article>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space);
+    align-items: start;
+  }
+  .map {
+    position: sticky;
+    top: 76px;
+    margin: 0;
+    padding: 12px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  [data-region='earth'] {
+    --region: var(--hero);
+  }
+  [data-region='nine-realms'] {
+    --region: var(--era-golden);
+  }
+  [data-region='cosmos'] {
+    --region: var(--era-modern);
+  }
+  [data-region='beyond'] {
+    --region: var(--mcu);
+  }
+  .ring circle {
+    fill: color-mix(in srgb, var(--region) 5%, transparent);
+    stroke: color-mix(in srgb, var(--region) 50%, transparent);
+    stroke-dasharray: 4 6;
+  }
+  .ring text {
+    text-anchor: middle;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    fill: var(--region);
+  }
+  .core {
+    stroke: color-mix(in srgb, var(--hero) 50%, transparent);
+  }
+  .node circle {
+    fill: var(--region);
+    stroke: var(--surface);
+    stroke-width: 3;
+  }
+  .node[data-kind='dimension'] circle {
+    fill: var(--surface);
+    stroke: var(--region);
+    stroke-width: 3;
+    stroke-dasharray: 3 3;
+  }
+  .node text {
+    text-anchor: middle;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    fill: var(--text);
+    paint-order: stroke;
+    stroke: var(--surface);
+    stroke-width: 4px;
+  }
+  .node:hover circle,
+  .node:focus-visible circle {
+    stroke: var(--text);
+  }
+
+  .regions {
+    display: grid;
+    gap: var(--space);
+  }
+  .region h2 {
+    margin: 0;
+    color: var(--region);
+  }
+  .region > p {
+    margin: 0 0 12px;
+  }
+  .realm,
+  .faction {
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    scroll-margin-top: 80px;
+    transition: box-shadow 200ms;
+  }
+  .realm header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .realm h3,
+  .faction h3 {
+    margin: 0 0 6px;
+  }
+  .realm p,
+  .faction p {
+    margin: 0 0 8px;
+    font-size: 0.92rem;
+  }
+  .realm:target,
+  .faction:target {
+    box-shadow: 0 0 0 3px var(--region, var(--accent));
+  }
+  .screen {
+    color: var(--mcu);
+    font-weight: 600;
+    font-size: 0.85rem !important;
+  }
+  .people {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .people .chip {
+    text-decoration: none;
+    --chip-color: var(--accent);
+  }
+  .factions {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  }
+  .faction {
+    margin: 0;
+    border-top: 4px solid var(--accent);
+  }
+  .faction .eyebrow {
+    color: var(--accent);
+  }
+  .small {
+    font-size: 0.82rem !important;
+  }
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    .map {
+      position: static;
+    }
+  }
+</style>

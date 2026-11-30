@@ -1,0 +1,44 @@
+name: Iron Man
+realName: Tony Stark
+alignment: hero
+cluster: avengers
+home: earth
+firstAppearance: { title: "Tales of Suspense #39", date: "1963-03" }
+creators: [Stan Lee, Larry Lieber, Don Heck, Jack Kirby]
+teams: [avengers]
+powers: [Powered armor, Genius-level intellect, Flight, Repulsor weapons]
+powerGrid: { intelligence: 6, strength: 6, speed: 5, durability: 6, energy: 6, fighting: 4 }
+summary: >
+  A brilliant, arrogant arms manufacturer who builds a suit of armor to escape captivity,
+  then spends his life wrestling with what his technology does to the world.
+origin: >
+  Wounded by shrapnel and captured in Vietnam, Stark and fellow prisoner Ho Yinsen build an
+  armored suit that keeps his heart beating and lets him escape. Later retellings move the
+  setting to more recent wars.
+mcu:
+  actor: Robert Downey Jr.
+  debut: { title: "Iron Man", year: 2008 }
+  deviations:
+    - aspect: Where he is captured
+      comics: Vietnam (later updated to other conflicts)
+      mcu: Afghanistan, by the Ten Rings terrorist group
+      kind: changed
+    - aspect: Fate
+      comics: Still active; has died and returned in various stories
+      mcu: "Dies using the Infinity Stones in Avengers: Endgame (2019)"
+      kind: changed
+images:
+  portrait:
+    src: ../../assets/characters/iron-man-portrait.jpg
+    alt: "A cosplayer dressed as Iron Man at a fan convention"
+    credit: "William Tung from USA"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:WonderCon_2014_-_Iron_Man_Cosplay_(13955026033).jpg"
+  actor:
+    src: ../../assets/characters/iron-man-actor.jpg
+    alt: "Robert Downey Jr., who plays Iron Man in the MCU"
+    credit: "Gage Skidmore"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Robert_Downey_Jr_2014_Comic_Con_(cropped).jpg"

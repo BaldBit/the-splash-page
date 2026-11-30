@@ -1,0 +1,15 @@
+a: silver-surfer
+b: galactus
+kind: rival
+firstMeeting:
+  title: "Fantastic Four #48"
+  date: "1966-03"
+  summary: The Surfer arrives as Galactus's herald and marks Earth to be consumed.
+dynamic: A servant who finds his conscience. The Surfer's rebellion costs him his freedom.
+keyBattles:
+  - title: "Fantastic Four #50"
+    date: "1966-05"
+    summary: The Surfer turns on Galactus to save Earth and is exiled there as punishment.
+mcu:
+  firstClash: { title: "The Fantastic Four: First Steps", year: 2025 }
+  summary: The Surfer heralds Galactus's arrival on Earth-828 and ultimately turns against her master.

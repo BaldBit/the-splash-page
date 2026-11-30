@@ -1,0 +1,43 @@
+name: Red Skull
+realName: Johann Shmidt
+alignment: villain
+cluster: avengers
+home: earth
+firstAppearance: { title: "Captain America Comics #1", date: "1941-03" }
+creators: [Joe Simon, Jack Kirby]
+teams: [hydra]
+powers: [Master strategist, Expert combatant, Access to advanced weaponry]
+powerGrid: { intelligence: 3, strength: 2, speed: 2, durability: 2, energy: 1, fighting: 4 }
+summary: >
+  Captain America's mirror image: a Nazi who embodies everything Steve Rogers stands against
+  and keeps returning, decade after decade, to try again.
+origin: >
+  The first Red Skull in 1941 was an impostor; the definitive Johann Shmidt was established later,
+  a bellboy whom Hitler personally trained as the face of Nazi terror.
+mcu:
+  actor: Hugo Weaving
+  debut: { title: "Captain America: The First Avenger", year: 2011 }
+  deviations:
+    - aspect: Allegiance
+      comics: A Nazi officer
+      mcu: Head of HYDRA, which breaks away from the Nazis
+      kind: changed
+    - aspect: Later role
+      comics: Recurring villain in modern-day stories
+      mcu: "Becomes the guide to the Soul Stone on Vormir (Avengers: Infinity War, 2018)"
+      kind: invented
+images:
+  portrait:
+    src: ../../assets/characters/red-skull-portrait.jpg
+    alt: "A cosplayer dressed as Red Skull at a fan convention"
+    credit: "greyloch"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Red_Skull_Cosplay_at_Dragon_Con_2015.jpg"
+  actor:
+    src: ../../assets/characters/red-skull-actor.jpg
+    alt: "Hugo Weaving, who plays Red Skull in the MCU"
+    credit: "Eva Rinaldi"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Hugo_Weaving_(8957650533).jpg"

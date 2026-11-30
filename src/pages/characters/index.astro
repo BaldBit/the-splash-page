@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import CharacterCard from '../../components/CharacterCard.astro';
+import { getCharacters } from '../../lib/data';
+
+const characters = await getCharacters();
+const groups = [
+  { title: 'Heroes', items: characters.filter((c) => c.data.alignment === 'hero') },
+  { title: 'Villains', items: characters.filter((c) => c.data.alignment === 'villain') },
+  { title: 'Antiheroes', items: characters.filter((c) => c.data.alignment === 'antihero') },
+].filter((g) => g.items.length > 0);
+---
+
+<Base title="Characters" description="Heroes and villains of the Marvel comics universe, ordered by first appearance.">
+  <div class="container">
+    <p class="eyebrow">Index</p>
+    <h1>Characters</h1>
+    <p class="muted">Ordered by first appearance in print.</p>
+    {
+      groups.map((g) => (
+        <section class="group">
+          <h2>{g.title}</h2>
+          <div class="grid">
+            {g.items.map((c) => <CharacterCard character={c} />)}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .group {
+    margin-top: var(--space);
+  }
+</style>

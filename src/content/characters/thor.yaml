@@ -1,0 +1,47 @@
+name: Thor
+realName: Thor Odinson
+alignment: hero
+cluster: avengers
+home: asgard
+firstAppearance: { title: "Journey into Mystery #83", date: "1962-08" }
+creators: [Stan Lee, Larry Lieber, Jack Kirby]
+teams: [avengers]
+powers: [Godlike strength, Weather control, The hammer Mjolnir, Near-immortality]
+powerGrid: { intelligence: 2, strength: 7, speed: 7, durability: 6, energy: 6, fighting: 4 }
+summary: >
+  The Norse god of thunder, sent to Earth to learn humility, who becomes a bridge between
+  the gods of Asgard and humanity.
+origin: >
+  Odin strips Thor of his memories and places him in the body of a disabled doctor, Donald Blake.
+  Blake finds a walking stick that turns into Mjolnir and restores him as Thor.
+mcu:
+  actor: Chris Hemsworth
+  debut: { title: "Thor", year: 2011 }
+  deviations:
+    - aspect: Secret identity
+      comics: Shares a body with Dr. Donald Blake for years
+      mcu: No Blake identity, only a passing nod to the name
+      kind: omitted
+    - aspect: Nature of Asgardians
+      comics: Gods
+      mcu: Long-lived aliens whom humans worshipped as gods
+      kind: changed
+    - aspect: Stormbreaker
+      comics: The hammer of Beta Ray Bill, an alien who proves worthy of Mjolnir
+      mcu: Thor's own axe, forged after Hela destroys Mjolnir
+      kind: changed
+images:
+  portrait:
+    src: ../../assets/characters/thor-portrait.jpg
+    alt: "A cosplayer dressed as Thor at a fan convention"
+    credit: "Miguel Discart"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Cosplay_of_Thor_at_Brussels_Comic_Con_2019_(47424176102).jpg"
+  actor:
+    src: ../../assets/characters/thor-actor.jpg
+    alt: "Chris Hemsworth, who plays Thor in the MCU"
+    credit: "Gage Skidmore"
+    license: "CC BY-SA 3.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+    source: "https://commons.wikimedia.org/wiki/File:Chris_Hemsworth_by_Gage_Skidmore_3.jpg"

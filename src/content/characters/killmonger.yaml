@@ -1,0 +1,36 @@
+name: Killmonger
+realName: N'Jadaka / Erik Killmonger
+alignment: villain
+cluster: avengers
+home: wakanda
+firstAppearance: { title: "Jungle Action #6", date: "1973-09" }
+creators: [Don McGregor, Rich Buckler]
+teams: []
+powers: [Peak human conditioning, Military strategist, Expert combatant]
+powerGrid: { intelligence: 4, strength: 3, speed: 2, durability: 3, energy: 1, fighting: 5 }
+summary: >
+  A Wakandan exile who returns to overthrow T'Challa. He was the main villain of "Panther's Rage",
+  often called one of the first long-form comic book graphic novels.
+origin: >
+  Born in Wakanda and exiled with his family after his father worked with Klaue, N'Jadaka grows
+  up in America nursing a hatred of the throne.
+mcu:
+  actor: Michael B. Jordan
+  debut: { title: "Black Panther", year: 2018 }
+  deviations:
+    - aspect: Family tie
+      comics: Not related to T'Challa
+      mcu: T'Challa's cousin, son of T'Chaka's brother N'Jobu
+      kind: invented
+    - aspect: Upbringing
+      comics: Born in Wakanda, exiled as a child
+      mcu: Born and raised in Oakland, California
+      kind: changed
+images:
+  actor:
+    src: ../../assets/characters/killmonger-actor.jpg
+    alt: "Michael B. Jordan, who plays Killmonger in the MCU"
+    credit: "Joan Hernandez Mir"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:2018-05-12-_Cannes-L%27acteur_Michael_B._Jordan-2721_(42075892224).jpg"

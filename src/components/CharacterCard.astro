@@ -1,0 +1,62 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import CharacterPhoto from './CharacterPhoto.astro';
+import { eraOf, formatCoverDate } from '../lib/eras';
+
+interface Props {
+  character: CollectionEntry<'characters'>;
+}
+
+const { character } = Astro.props;
+const { id, data } = character;
+const era = eraOf(data.firstAppearance.date);
+---
+
+<a class="card lift character-card" href={`/characters/${id}/`} data-alignment={data.alignment}>
+  <CharacterPhoto character={character} width={280} ratio={1} />
+  <div class="body">
+    <span class="eyebrow">{data.alignment}</span>
+    <h3>{data.name}</h3>
+    <p class="muted real-name">{data.realName}</p>
+    <div class="meta">
+      <span class="chip" data-era={era.id}>{era.name}</span>
+      <span class="muted debut">{formatCoverDate(data.firstAppearance.date)}</span>
+    </div>
+  </div>
+</a>
+
+<style>
+  .character-card {
+    display: block;
+    overflow: hidden;
+    text-decoration: none;
+    border-top: 4px solid var(--accent);
+  }
+  .character-card :global(img),
+  .character-card :global(.placeholder) {
+    border-radius: 0;
+  }
+  .body {
+    padding: 14px 18px 18px;
+  }
+  .eyebrow {
+    color: var(--accent);
+  }
+  h3 {
+    margin: 4px 0 2px;
+    font-size: 1.25rem;
+  }
+  .real-name {
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .debut {
+    font-size: 0.8rem;
+  }
+</style>

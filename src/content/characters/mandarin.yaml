@@ -1,0 +1,40 @@
+name: The Mandarin
+realName: Never revealed
+alignment: villain
+cluster: avengers
+home: earth
+firstAppearance: { title: "Tales of Suspense #50", date: "1964-02" }
+creators: [Stan Lee, Don Heck]
+teams: []
+powers: [Ten rings of alien origin, Martial arts mastery, Scientific genius]
+powerGrid: { intelligence: 6, strength: 2, speed: 2, durability: 2, energy: 6, fighting: 5 }
+summary: >
+  Iron Man's archenemy: a would-be conqueror whose ten rings, each with a different power,
+  come from a crashed alien starship.
+origin: >
+  A disinherited nobleman discovers a crashed Makluan spacecraft, masters its technology and
+  takes ten rings from it, using them to build an empire.
+mcu:
+  actor: Tony Leung (Wenwu)
+  debut: { title: "Shang-Chi and the Legend of the Ten Rings", year: 2021 }
+  deviations:
+    - aspect: First screen version
+      comics: A single villain
+      mcu: Iron Man 3 (2013) presents a fake Mandarin, actor Trevor Slattery; the real one arrives later
+      kind: invented
+    - aspect: The ten rings
+      comics: Alien finger rings, each with a distinct power
+      mcu: Mystical arm bands of unknown origin
+      kind: changed
+    - aspect: Family
+      comics: Not Shang-Chi's father (that was originally a different villain)
+      mcu: Wenwu is Shang-Chi's father, merging two comics roles
+      kind: merged
+images:
+  actor:
+    src: ../../assets/characters/mandarin-actor.jpg
+    alt: "Tony Leung, who plays The Mandarin in the MCU"
+    credit: "Siebbi"
+    license: "CC BY 3.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/3.0"
+    source: "https://commons.wikimedia.org/wiki/File:Tony_Leung_Chiu_Wai_(Berlin_Film_Festival_2013)_2_(cropped).jpg"

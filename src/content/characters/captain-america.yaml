@@ -1,0 +1,44 @@
+name: Captain America
+realName: Steve Rogers
+alignment: hero
+cluster: avengers
+home: earth
+firstAppearance: { title: "Captain America Comics #1", date: "1941-03" }
+creators: [Joe Simon, Jack Kirby]
+teams: [avengers]
+powers: [Peak human strength and speed, Expert tactician, Vibranium shield]
+powerGrid: { intelligence: 3, strength: 3, speed: 2, durability: 3, energy: 1, fighting: 6 }
+summary: >
+  A frail young man turned into a super-soldier for World War II, frozen in ice, and revived
+  decades later as a living symbol of ideals the modern world does not always share.
+origin: >
+  Rejected by the army, Rogers volunteers for a secret super-soldier program. The serum works,
+  but its creator is killed by a Nazi agent, so Rogers remains the only one of his kind.
+  He was revived in the modern era in Avengers #4 (1964).
+mcu:
+  actor: Chris Evans
+  debut: { title: "Captain America: The First Avenger", year: 2011 }
+  deviations:
+    - aspect: Bucky Barnes
+      comics: A teenage sidekick
+      mcu: Steve's childhood best friend of the same age
+      kind: changed
+    - aspect: Peggy Carter
+      comics: A wartime love interest added later; relative of Sharon Carter
+      mcu: A central character with her own series, Agent Carter
+      kind: changed
+images:
+  portrait:
+    src: ../../assets/characters/captain-america-portrait.jpg
+    alt: "A cosplayer dressed as Captain America at a fan convention"
+    credit: "randychiu"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Captain_America_cosplay_o.jpg"
+  actor:
+    src: ../../assets/characters/captain-america-actor.jpg
+    alt: "Chris Evans, who plays Captain America in the MCU"
+    credit: "Philip Romano"
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+    source: "https://commons.wikimedia.org/wiki/File:ChrisEvans2023.jpg"

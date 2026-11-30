@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import RivalryCard from '../../components/RivalryCard.astro';
+import { getRivalries } from '../../lib/data';
+
+const rivalries = await getRivalries();
+---
+
+<Base title="Rivalries" description="Marvel's great hero and villain rivalries: how they met in the comics and how the MCU changed them.">
+  <div class="container">
+    <header class="page-head">
+      <p class="eyebrow">Rivalries</p>
+      <h1>Every hero is defined by their enemies</h1>
+      <p class="lede">Where each rivalry began on the page, the fights that defined it, and what the films changed.</p>
+    </header>
+    <div class="list">
+      {rivalries.map((r) => <RivalryCard rivalry={r} />)}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .list {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  }
+</style>

@@ -1,0 +1,31 @@
+name: Galactus
+realName: Galan of Taa
+alignment: villain
+cluster: cosmic
+firstAppearance: { title: "Fantastic Four #48", date: "1966-03" }
+creators: [Stan Lee, Jack Kirby]
+teams: []
+powers: [Power Cosmic on a universal scale, Matter and energy manipulation, Planet consumption]
+powerGrid: { intelligence: 7, strength: 7, speed: 7, durability: 7, energy: 7, fighting: 1 }
+summary: >
+  The Devourer of Worlds: less a villain than a force of nature, who has to consume the
+  life energy of planets to survive.
+origin: >
+  The sole survivor of the universe that existed before the Big Bang, Galan merges with that
+  universe's dying force and is reborn as Galactus.
+mcu:
+  actor: Ralph Ineson
+  debut: { title: "The Fantastic Four: First Steps", year: 2025 }
+  deviations:
+    - aspect: Setting
+      comics: Arrives in the main Marvel universe (Earth-616)
+      mcu: Threatens Earth-828, a retro-futuristic world separate from the main MCU timeline
+      kind: changed
+images:
+  portrait:
+    src: ../../assets/characters/galactus-portrait.jpg
+    alt: "A cosplayer dressed as Galactus at a fan convention"
+    credit: "Michael Miller"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Galactus_Cosplay_@_DragonCon_%2713.jpg"

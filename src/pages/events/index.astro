@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getEvents } from '../../lib/data';
+import { formatCoverDate } from '../../lib/eras';
+
+const events = await getEvents();
+---
+
+<Base title="Events" description="Marvel's big crossover events: who fought, on which side, and what happened.">
+  <div class="container">
+    <header class="page-head">
+      <p class="eyebrow">Event explorer</p>
+      <h1>The crossovers that reshaped everything</h1>
+      <p class="lede">Big events pull every hero into one story. See who took part, which side they chose, and how each event reached the screen.</p>
+    </header>
+
+    <div class="list">
+      {
+        events.map((e) => {
+          const total = e.sides.reduce((n, s) => n + s.members.length, 0);
+          return (
+            <a class="card lift event" href={`/events/${e.id}/`}>
+              <span class="eyebrow">
+                {formatCoverDate(e.data.start)} – {formatCoverDate(e.data.end)}
+              </span>
+              <h2>{e.data.title}</h2>
+              <p class="muted">{e.data.summary}</p>
+              <span class="sides" aria-label={`${total} characters across ${e.sides.length} sides`}>
+                {e.sides.map((s) => (
+                  <span class="seg" data-stance={s.stance} style={`flex:${s.members.length}`} title={`${s.name}: ${s.members.length}`} />
+                ))}
+              </span>
+              <span class="legend muted">
+                {e.sides.map((s) => (
+                  <span class="chip" data-stance={s.stance}>
+                    {s.name} · {s.members.length}
+                  </span>
+                ))}
+              </span>
+              {e.data.mcu && <span class="screen">On screen: {e.data.mcu.title}</span>}
+            </a>
+          );
+        })
+      }
+    </div>
+  </div>
+</Base>
+
+<style>
+  .list {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  }
+  .event {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    padding: 22px;
+    text-decoration: none;
+  }
+  .event h2 {
+    margin: 0;
+  }
+  .event p {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+  .sides {
+    display: flex;
+    gap: 3px;
+    height: 10px;
+  }
+  .seg {
+    border-radius: 3px;
+    background: var(--accent);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .screen {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--mcu);
+  }
+</style>

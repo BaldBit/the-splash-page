@@ -1,0 +1,18 @@
+a: spider-man
+b: green-goblin
+kind: nemesis
+firstMeeting:
+  title: "The Amazing Spider-Man #14"
+  date: "1964-07"
+  summary: The masked Goblin tricks Spider-Man into a fake movie shoot as a trap. His identity stays a mystery.
+dynamic: Personal and cruel. The Goblin goes after the people Peter loves, not just Spider-Man himself.
+mcu:
+  firstClash: { title: "Spider-Man: No Way Home", year: 2021 }
+  summary: A Goblin from another universe turns on Peter, and the fight ends with Aunt May's death.
+keyBattles:
+  - title: "The Amazing Spider-Man #39–40"
+    date: "1966-08"
+    summary: The Goblin learns Peter's identity and unmasks as Norman Osborn.
+  - title: "The Amazing Spider-Man #121–122"
+    date: "1973-06"
+    summary: The Goblin kills Gwen Stacy, then seems to die in the fight that follows.

@@ -1,0 +1,331 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import PowerChart from '../../components/PowerChart.astro';
+import CharacterPhoto from '../../components/CharacterPhoto.astro';
+import DeviationSplit from '../../components/DeviationSplit.astro';
+import { decimalYear, getRivalries, type Rivalry } from '../../lib/data';
+import { formatCoverDate } from '../../lib/eras';
+
+export const getStaticPaths = (async () => {
+  const rivalries = await getRivalries();
+  return rivalries.map((rivalry) => ({ params: { id: rivalry.id }, props: { rivalry } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  rivalry: Rivalry;
+}
+
+const { a, b, data, title } = Astro.props.rivalry;
+// Two characters with the same alignment would get the same colour, so give the second one a distinct tone.
+const toneB = b.data.alignment === a.data.alignment ? 'antihero' : b.data.alignment;
+
+const milestones = [
+  { medium: 'comics', label: 'First meeting', ...data.firstMeeting, t: decimalYear(data.firstMeeting.date) },
+  ...data.keyBattles.map((k) => ({ medium: 'comics', label: 'Key battle', ...k, t: decimalYear(k.date) })),
+  ...(data.mcu
+    ? [{ medium: 'mcu', label: 'On screen', title: data.mcu.firstClash.title, date: String(data.mcu.firstClash.year), summary: data.mcu.summary, t: data.mcu.firstClash.year + 0.4 }]
+    : []),
+].sort((x, y) => x.t - y.t);
+// Evenly spaced rather than proportional: decades-apart moments would otherwise crowd together.
+const slot = (i: number) => (milestones.length === 1 ? 0.5 : i / (milestones.length - 1));
+
+const sides = [
+  { c: a, tone: a.data.alignment },
+  { c: b, tone: toneB },
+];
+---
+
+<Base title={title} description={data.dynamic}>
+  <article class="container versus">
+    <p class="eyebrow">{data.kind}</p>
+    <header class="faceoff">
+      {
+        sides.map(({ c, tone }, i) => (
+          <>
+            {i === 1 && (
+              <span class="x" aria-hidden="true">
+                ×
+              </span>
+            )}
+            <a class="fighter card lift" href={`/characters/${c.id}/`} data-alignment={tone}>
+              <CharacterPhoto character={c} width={320} ratio={4 / 3} eager class="fighter-photo" />
+              <span class="eyebrow">{c.data.alignment}</span>
+              <h1>{c.data.name}</h1>
+              <span class="muted">{c.data.realName}</span>
+            </a>
+          </>
+        ))
+      }
+    </header>
+    <p class="dynamic">{data.dynamic}</p>
+    {!data.verified && <p class="unverified" role="note">Draft entry: these facts have not been checked against a source yet.</p>}
+
+    <section class="card panel" aria-labelledby="met-heading">
+      <h2 id="met-heading">How they first met</h2>
+      <div class="met">
+        <div class="issue">
+          <strong>{data.firstMeeting.title}</strong>
+          <span class="date">{formatCoverDate(data.firstMeeting.date)}</span>
+        </div>
+        <p>{data.firstMeeting.summary}</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="battles-heading">
+      <h2 id="battles-heading">Key moments</h2>
+      <ol class="mini-timeline card">
+        <span class="axis" aria-hidden="true" />
+        {
+          milestones.map((m, i) => (
+            <li style={`--x:${slot(i)}`} class:list={[m.medium, i % 2 ? 'below' : 'above']}>
+              <span class="pin" aria-hidden="true" />
+              <span class="year" aria-hidden="true">
+                {Math.floor(m.t)}
+              </span>
+              <div class="note">
+                <span class="eyebrow">
+                  {m.label} · {m.medium === 'mcu' ? m.date : formatCoverDate(m.date)}
+                </span>
+                <strong>{m.title}</strong>
+                <span class="muted">{m.summary}</span>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="card panel" aria-labelledby="power-heading">
+      <h2 id="power-heading">Power comparison</h2>
+      <PowerChart
+        series={sides.map(({ c, tone }) => ({ name: c.data.name, alignment: tone, grid: c.data.powerGrid }))}
+        size={320}
+      />
+    </section>
+
+    <section aria-labelledby="mcu-heading">
+      <h2 id="mcu-heading">How the MCU version differs</h2>
+      {
+        data.mcu ? (
+          <div class="compare">
+            <div class="card side">
+              <span class="eyebrow">In the comics</span>
+              <p>{data.firstMeeting.summary}</p>
+            </div>
+            <div class="card side screen">
+              <span class="eyebrow">In {data.mcu.firstClash.title} ({data.mcu.firstClash.year})</span>
+              <p>{data.mcu.summary}</p>
+            </div>
+          </div>
+        ) : (
+          <p class="muted">This rivalry has not been adapted in the MCU yet.</p>
+        )
+      }
+      {
+        sides
+          .filter(({ c }) => c.data.mcu && c.data.mcu.deviations.length > 0)
+          .map(({ c }) => <DeviationSplit heading={c.data.name} deviations={c.data.mcu!.deviations} />)
+      }
+    </section>
+  </article>
+</Base>
+
+<style>
+  .versus {
+    display: grid;
+    gap: calc(var(--space) * 1.25);
+  }
+  .versus > .eyebrow {
+    margin: 0 0 -12px;
+  }
+  .faceoff {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .fighter {
+    display: grid;
+    gap: 4px;
+    padding: 22px;
+    text-decoration: none;
+    border-top: 5px solid var(--accent);
+  }
+  .fighter :global(.fighter-photo) {
+    margin-bottom: 10px;
+  }
+  .fighter .eyebrow {
+    color: var(--accent);
+  }
+  .fighter h1 {
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    margin: 0;
+  }
+  .x {
+    align-self: center;
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .dynamic {
+    font-size: 1.15rem;
+    max-width: 760px;
+    margin: 0;
+  }
+  .panel {
+    padding: 20px 24px;
+  }
+  .met {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+  .issue {
+    display: grid;
+    padding: 14px 18px;
+    border: 2px solid var(--text);
+    border-radius: var(--radius-sm);
+    box-shadow: 5px 5px 0 var(--villain);
+  }
+  .issue .date {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--villain);
+  }
+  .met p {
+    margin: 0;
+  }
+
+  /* Mini timeline: pins along an axis, notes alternating above and below. */
+  .mini-timeline {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    height: 360px;
+  }
+  .axis {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    top: 50%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--villain), var(--border) 70%, var(--mcu));
+  }
+  .mini-timeline li {
+    position: absolute;
+    left: calc(120px + (100% - 240px) * var(--x));
+    top: 50%;
+    width: 0;
+  }
+  .year {
+    position: absolute;
+    transform: translate(-50%, 0);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .above .year {
+    top: 12px;
+  }
+  .below .year {
+    bottom: 12px;
+  }
+  .pin {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--villain);
+    border: 3px solid var(--surface);
+  }
+  .mcu .pin {
+    background: var(--mcu);
+  }
+  .note {
+    position: absolute;
+    width: 200px;
+    transform: translateX(-50%);
+    display: grid;
+    gap: 2px;
+    font-size: 0.8rem;
+    padding-left: 10px;
+    border-left: 2px solid var(--border);
+  }
+  .above .note {
+    bottom: 18px;
+  }
+  .below .note {
+    top: 18px;
+  }
+  .mcu .note .eyebrow {
+    color: var(--mcu);
+  }
+
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .side {
+    padding: 16px 18px;
+  }
+  .side p {
+    margin: 6px 0 0;
+  }
+  .screen {
+    background: color-mix(in srgb, var(--mcu) 10%, var(--surface));
+  }
+  .screen .eyebrow {
+    color: var(--mcu);
+  }
+
+  @media (max-width: 760px) {
+    .faceoff {
+      grid-template-columns: 1fr;
+    }
+    .x {
+      justify-self: center;
+      font-size: 1.8rem;
+    }
+    .met,
+    .compare {
+      grid-template-columns: 1fr;
+    }
+    .mini-timeline {
+      height: auto;
+      padding: 16px 16px 16px 36px;
+      display: grid;
+      gap: 16px;
+    }
+    .axis {
+      display: none;
+    }
+    .mini-timeline li {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: auto;
+    }
+    .pin {
+      left: -18px;
+      top: 8px;
+    }
+    .year {
+      display: none;
+    }
+    .note,
+    .above .note,
+    .below .note {
+      position: static;
+      width: auto;
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,18 @@
+a: captain-america
+b: red-skull
+kind: nemesis
+firstMeeting:
+  title: "Captain America Comics #1"
+  date: "1941-03"
+  summary: Both characters debut in the same issue, a wartime story with Cap fighting Nazi saboteurs.
+dynamic: Two men made into symbols, of freedom and of fascism, who keep facing each other across the decades.
+mcu:
+  firstClash: { title: "Captain America: The First Avenger", year: 2011 }
+  summary: Cap stops Schmidt's HYDRA attack on America. Schmidt touches the Tesseract and is transported to Vormir.
+keyBattles:
+  - title: "Tales of Suspense #66"
+    date: "1965-06"
+    summary: The Skull's origin as Johann Shmidt is told for the first time.
+  - title: "Captain America #300"
+    date: "1984-12"
+    summary: An aging Red Skull dies in a final confrontation with Cap. He later returns.

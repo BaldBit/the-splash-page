@@ -1,0 +1,15 @@
+a: thor
+b: loki
+kind: nemesis
+firstMeeting:
+  title: "Journey into Mystery #85"
+  date: "1962-10"
+  summary: Loki escapes his imprisonment and starts a long series of schemes against his brother.
+dynamic: Sibling rivalry on a cosmic scale. Loki wants the love and the throne that he thinks Thor gets for free.
+mcu:
+  firstClash: { title: "Thor", year: 2011 }
+  summary: Loki learns he is adopted, takes the throne while Odin sleeps and sends the Destroyer after Thor.
+keyBattles:
+  - title: "The Avengers #1"
+    date: "1963-09"
+    summary: Loki's plan to trap Thor accidentally brings together the heroes who form the Avengers.
