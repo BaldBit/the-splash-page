@@ -1,0 +1,62 @@
+name: "Kingpin"
+realName: "Wilson Fisk"
+alignment: villain
+cluster: street
+home: earth
+firstAppearance: { title: "The Amazing Spider-Man #50", date: "1967-07" }
+creators: ["Stan Lee", "John Romita Sr."]
+teams: [hydra, sinister-six]
+powers: ["Criminal mastermind", "Peak human strength and durability", "Skilled fighter", "Weaponised cane"]
+powerGrid: { intelligence: 4, strength: 3, speed: 2, durability: 3, energy: 1, fighting: 4 }
+summary: "Wilson Fisk, a criminal mastermind who began as a Spider-Man villain and became one of Daredevil's two archenemies."
+origin: "Stan Lee and John Romita Sr. introduce Fisk in The Amazing Spider-Man #50 (1967), during \"Spider-Man No More!\", the story in which Peter quits being Spider-Man."
+mcu:
+  actor: "Vincent D'Onofrio"
+  debut: { title: "Daredevil", year: 2015 }
+comics:
+  eras:
+    - years: "1967\u20131970"
+      title: "Lee and Romita"
+      summary: "Debuts in The Amazing Spider-Man #50 and returns across #51\u201352, #61, #68\u201370 and #83\u201385 (1970)."
+    - years: "1970s"
+      title: "Returns"
+      summary: "Appears in Captain America #148 (1972) and The Amazing Spider-Man #164 (1977) and #196\u2013198 (1979)."
+    - years: "1981 onwards"
+      title: "Daredevil's nemesis"
+      summary: "Becomes Daredevil's primary antagonist under Frank Miller from 1981, and is regarded as one of his two archenemies, with Bullseye."
+  storylines:
+    - title: "Spider-Man No More!"
+      issues: "The Amazing Spider-Man #50"
+      date: "1967-07"
+      summary: "The Kingpin debuts as Peter quits being Spider-Man."
+      start: true
+    - title: "Lee and Romita's finale"
+      issues: "The Amazing Spider-Man #83\u201385"
+      date: "1970-04"
+      summary: "Lee and Romita's last Kingpin story."
+    - title: "Born Again"
+      date: "1986"
+      summary: "Frank Miller and David Mazzucchelli's Daredevil story."
+      start: true
+  affiliations: ["The Hand", "Emissaries of Evil", "Thunderbolts"]
+  supportingCast: ["Vanessa Fisk", "Typhoid Mary", "Richard Fisk"]
+  alternateVersions: []
+images:
+  portrait:
+    src: ../../assets/characters/kingpin-portrait.jpg
+    alt: "A cosplayer dressed as Kingpin at a fan convention"
+    credit: "Miguel Discart"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Cosplay_of_Kingpin_at_Brussels_Comic_Con_2019_(47247978662).jpg"
+  actor:
+    src: ../../assets/characters/kingpin-actor.jpg
+    alt: "Vincent D'Onofrio, who plays Kingpin in the MCU"
+    credit: "David Shankbone"
+    license: "CC BY-SA 3.0"
+    licenseUrl: "http://creativecommons.org/licenses/by-sa/3.0/"
+    source: "https://commons.wikimedia.org/wiki/File:Vincent_D%27Onofrio_by_David_Shankbone.jpg"
+sources:
+  - { label: "Wikipedia: Kingpin (character)", url: "https://en.wikipedia.org/wiki/Kingpin_(character)" }
+  - { label: "Wikipedia: Daredevil (Marvel Comics character)", url: "https://en.wikipedia.org/wiki/Daredevil_(Marvel_Comics_character)" }
+verified: true

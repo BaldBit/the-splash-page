@@ -1,0 +1,16 @@
+a: ghost-rider
+b: mephisto
+kind: nemesis
+firstMeeting:
+  title: "Marvel Spotlight #5"
+  date: "1972-08"
+  summary: "Posing as Satan, Mephisto takes Johnny Blaze's deal and binds him to the Spirit of Vengeance."
+dynamic: "A man who sold his soul to save someone he loved, against the devil who holds the contract."
+keyBattles:
+  - title: "Ghost Rider #81"
+    date: "1983-06"
+    summary: "Zarathos leaves Blaze, ending his first run as Ghost Rider."
+sources:
+  - { label: "Wikipedia: Ghost Rider (Johnny Blaze)", url: "https://en.wikipedia.org/wiki/Ghost_Rider_(Johnny_Blaze)" }
+  - { label: "Wikipedia: Mephisto (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Mephisto_(Marvel_Comics)" }
+verified: true

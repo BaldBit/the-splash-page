@@ -1,0 +1,58 @@
+name: "Mephisto"
+realName: "Mephisto"
+alignment: villain
+cluster: cosmic
+firstAppearance: { title: "Silver Surfer #3", date: "1968-12" }
+creators: ["Stan Lee", "John Buscema"]
+teams: []
+powers: ["Vast mystical power", "Superhuman strength and durability", "Regenerative healing", "Soul bargains"]
+powerGrid: { intelligence: 6, strength: 6, speed: 6, durability: 6, energy: 6, fighting: 3 }
+summary: "A demon who rules a hell-dimension, inspired by Mephistopheles of the Faust legend, and the devil behind many of Marvel's darkest bargains."
+origin: "Introduced by Stan Lee and John Buscema in Silver Surfer #3 (1968) as the Surfer's perennial foe, inspired by Mephistopheles of the Faust legend."
+mcu:
+  actor: "Sacha Baron Cohen"
+  debut: { title: "Ironheart", year: 2025 }
+comics:
+  eras:
+    - years: "1968\u20131970"
+      title: "The Silver Surfer's tempter"
+      summary: "Debuts in Silver Surfer #3 and returns in #8\u20139 and #16\u201317."
+    - years: "1970\u20131980s"
+      title: "A foe for everyone"
+      summary: "Torments Thor (#180\u2013181, 1970), poses as Satan in Ghost Rider's debut (Marvel Spotlight #5, 1972), and battles the Fantastic Four (#155\u2013157, 1975). He seeks the Beyonder's power in Secret Wars II (1985\u201386) and fights four super-teams in Mephisto vs. (1987)."
+    - years: "1989\u20132007"
+      title: "Redesign and One More Day"
+      summary: "John Romita Jr. redesigns him in Daredevil #266 (1989). He is a main character in The Infinity Gauntlet (1991) and erases Spider-Man's marriage in \"One More Day\" (2007)."
+  storylines:
+    - title: "Mephisto debuts"
+      issues: "Silver Surfer #3"
+      date: "1968-12"
+      summary: "The lord of evil tempts the Silver Surfer."
+      start: true
+    - title: "Ghost Rider's origin"
+      issues: "Marvel Spotlight #5"
+      date: "1972-08"
+      summary: "Posing as Satan, Mephisto binds Johnny Blaze to the Spirit of Vengeance."
+    - title: "Mephisto vs."
+      issues: "Mephisto vs. #1\u20134"
+      date: "1987-04"
+      summary: "Mephisto battles four of Marvel's super-teams."
+    - title: "One More Day"
+      date: "2007"
+      summary: "Mephisto erases Peter and Mary Jane's marriage."
+      start: true
+  affiliations: ["Six-Fingered Hand", "Legion Accursed"]
+  supportingCast: ["Blackheart"]
+  alternateVersions: []
+images:
+  actor:
+    src: ../../assets/characters/mephisto-actor.jpg
+    alt: "Sacha Baron Cohen, who plays Mephisto in the MCU"
+    credit: "Raph_PH"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Sacha_Baron_Cohen_(2024)_01.jpg"
+sources:
+  - { label: "Wikipedia: Mephisto (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Mephisto_(Marvel_Comics)" }
+  - { label: "Wikipedia: Ghost Rider (Johnny Blaze)", url: "https://en.wikipedia.org/wiki/Ghost_Rider_(Johnny_Blaze)" }
+verified: true

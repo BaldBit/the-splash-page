@@ -1,0 +1,51 @@
+name: "Storm"
+realName: "Ororo Munroe"
+alignment: hero
+cluster: x-men
+home: earth
+firstAppearance: { title: "Giant-Size X-Men #1", date: "1975-05" }
+creators: ["Len Wein", "Dave Cockrum"]
+teams: [x-men, avengers]
+powers: ["Weather control", "Flight", "Ecological empathy", "Resistance to temperature and pressure"]
+powerGrid: { intelligence: 3, strength: 2, speed: 3, durability: 3, energy: 6, fighting: 4 }
+summary: "Ororo Munroe, the weather-controlling mutant who became one of the X-Men's great leaders."
+origin: "Born to a mother from Kenya and an African-American photojournalist father, Ororo is orphaned when a plane crashes into her family's home in Cairo. She later wanders into the Serengeti, where she is worshipped as a goddess before Professor X recruits her."
+comics:
+  eras:
+    - years: "1975\u20131979"
+      title: "A new X-Man"
+      summary: "Created for Giant-Size X-Men (1975) as part of a new international team, then developed by Chris Claremont."
+    - years: "1980\u20131988"
+      title: "Leader and punk"
+      summary: "Claremont makes her leader of the X-Men in Uncanny X-Men #139 (1980). In #173 (1983) she gets a punk look with a mohawk. She loses her powers until Forge restores them in \"Fall of the Mutants\" (1988)."
+    - years: "1991\u20131990s"
+      title: "Gold team"
+      summary: "Leads the Gold team after the X-Men franchise relaunches in 1991."
+    - years: "2000s\u20132020s"
+      title: "Queen of Wakanda and Arakko"
+      summary: "Marries Black Panther and becomes queen consort of Wakanda. In the 2020s she joins the Swordbearers of Krakoa and the Great Ring of Arakko."
+  storylines:
+    - title: "Giant-Size X-Men"
+      issues: "Giant-Size X-Men #1"
+      date: "1975-05"
+      summary: "Storm joins a new international team of X-Men."
+      start: true
+    - title: "Storm leads the X-Men"
+      issues: "The Uncanny X-Men #139"
+      date: "1980-11"
+      summary: "Storm becomes leader while Cyclops takes leave."
+      start: true
+    - title: "A young T'Challa"
+      issues: "Marvel Team-Up #100"
+      date: "1980-12"
+      summary: "A flashback shows twelve-year-old Ororo saving a young Black Panther."
+    - title: "The punk Storm"
+      issues: "The Uncanny X-Men #173"
+      date: "1983-10"
+      summary: "Claremont and Paul Smith give her a new punk look."
+  affiliations: ["Fantastic Four", "Swordbearers of Krakoa", "Great Ring of Arakko"]
+  supportingCast: ["Black Panther", "Forge", "Professor X"]
+  alternateVersions: []
+sources:
+  - { label: "Wikipedia: Storm (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Storm_(Marvel_Comics)" }
+verified: true

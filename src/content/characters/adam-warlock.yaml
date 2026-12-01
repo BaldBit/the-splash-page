@@ -1,0 +1,65 @@
+name: "Adam Warlock"
+realName: "Adam Warlock (originally \"Him\")"
+alignment: hero
+cluster: cosmic
+firstAppearance: { title: "Fantastic Four #66", date: "1967-09" }
+creators: ["Stan Lee", "Jack Kirby", "Roy Thomas", "Gil Kane"]
+teams: []
+powers: ["Artificially created superhuman body", "Cosmic senses", "Energy manipulation", "Regeneration"]
+powerGrid: { intelligence: 4, strength: 5, speed: 6, durability: 6, energy: 6, fighting: 3 }
+summary: "An artificially created being who became the centre of Jim Starlin's cosmic sagas, and the man who finally stopped Thanos."
+origin: "Introduced as \"Him\" in Fantastic Four #66\u201367 (1967), he is reinvented as Adam Warlock by Roy Thomas and Gil Kane in Marvel Premiere #1 (1972), inspired by the musical Jesus Christ Superstar."
+mcu:
+  actor: "Will Poulter"
+  debut: { title: "Guardians of the Galaxy Vol. 3", year: 2023 }
+comics:
+  eras:
+    - years: "1967\u20131969"
+      title: "Him"
+      summary: "Appears in Fantastic Four #66\u201367 and Thor #163\u2013166."
+    - years: "1972\u20131974"
+      title: "Adam Warlock"
+      summary: "Roy Thomas and Gil Kane revamp him in Marvel Premiere #1, followed by The Power of Warlock (1972\u201373)."
+    - years: "1975\u20131977"
+      title: "Starlin's Warlock"
+      summary: "Jim Starlin revives him in Strange Tales #178\u2013181 and Warlock #9\u201315, concluding in the 1977 Avengers and Marvel Two-in-One annuals, where he turns Thanos to stone."
+    - years: "1991\u20131990s"
+      title: "The Infinity Watch"
+      summary: "Starlin brings him back for The Infinity Gauntlet (1991) and Warlock and the Infinity Watch."
+  storylines:
+    - title: "Adam Warlock"
+      issues: "Marvel Premiere #1"
+      date: "1972-04"
+      summary: "Roy Thomas and Gil Kane reinvent Him as Adam Warlock."
+      start: true
+    - title: "Starlin's Warlock saga"
+      issues: "Strange Tales #178\u2013181"
+      date: "1975-02"
+      summary: "Jim Starlin's cosmic epic begins."
+      start: true
+    - title: "The Infinity Gauntlet"
+      issues: "The Infinity Gauntlet #1\u20136"
+      date: "1991-07"
+      summary: "Warlock and Nebula undo Thanos's slaughter."
+  affiliations: ["Guardians of the Galaxy", "Infinity Watch", "Universal Church of Truth"]
+  supportingCast: ["Gamora", "Pip the Troll"]
+  alternateVersions: ["The Magus"]
+images:
+  portrait:
+    src: ../../assets/characters/adam-warlock-portrait.jpg
+    alt: "Cosplayers dressed as Adam Warlock and Pip the Troll at a fan convention"
+    credit: "Pat Loika"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:SDCC_2012_-_Adam_Warlock_%26_Pip_the_Troll_(7567383358).jpg"
+  actor:
+    src: ../../assets/characters/adam-warlock-actor.jpg
+    alt: "Will Poulter, who plays Adam Warlock in the MCU"
+    credit: "Georges Biard"
+    license: "CC BY-SA 3.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+    source: "https://commons.wikimedia.org/wiki/File:Will_Poulter_2016_3.jpg"
+sources:
+  - { label: "Wikipedia: Adam Warlock", url: "https://en.wikipedia.org/wiki/Adam_Warlock" }
+  - { label: "Wikipedia: Thanos", url: "https://en.wikipedia.org/wiki/Thanos" }
+verified: true

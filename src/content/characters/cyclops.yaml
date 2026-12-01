@@ -1,0 +1,62 @@
+name: "Cyclops"
+realName: "Scott Summers"
+alignment: hero
+cluster: x-men
+home: earth
+firstAppearance: { title: "The X-Men #1", date: "1963-09" }
+creators: ["Stan Lee", "Jack Kirby"]
+teams: [x-men]
+powers: ["Optic energy blasts", "Master tactician", "Skilled martial artist", "Expert pilot"]
+powerGrid: { intelligence: 3, strength: 2, speed: 2, durability: 2, energy: 5, fighting: 4 }
+summary: "Scott Summers, the first X-Man and the team's field leader, tortured by optic blasts he cannot control."
+origin: "One of Professor X's first students, Scott fires powerful energy blasts from his eyes. Professor X leaves him in command of the X-Men as early as X-Men #7."
+comics:
+  eras:
+    - years: "1963\u20131975"
+      title: "The first X-Man"
+      summary: "Debuts in The X-Men #1 (1963), leads the team in the field and gets his first solo story in X-Men #45 (1968)."
+    - years: "1975\u20131981"
+      title: "The Claremont years"
+      summary: "His relationship with Jean deepens from X-Men #98. After the Dark Phoenix Saga he leaves the team, mourning her, in Uncanny X-Men #138 (1980)."
+    - years: "1986"
+      title: "X-Factor"
+      summary: "When Jean is found alive, Cyclops leaves his wife and child to lead the reunited original X-Men as X-Factor."
+    - years: "2007\u20132024"
+      title: "Leader of mutantkind"
+      summary: "Central to \"Messiah Complex\" (2007\u201308), \"Utopia\" (2009) and \"Avengers vs. X-Men\" (2012), where he is one of the Phoenix Five, and to the Krakoan Age (2019\u201324)."
+  storylines:
+    - title: "The X-Men"
+      issues: "The X-Men #1"
+      date: "1963-09"
+      summary: "Scott is Professor X's first student."
+    - title: "Cyclops leaves the X-Men"
+      issues: "The Uncanny X-Men #138"
+      date: "1980-10"
+      summary: "Scott mourns Jean after the Dark Phoenix Saga."
+    - title: "X-Factor"
+      issues: "X-Factor #1"
+      date: "1986"
+      summary: "The original X-Men reunite under Cyclops."
+      start: true
+    - title: "Messiah Complex"
+      date: "2007"
+      summary: "Cyclops leads the X-Men through a mutant-wide crisis."
+      start: true
+    - title: "Avengers vs. X-Men"
+      date: "2012"
+      summary: "Cyclops becomes one of the Phoenix Five."
+  affiliations: ["X-Force", "X-Factor", "Phoenix Five", "X-Corporation", "Starjammers"]
+  supportingCast: ["Jean Grey", "Professor X", "Rachel Summers"]
+  alternateVersions: []
+images:
+  portrait:
+    src: ../../assets/characters/cyclops-portrait.jpg
+    alt: "A cosplayer dressed as Cyclops at a fan convention"
+    credit: "Abzeronow"
+    license: "CC BY 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/4.0"
+    source: "https://commons.wikimedia.org/wiki/File:Cyclops_cosplay_at_Anime_Boston_2025-20250523_1558.jpg"
+sources:
+  - { label: "Wikipedia: Cyclops (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Cyclops_(Marvel_Comics)" }
+  - { label: "Wikipedia: Professor X", url: "https://en.wikipedia.org/wiki/Professor_X" }
+verified: true

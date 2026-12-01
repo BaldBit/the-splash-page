@@ -1,0 +1,19 @@
+a: adam-warlock
+b: thanos
+kind: nemesis
+firstMeeting:
+  title: "Warlock #9"
+  date: "1975-10"
+  summary: "Thanos enters Jim Starlin's Warlock saga at the end of the issue."
+dynamic: "Starlin's two great cosmic creations: the reluctant saviour and the Mad Titan."
+keyBattles:
+  - title: "Marvel Two-in-One Annual #2"
+    date: "1977-12"
+    summary: "Warlock's spirit emerges from the Soul Gem and turns Thanos to stone."
+  - title: "The Infinity Gauntlet #1\u20136"
+    date: "1991-07"
+    summary: "Warlock and Nebula undo Thanos's slaughter."
+sources:
+  - { label: "Wikipedia: Adam Warlock", url: "https://en.wikipedia.org/wiki/Adam_Warlock" }
+  - { label: "Wikipedia: Thanos", url: "https://en.wikipedia.org/wiki/Thanos" }
+verified: true

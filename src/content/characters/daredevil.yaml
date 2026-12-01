@@ -1,0 +1,67 @@
+name: "Daredevil"
+realName: "Matt Murdock"
+alignment: hero
+cluster: street
+home: earth
+firstAppearance: { title: "Daredevil #1", date: "1964-04" }
+creators: ["Stan Lee", "Bill Everett"]
+teams: [avengers, defenders]
+powers: ["Superhuman senses", "Radar sense", "Master martial artist and stick fighter", "Expert in criminal law"]
+powerGrid: { intelligence: 3, strength: 3, speed: 2, durability: 2, energy: 1, fighting: 5 }
+summary: "Matt Murdock, a blind lawyer by day and a vigilante by night, and a positive example of a disabled superhero."
+origin: "Matt Murdock is blind, but his remaining senses are superhuman. From Daredevil #5, the first drawn by Wally Wood, he also has a radar sense."
+mcu:
+  actor: "Charlie Cox"
+  debut: { title: "Daredevil", year: 2015 }
+comics:
+  eras:
+    - years: "1964\u20131970s"
+      title: "Lee and Colan"
+      summary: "Debuts in Daredevil #1 (1964) by Stan Lee and Bill Everett. Wally Wood introduces his radar sense, Gene Colan draws the series into the early 1970s, and Gerry Conway moves him to San Francisco with the Black Widow."
+    - years: "1979\u20131983"
+      title: "Frank Miller"
+      summary: "Frank Miller's influential run brings film noir to the series, makes the Kingpin his primary nemesis, and introduces Elektra."
+    - years: "1986"
+      title: "Born Again"
+      summary: "Miller and David Mazzucchelli's \"Born Again\" (1986)."
+    - years: "1998\u20132010s"
+      title: "Eisner-winning runs"
+      summary: "\"Guardian Devil\" (1998\u201399) and \"Daredevil: Yellow\" (2001\u201302), and Eisner Award-winning runs by Brian Michael Bendis, Ed Brubaker and Mark Waid."
+  storylines:
+    - title: "Daredevil"
+      issues: "Daredevil #1"
+      date: "1964-04"
+      summary: "Matt Murdock becomes Daredevil."
+    - title: "Born Again"
+      date: "1986"
+      summary: "Frank Miller and David Mazzucchelli's landmark Daredevil story."
+      start: true
+    - title: "Guardian Devil"
+      date: "1998"
+      summary: "One of Daredevil's major stories."
+    - title: "Daredevil: Yellow"
+      date: "2001"
+      summary: "A retelling of his early days."
+      start: true
+  affiliations: ["New Avengers", "Marvel Knights"]
+  supportingCast: ["Foggy Nelson", "Karen Page", "Elektra", "Black Widow", "Spider-Man"]
+  alternateVersions: []
+images:
+  portrait:
+    src: ../../assets/characters/daredevil-portrait.jpg
+    alt: "A cosplayer dressed as Daredevil at a fan convention"
+    credit: "Chris Favero"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Daredevil_cosplay_at_C2E2_2012.jpg"
+  actor:
+    src: ../../assets/characters/daredevil-actor.jpg
+    alt: "Charlie Cox, who plays Daredevil in the MCU"
+    credit: "GabboT"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Charlie_Cox_02_(29327255635)_(cropped).jpg"
+sources:
+  - { label: "Wikipedia: Daredevil (Marvel Comics character)", url: "https://en.wikipedia.org/wiki/Daredevil_(Marvel_Comics_character)" }
+  - { label: "Wikipedia: Kingpin (character)", url: "https://en.wikipedia.org/wiki/Kingpin_(character)" }
+verified: true

@@ -1,0 +1,71 @@
+name: "Venom"
+realName: "The symbiote, first bonded as Venom with Eddie Brock"
+alignment: antihero
+cluster: spider-verse
+home: earth
+firstAppearance: { title: "The Amazing Spider-Man #252", date: "1984-05" }
+creators: ["David Michelinie", "Todd McFarlane"]
+teams: []
+powers: ["Spider-Man's powers, copied from its first host", "Shapeshifting and camouflage", "Invisible to spider-sense"]
+powerGrid: { intelligence: 2, strength: 5, speed: 3, durability: 5, energy: 1, fighting: 4 }
+summary: "The alien symbiote that bonded with Spider-Man and then with Eddie Brock, becoming one of Spider-Man's most prominent villains and later an antihero."
+origin: "Spider-Man brings home a living alien costume from Secret Wars. Its second host, Eddie Brock, is the first to become Venom."
+mcu:
+  actor: "Tom Hardy"
+  debut: { title: "Spider-Man: No Way Home", year: 2021 }
+  deviations:
+    - aspect: "Which universe"
+      comics: "Spider-Man's main universe"
+      mcu: "Tom Hardy's Venom from Sony's films appears only in an uncredited post-credits scene"
+      kind: changed
+comics:
+  eras:
+    - years: "1984"
+      title: "The alien costume"
+      summary: "The black costume first appears in The Amazing Spider-Man #252 (1984), and Secret Wars #8 tells how Spider-Man got it."
+    - years: "1988"
+      title: "Venom"
+      summary: "David Michelinie and Todd McFarlane introduce Venom in The Amazing Spider-Man #299\u2013300 (1988)."
+    - years: "1993 onwards"
+      title: "Lethal Protector"
+      summary: "Venom becomes an antihero in Venom: Lethal Protector (1993). The symbiote later bonds with other hosts, including Mac Gargan."
+  storylines:
+    - title: "The alien costume"
+      issues: "The Amazing Spider-Man #252"
+      date: "1984-05"
+      summary: "Spider-Man returns in a mysterious black costume."
+    - title: "Secret Wars #8"
+      issues: "Marvel Super Heroes Secret Wars #8"
+      date: "1984-12"
+      summary: "How Spider-Man bonded with the symbiote."
+      start: true
+    - title: "Venom"
+      issues: "The Amazing Spider-Man #300"
+      date: "1988-05"
+      summary: "Venom's first full appearance."
+      start: true
+    - title: "Venom: Lethal Protector"
+      date: "1993"
+      summary: "Venom becomes an antihero."
+  affiliations: ["Sinister Six", "Dark Avengers", "Thunderbolts", "Secret Avengers", "Guardians of the Galaxy"]
+  supportingCast: ["Eddie Brock", "Mac Gargan"]
+  alternateVersions: []
+images:
+  portrait:
+    src: ../../assets/characters/venom-portrait.jpg
+    alt: "A cosplayer dressed as Venom at a fan convention"
+    credit: "Flickr user (credited on the source page)"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Venom_Cosplay_2.jpg"
+  actor:
+    src: ../../assets/characters/venom-actor.jpg
+    alt: "Tom Hardy, who plays Venom in the MCU"
+    credit: "Gage Skidmore"
+    license: "CC BY-SA 3.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+    source: "https://commons.wikimedia.org/wiki/File:Tom_Hardy_by_Gage_Skidmore_in_2018.jpg"
+sources:
+  - { label: "Wikipedia: Venom (character)", url: "https://en.wikipedia.org/wiki/Venom_(character)" }
+  - { label: "Wikipedia: Secret Wars", url: "https://en.wikipedia.org/wiki/Secret_Wars" }
+verified: true

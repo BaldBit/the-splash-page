@@ -1,0 +1,19 @@
+a: daredevil
+b: kingpin
+kind: nemesis
+firstMeeting:
+  title: "Daredevil (Frank Miller's run)"
+  date: "1981"
+  summary: "Under Frank Miller, the Spider-Man villain becomes Daredevil's primary nemesis."
+dynamic: "The crime lord against the lawyer who can't let crime go unpunished. The Kingpin is one of Daredevil's two archenemies."
+keyBattles:
+  - title: "Born Again"
+    date: "1986"
+    summary: "Frank Miller and David Mazzucchelli's landmark Daredevil story."
+mcu:
+  firstClash: { title: "Daredevil", year: 2015 }
+  summary: "Vincent D'Onofrio's Fisk and Charlie Cox's Matt Murdock face off across Daredevil and Daredevil: Born Again."
+sources:
+  - { label: "Wikipedia: Kingpin (character)", url: "https://en.wikipedia.org/wiki/Kingpin_(character)" }
+  - { label: "Wikipedia: Daredevil (Marvel Comics character)", url: "https://en.wikipedia.org/wiki/Daredevil_(Marvel_Comics_character)" }
+verified: true

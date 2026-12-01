@@ -1,0 +1,72 @@
+name: "Jean Grey"
+realName: "Jean Grey-Summers"
+alignment: hero
+cluster: x-men
+home: earth
+firstAppearance: { title: "The X-Men #1", date: "1963-09" }
+creators: ["Stan Lee", "Jack Kirby"]
+teams: [x-men]
+powers: ["Telepathy", "Telekinesis", "Astral projection", "Host of the Phoenix Force"]
+powerGrid: { intelligence: 3, strength: 2, speed: 3, durability: 3, energy: 6, fighting: 3 }
+summary: "Marvel Girl of the original X-Men. Her transformation into the Phoenix gave rise to the Phoenix and Dark Phoenix sagas."
+origin: "A telepathic and telekinetic mutant, Jean is one of Professor X's first students in The X-Men #1 (1963), under the code name Marvel Girl."
+mcu:
+  actor: "Sadie Sink"
+  debut: { title: "Spider-Man: Brand New Day", year: 2026 }
+comics:
+  eras:
+    - years: "1963\u20131975"
+      title: "Marvel Girl"
+      summary: "A founding member of the X-Men from their first issue."
+    - years: "1975\u20131980"
+      title: "Phoenix"
+      summary: "Chris Claremont takes over X-Men with #94 (1975). Jean dies and is reborn as Phoenix in \"The Phoenix Saga\" (#101\u2013108, 1976\u201377), then is corrupted and dies as Dark Phoenix in \"The Dark Phoenix Saga\" (#129\u2013138, 1980)."
+    - years: "1986"
+      title: "X-Factor"
+      summary: "X-Factor (1986) reveals Jean is alive: the Phoenix had only assumed her form. The original X-Men reunite."
+    - years: "2001\u20132024"
+      title: "New X-Men to Krakoa"
+      summary: "X-Men is retitled New X-Men under Grant Morrison in 2001. In the Krakoa era she sits on the Quiet Council of Krakoa."
+  storylines:
+    - title: "The X-Men"
+      issues: "The X-Men #1"
+      date: "1963-09"
+      summary: "Jean joins Professor X's first class as Marvel Girl."
+    - title: "The Phoenix Saga"
+      issues: "The Uncanny X-Men #101\u2013108"
+      date: "1976"
+      summary: "Jean dies and is reborn as the Phoenix."
+      start: true
+    - title: "The Dark Phoenix Saga"
+      issues: "The Uncanny X-Men #129\u2013138"
+      date: "1980-01"
+      summary: "Claremont and John Byrne's story of Jean's corruption and death as Dark Phoenix."
+      start: true
+    - title: "X-Factor"
+      issues: "X-Factor #1"
+      date: "1986"
+      summary: "Jean is revealed to be alive, and the original X-Men reunite."
+  affiliations: ["Quiet Council of Krakoa", "X-Factor", "X-Force", "Hellfire Club"]
+  supportingCast: ["Cyclops", "Professor X", "Rachel Summers"]
+  alternateVersions: ["Phoenix", "Dark Phoenix"]
+images:
+  portrait:
+    src: ../../assets/characters/jean-grey-portrait.jpg
+    alt: "A cosplayer dressed as Jean Grey at a fan convention"
+    credit: "William Tung from USA"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Wondercon_2016_-_Jean_Grey_Cosplay_(25476165694).jpg"
+  actor:
+    src: ../../assets/characters/jean-grey-actor.jpg
+    alt: "Sadie Sink, who plays Jean Grey in the MCU"
+    credit: "Gage Skidmore from Peoria, AZ, United States of America"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Sadie_Sink_(36214027485)_(cropped).jpg"
+sources:
+  - { label: "Wikipedia: Jean Grey", url: "https://en.wikipedia.org/wiki/Jean_Grey" }
+  - { label: "Wikipedia: The Dark Phoenix Saga", url: "https://en.wikipedia.org/wiki/The_Dark_Phoenix_Saga" }
+  - { label: "Wikipedia: Cyclops (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Cyclops_(Marvel_Comics)" }
+  - { label: "Wikipedia: Spider-Man: Brand New Day", url: "https://en.wikipedia.org/wiki/Spider-Man:_Brand_New_Day" }
+verified: true

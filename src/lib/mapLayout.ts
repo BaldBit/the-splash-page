@@ -4,7 +4,7 @@ import type { Rivalry } from './data';
 import type { CollectionEntry } from 'astro:content';
 
 export const MAP_WIDTH = 1600;
-export const MAP_HEIGHT = 1100;
+export const MAP_HEIGHT = 1250;
 
 interface Node extends SimulationNodeDatum {
   id: string;

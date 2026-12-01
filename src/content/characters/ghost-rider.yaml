@@ -1,0 +1,51 @@
+name: "Ghost Rider"
+realName: "Johnny Blaze"
+alignment: antihero
+cluster: street
+home: earth
+firstAppearance: { title: "Marvel Spotlight #5", date: "1972-08" }
+creators: ["Gary Friedrich", "Roy Thomas", "Mike Ploog"]
+teams: [defenders]
+powers: ["Superhuman strength and durability", "Hellfire projection", "Immunity to fire", "Expert motorcyclist"]
+powerGrid: { intelligence: 2, strength: 5, speed: 5, durability: 6, energy: 5, fighting: 3 }
+summary: "Johnny Blaze, a motorcycle stuntman bound to the Spirit of Vengeance after a deal with Mephisto."
+origin: "To spare his surrogate father, stuntman Johnny Blaze makes a deal with Mephisto and becomes bound to the Spirit of Vengeance, Zarathos."
+comics:
+  eras:
+    - years: "1972\u20131983"
+      title: "The first superhero Ghost Rider"
+      summary: "After a seven-issue tryout in Marvel Spotlight, he gets his own series in 1973. Don Perlin draws it from #26, and it ends with #81 (1983) when Zarathos leaves Blaze's body."
+    - years: "1990\u20131998"
+      title: "Danny Ketch"
+      summary: "Blaze appears occasionally in a new Ghost Rider series starring Daniel Ketch."
+    - years: "2001\u20132006"
+      title: "Return"
+      summary: "Blaze returns in a 2001 miniseries by Devin Grayson, a 2005 miniseries by Garth Ennis, and a new ongoing series from 2006."
+  storylines:
+    - title: "Ghost Rider debuts"
+      issues: "Marvel Spotlight #5"
+      date: "1972-08"
+      summary: "Johnny Blaze's deal with Mephisto."
+      start: true
+    - title: "Zarathos departs"
+      issues: "Ghost Rider #81"
+      date: "1983-06"
+      summary: "The demon leaves Blaze, ending his first career as Ghost Rider."
+    - title: "Ghost Rider (Garth Ennis)"
+      date: "2005"
+      summary: "Blaze's return in a miniseries by Garth Ennis."
+      start: true
+  affiliations: ["Champions", "Midnight Sons", "Legion of Monsters", "Thunderbolts"]
+  supportingCast: ["Zarathos", "Danny Ketch"]
+  alternateVersions: []
+images:
+  portrait:
+    src: ../../assets/characters/ghost-rider-portrait.jpg
+    alt: "A cosplayer dressed as Ghost Rider at a fan convention"
+    credit: "MediaGamut"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Ghost_Rider_Cosplay_at_NYCC_2017.jpg"
+sources:
+  - { label: "Wikipedia: Ghost Rider (Johnny Blaze)", url: "https://en.wikipedia.org/wiki/Ghost_Rider_(Johnny_Blaze)" }
+verified: true

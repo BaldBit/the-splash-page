@@ -1,0 +1,19 @@
+a: spider-man
+b: venom
+kind: nemesis
+firstMeeting:
+  title: "The Amazing Spider-Man #300"
+  date: "1988-05"
+  summary: "The alien costume Spider-Man once wore returns bonded to Eddie Brock as Venom."
+dynamic: "Spider-Man's own costume turned against him. Venom knows his secrets and can't be sensed by his spider-sense."
+keyBattles:
+  - title: "Marvel Super Heroes Secret Wars #8"
+    date: "1984-12"
+    summary: "Spider-Man bonds with the alien symbiote on Battleworld."
+  - title: "Venom: Lethal Protector"
+    date: "1993"
+    summary: "Venom turns antihero."
+sources:
+  - { label: "Wikipedia: Venom (character)", url: "https://en.wikipedia.org/wiki/Venom_(character)" }
+  - { label: "Wikipedia: Secret Wars", url: "https://en.wikipedia.org/wiki/Secret_Wars" }
+verified: true
