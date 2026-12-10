@@ -1,0 +1,43 @@
+name: "Falcon"
+realName: "Sam Wilson"
+alignment: hero
+cluster: avengers
+home: earth
+firstAppearance: { title: "Captain America #117", date: "1969-09" }
+creators: ["Stan Lee", "Gene Colan"]
+teams: [avengers, defenders]
+powers: ["Flight via wing harness", "Telepathic link with birds", "Martial artist and acrobat", "Tactician"]
+powerGrid: { intelligence: 3, strength: 2, speed: 3, durability: 2, energy: 1, fighting: 4 }
+summary: "Captain America's partner and one of mainstream comics' earliest Black superheroes, who later carries the shield himself."
+origin: "Introduced by Stan Lee and Gene Colan in Captain America #117 (1969), Sam Wilson becomes Cap's partner. He takes up the Captain America mantle himself in 2014."
+mcu:
+  actor: "Anthony Mackie"
+  debut: { title: "Captain America: The Winter Soldier", year: 2014 }
+comics:
+  eras:
+    - years: "1969\u20131978"
+      title: "Captain America and the Falcon"
+      summary: "The series is cover-billed Captain America and the Falcon for years (1971\u201378)."
+    - years: "1978\u20131980"
+      title: "Defenders and Avengers"
+      summary: "Briefly joins the Defenders (1978) and the Avengers (1979\u201380), leaving because he feels included only as a token."
+    - years: "2014 onwards"
+      title: "Captain America"
+      summary: "Becomes Captain America in Captain America (vol. 7) #25 (2014)."
+  storylines:
+    - title: "The Falcon debuts"
+      issues: "Captain America #117"
+      date: "1969-09"
+      summary: "Sam Wilson meets Captain America."
+      start: true
+    - title: "Sam Wilson, Captain America"
+      issues: "Captain America (vol. 7) #25"
+      date: "2014-12"
+      summary: "Sam takes up the shield."
+      start: true
+  affiliations: ["S.H.I.E.L.D.", "Heroes for Hire", "Mighty Avengers"]
+  supportingCast: ["Captain America", "Bucky Barnes"]
+  alternateVersions: []
+sources:
+  - { label: "Wikipedia: Falcon (comics)", url: "https://en.wikipedia.org/wiki/Falcon_(comics)" }
+verified: true

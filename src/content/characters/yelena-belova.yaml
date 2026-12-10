@@ -1,0 +1,35 @@
+name: "Yelena Belova"
+realName: "Yelena Belova"
+alignment: antihero
+cluster: street
+home: earth
+firstAppearance: { title: "Inhumans #5", date: "1999-03" }
+creators: ["Devin Grayson", "J.G. Jones", "Paul Jenkins", "Jae Lee"]
+teams: []
+powers: ["Red Room training", "Master martial artist", "Expert marksman"]
+powerGrid: { intelligence: 3, strength: 2, speed: 2, durability: 2, energy: 1, fighting: 6 }
+summary: "The second modern Black Widow, trained in Russia's Red Room, and Natasha Romanova's obsession turned rival."
+origin: "Trained as an assassin in the Red Room, Yelena becomes the second modern-era Black Widow after Natasha Romanova."
+mcu:
+  actor: "Florence Pugh"
+  debut: { title: "Black Widow", year: 2021 }
+comics:
+  eras:
+    - years: "1999\u20132002"
+      title: "The other Black Widow"
+      summary: "Introduced in Inhumans #5 (1999), then stars in the Black Widow miniseries of 1999 and 2001 and her own Black Widow: Pale Little Spider (2002)."
+  storylines:
+    - title: "Black Widow"
+      issues: "Black Widow (1999)"
+      date: "1999"
+      summary: "Yelena's full introduction, by Devin Grayson and J.G. Jones."
+      start: true
+    - title: "Black Widow: Pale Little Spider"
+      date: "2002"
+      summary: "Her first solo miniseries."
+  affiliations: ["S.H.I.E.L.D.", "Thunderbolts"]
+  supportingCast: ["Natasha Romanova"]
+  alternateVersions: []
+sources:
+  - { label: "Wikipedia: Yelena Belova", url: "https://en.wikipedia.org/wiki/Yelena_Belova" }
+verified: true

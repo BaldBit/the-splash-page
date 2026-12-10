@@ -1,0 +1,1064 @@
+---
+import Base from '../layouts/Base.astro';
+import CharacterPhoto from '../components/CharacterPhoto.astro';
+import Sources from '../components/Sources.astro';
+import { getFeature } from '../lib/data';
+
+const film = await getFeature('avengers-doomsday');
+const { data } = film;
+const doom = film.villain;
+const release = new Date(`${data.release}T00:00:00`);
+const releaseLabel = release.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+// Title letters are split on the server so the opening sequence can animate each one.
+const split = (word: string) => [...word];
+
+const multiverseTeams = film.teams.filter((t) => t.universe);
+const universes = [...new Map(multiverseTeams.map((t) => [t.universe!.id, t.universe!])).values()].map((u) => ({
+  universe: u,
+  teams: multiverseTeams.filter((t) => t.universe!.id === u.id).map((t) => t.name),
+}));
+const essentials = data.watchlist.filter((w) => w.essential).length;
+
+const deeper = [
+  { href: '/events/secret-wars-2015/', title: 'Secret Wars (2015)', note: 'The comics event that built on "Time Runs Out" and ends with Doom as God Emperor.' },
+  { href: '/events/secret-wars-1984/', title: 'Secret Wars (1984)', note: "Doom steals the Beyonder's power on the first Battleworld." },
+  { href: '/versus/mister-fantastic-vs-doctor-doom/', title: 'Mister Fantastic × Doctor Doom', note: 'College rivals, and the heart of the film according to Joe Russo.' },
+  { href: '/characters/doctor-doom/', title: 'Doctor Doom in the comics', note: 'Sixty years of the Fantastic Four\'s greatest enemy.' },
+  { href: '/cosmos/multiverse/', title: 'The multiverse explained', note: 'Earth-616, the Sacred Timeline, the TVA and incursions.' },
+  { href: '/characters/kang/', title: 'Kang the Conqueror', note: 'The villain the Multiverse Saga was first built around.' },
+];
+---
+
+<Base title="Avengers: Doomsday" description={`A fan guide to Avengers: Doomsday: the cast, the comics behind it, and what to watch before ${releaseLabel}.`}>
+  <link
+    slot="head"
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&display=swap"
+  />
+
+  <div class="cinema">
+    <!-- 1. Opening titles -->
+    <section class="opening" aria-labelledby="film-title" data-release={release.toISOString()}>
+      <div class="bar top" aria-hidden="true"></div>
+      <div class="bar bottom" aria-hidden="true"></div>
+      <canvas class="embers" aria-hidden="true"></canvas>
+      <svg class="sigil" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="190" class="ring r1" />
+        <circle cx="200" cy="200" r="150" class="ring r2" />
+        <circle cx="200" cy="200" r="104" class="ring r3" />
+        <g class="ticks">
+          {Array.from({ length: 48 }, (_, i) => <rect x="198" y="4" width="4" height={i % 4 === 0 ? 22 : 10} transform={`rotate(${i * 7.5} 200 200)`} />)}
+        </g>
+      </svg>
+
+      <div class="opening-copy container">
+        <p class="kicker">An unofficial fan guide</p>
+        <h1 id="film-title" class="film-title">
+          <span class="line small" aria-hidden="true">{split('AVENGERS').map((l) => <span class="ch">{l}</span>)}</span>
+          <span class="line big" aria-hidden="true">{split('DOOMSDAY').map((l) => <span class="ch">{l}</span>)}</span>
+          <span class="sr-only">{data.title}</span>
+        </h1>
+        <p class="premise">{data.premise}</p>
+        <p class="credits-line">
+          Directed by {data.directors.join(' and ')}. Written by {data.writers.join(' and ')}.
+        </p>
+
+        <div class="countdown" aria-live="off">
+          <p class="release">In cinemas {releaseLabel}</p>
+          <div class="clock" role="timer" aria-label={`Countdown to ${releaseLabel}`}>
+            {['days', 'hours', 'minutes', 'seconds'].map((u) => (
+              <div class="unit">
+                <span class="num" data-unit={u}>--</span>
+                <span class="lbl">{u}</span>
+              </div>
+            ))}
+          </div>
+          <p class="now-showing" hidden>Now showing</p>
+        </div>
+
+        <div class="cta">
+          <a class="cine-btn" href="#watch">Start the watch list</a>
+          <a class="cine-btn ghost" href="#cast">Meet the cast</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. The villain -->
+    <section class="container villain" aria-labelledby="villain-heading" data-reveal>
+      <div class="villain-photo">
+        <CharacterPhoto character={doom} kind="actor" width={300} ratio={4 / 5} />
+        <span class="mask-glow" aria-hidden="true"></span>
+      </div>
+      <div class="villain-copy">
+        <p class="kicker">The threat</p>
+        <h2 id="villain-heading" class="cine-h2">Victor von Doom</h2>
+        <p class="lead">
+          Ruler of Latveria on Earth-828, a master of science and sorcery, and the Fantastic Four's greatest enemy since
+          1962. Played by Robert Downey Jr.
+        </p>
+        <ul class="notes">
+          {data.notes.map((n) => <li>{n}</li>)}
+        </ul>
+        <div class="chips">
+          <a href={`/characters/${doom.id}/`}>Doom's comics history</a>
+          <a href="/versus/mister-fantastic-vs-doctor-doom/">Reed vs Doom</a>
+          <a href="/realms/#latveria">Latveria</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Three universes converge -->
+    <section class="converge" aria-labelledby="converge-heading">
+      <div class="container">
+        <p class="kicker">Three universes. One threat.</p>
+        <h2 id="converge-heading" class="cine-h2">The multiverse is collapsing</h2>
+      </div>
+      <div class="converge-stage container">
+        <svg class="converge-art" viewBox="0 0 600 420" aria-hidden="true">
+          <defs>
+            <radialGradient id="doomCore">
+              <stop offset="0" stop-color="#b6ffd6" />
+              <stop offset="0.35" stop-color="#3dff96" />
+              <stop offset="1" stop-color="#3dff96" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle class="core" cx="300" cy="215" r="70" fill="url(#doomCore)" />
+          <g class="world w1"><circle cx="110" cy="110" r="70" /><text x="110" y="116">616</text></g>
+          <g class="world w2"><circle cx="490" cy="110" r="70" /><text x="490" y="116">828</text></g>
+          <g class="world w3"><circle cx="300" cy="360" r="70" /><text x="300" y="366">10005</text></g>
+        </svg>
+        <div class="worlds">
+          {
+            universes.map(({ universe, teams }) => (
+              <a class="world-card" href={`/cosmos/multiverse/#${universe.id}`} data-reveal>
+                <span class="designation">{universe.data.designation}</span>
+                <strong>{universe.data.name}</strong>
+                <span class="teams">{teams.join(' · ')}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. The road to Doomsday -->
+    <section id="watch" class="watch" aria-labelledby="watch-heading">
+      <div class="container watch-head">
+        <div>
+          <p class="kicker">The road to Doomsday</p>
+          <h2 id="watch-heading" class="cine-h2">What to watch first</h2>
+          <p class="lead">
+            {data.watchlist.length} stops in release order. The {essentials} marked "Must watch" carry the story; the rest add
+            context.
+          </p>
+        </div>
+        <button class="filter" type="button" aria-pressed="false">Show must-watch only</button>
+      </div>
+      <div class="strip-wrap">
+        <ol class="strip">
+          {
+            film.watchlist.map((w, i) => (
+              <li class:list={['frame', { essential: w.essential }]}>
+                <span class="sprockets" aria-hidden="true" />
+                <div class="frame-body">
+                  <div class="frame-top">
+                    <span class="step">{String(i + 1).padStart(2, '0')}</span>
+                    <span class="year">{w.year}</span>
+                  </div>
+                  <h3>{w.title}</h3>
+                  <p class="badges">
+                    <span class="kind">{w.kind === 'film' ? 'Film' : 'Series'}</span>
+                    {w.essential && <span class="must">Must watch</span>}
+                  </p>
+                  <p class="why">{w.why}</p>
+                  {w.characters.length > 0 && (
+                    <p class="who">
+                      {w.characters.map((c) => (
+                        <a href={`/characters/${c.id}/`}>{c.data.name}</a>
+                      ))}
+                    </p>
+                  )}
+                </div>
+                <span class="sprockets" aria-hidden="true" />
+              </li>
+            ))
+          }
+          <li class="frame finale">
+            <span class="sprockets" aria-hidden="true" />
+            <div class="frame-body">
+              <div class="frame-top">
+                <span class="step">∞</span>
+                <span class="year">{release.getFullYear()}</span>
+              </div>
+              <h3>{data.title}</h3>
+              <p class="why">In cinemas {releaseLabel}.</p>
+            </div>
+            <span class="sprockets" aria-hidden="true" />
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Roll call -->
+    <section id="cast" class="container rollcall" aria-labelledby="cast-heading">
+      <p class="kicker">Roll call</p>
+      <h2 id="cast-heading" class="cine-h2">Who's assembling</h2>
+      {
+        film.teams.map((t) => (
+          <section class="team" aria-label={t.name}>
+            <header class="team-head">
+              <h3>{t.name}</h3>
+              {t.universe && <a class="team-uni" href={`/cosmos/multiverse/#${t.universe.id}`}>{t.universe.data.designation}</a>}
+              <p>{t.blurb}</p>
+            </header>
+            <ul class="cast" data-cast>
+              {t.cast.map((m) => (
+                <li>
+                  {m.character ? (
+                    <a class="member" href={`/characters/${m.character.id}/`} data-alignment={m.character.data.alignment}>
+                      <CharacterPhoto character={m.character} kind={m.character.data.images.actor ? 'actor' : 'portrait'} width={140} ratio={3 / 4} />
+                      <span class="role">{m.role}</span>
+                      <span class="actor">{m.actor}</span>
+                    </a>
+                  ) : (
+                    <div class="member plain">
+                      <span class="initial" aria-hidden="true">
+                        {m.role.replace(/^.*\/\s*/, '').charAt(0)}
+                      </span>
+                      <span class="role">{m.role}</span>
+                      <span class="actor">{m.actor}</span>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </section>
+
+    <!-- 6. Go deeper -->
+    <section class="container deeper" aria-labelledby="deeper-heading">
+      <p class="kicker">Before the lights go down</p>
+      <h2 id="deeper-heading" class="cine-h2">Go deeper in the comics</h2>
+      <div class="deeper-grid">
+        {
+          deeper.map((d) => (
+            <a class="deeper-card" href={d.href} data-reveal>
+              <strong>{d.title}</strong>
+              <span>{d.note}</span>
+            </a>
+          ))
+        }
+      </div>
+      <div class="sources-wrap">
+        <Sources sources={data.sources} verified={data.verified} />
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const opening = document.querySelector<HTMLElement>('.opening')!;
+
+  // Countdown to release; switches to "Now showing" once the date has passed.
+  const target = new Date(opening.dataset.release!).getTime();
+  const nums = Object.fromEntries(
+    [...document.querySelectorAll<HTMLElement>('[data-unit]')].map((el) => [el.dataset.unit!, el]),
+  );
+  const tick = () => {
+    const ms = target - Date.now();
+    if (ms <= 0) {
+      document.querySelector<HTMLElement>('.clock')!.hidden = true;
+      document.querySelector<HTMLElement>('.now-showing')!.hidden = false;
+      return false;
+    }
+    const s = Math.floor(ms / 1000);
+    const parts = { days: Math.floor(s / 86400), hours: Math.floor(s / 3600) % 24, minutes: Math.floor(s / 60) % 60, seconds: s % 60 };
+    for (const [k, v] of Object.entries(parts)) nums[k].textContent = String(v).padStart(2, '0');
+    return true;
+  };
+  if (tick()) {
+    const id = setInterval(() => tick() || clearInterval(id), 1000);
+  }
+
+  // "Must watch only" filter for the watch list.
+  const filter = document.querySelector<HTMLButtonElement>('.filter')!;
+  const strip = document.querySelector<HTMLElement>('.strip')!;
+  filter.addEventListener('click', () => {
+    const on = filter.getAttribute('aria-pressed') !== 'true';
+    filter.setAttribute('aria-pressed', String(on));
+    filter.textContent = on ? 'Show everything' : 'Show must-watch only';
+    strip.classList.toggle('essentials', on);
+    ScrollTrigger.refresh();
+  });
+
+  const mm = gsap.matchMedia();
+
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    // Opening titles: letterbox bars part, the sigil ignites, the title assembles letter by letter.
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    tl.from('.opening .bar.top', { yPercent: 0, height: '50%', duration: 1.1, ease: 'expo.inOut' })
+      .from('.opening .bar.bottom', { height: '50%', duration: 1.1, ease: 'expo.inOut' }, '<')
+      .from('.sigil', { scale: 0.4, rotation: -90, autoAlpha: 0, duration: 1.4, ease: 'expo.out' }, '-=0.5')
+      .from('.opening .kicker', { autoAlpha: 0, letterSpacing: '0.8em', duration: 0.8 }, '-=1')
+      .from('.film-title .small .ch', { autoAlpha: 0, y: -30, filter: 'blur(8px)', duration: 0.5, stagger: 0.05 }, '-=0.6')
+      .from('.film-title .big .ch', {
+        autoAlpha: 0,
+        scale: 2.4,
+        filter: 'blur(14px)',
+        duration: 0.7,
+        stagger: { each: 0.07, from: 'center' },
+        ease: 'power4.out',
+      }, '-=0.3')
+      .fromTo('.film-title .big', { '--glow': 0 }, { '--glow': 1, duration: 0.6, yoyo: true, repeat: 1 }, '-=0.2')
+      .from('.premise, .credits-line, .countdown, .cta', { autoAlpha: 0, y: 24, duration: 0.6, stagger: 0.1 }, '-=0.6');
+
+    // Generic section reveals.
+    gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
+      gsap.from(el, {
+        autoAlpha: 0,
+        y: 50,
+        duration: 0.8,
+        scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+      });
+    });
+
+    // Three worlds drift together as you scroll; the core flares when they meet.
+    gsap
+      .timeline({ scrollTrigger: { trigger: '.converge-stage', start: 'top 80%', end: 'center 40%', scrub: 1 } })
+      .to('.world.w1', { x: 120, y: 70 }, 0)
+      .to('.world.w2', { x: -120, y: 70 }, 0)
+      .to('.world.w3', { y: -90 }, 0)
+      .fromTo('.converge-art .core', { scale: 0.3, transformOrigin: '50% 50%' }, { scale: 2.2 }, 0);
+
+    // Roll call: cards flip in team by team.
+    gsap.utils.toArray<HTMLElement>('[data-cast]').forEach((list) => {
+      gsap.from(list.children, {
+        rotationY: -80,
+        autoAlpha: 0,
+        transformPerspective: 800,
+        transformOrigin: 'left center',
+        duration: 0.6,
+        stagger: 0.06,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: list, start: 'top 85%', once: true },
+      });
+    });
+
+    // Rising embers in the opening, paused when it's off screen.
+    const canvas = document.querySelector<HTMLCanvasElement>('.embers')!;
+    const ctx = canvas.getContext('2d')!;
+    const embers = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 2 + 0.6, v: Math.random() * 0.0012 + 0.0004, a: Math.random() }));
+    let raf = 0;
+    let visible = true;
+    const draw = () => {
+      const { width, height } = canvas;
+      ctx.clearRect(0, 0, width, height);
+      for (const e of embers) {
+        e.y -= e.v;
+        e.x += Math.sin((e.y + e.a) * 12) * 0.0004;
+        if (e.y < -0.02) {
+          e.y = 1.02;
+          e.x = Math.random();
+        }
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(110, 255, 176, ${0.25 + 0.6 * Math.abs(Math.sin(e.a + e.y * 6))})`;
+        ctx.arc(e.x * width, e.y * height, e.r * devicePixelRatio, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (visible) raf = requestAnimationFrame(draw);
+    };
+    const size = () => {
+      canvas.width = canvas.clientWidth * devicePixelRatio;
+      canvas.height = canvas.clientHeight * devicePixelRatio;
+    };
+    size();
+    window.addEventListener('resize', size);
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      cancelAnimationFrame(raf);
+      if (visible) raf = requestAnimationFrame(draw);
+    });
+    io.observe(opening);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', size);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    };
+  });
+
+  // Desktop: the watch list is a film strip that scrolls sideways while the section is pinned.
+  mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
+    const wrap = document.querySelector<HTMLElement>('.strip-wrap')!;
+    const distance = () => Math.max(0, strip.scrollWidth - wrap.clientWidth);
+    gsap.to(strip, {
+      x: () => -distance(),
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.watch',
+        start: 'top top',
+        end: () => `+=${distance()}`,
+        pin: true,
+        scrub: 1,
+        invalidateOnRefresh: true,
+      },
+    });
+  });
+</script>
+
+<style>
+  /* ---------- A self-contained cinema theme for this page ---------- */
+  .cinema {
+    --doom: #3dff96;
+    --doom-deep: #0b3d26;
+    --steel: #c9d3dc;
+    --night: #040607;
+    --panel: #0b1012;
+    --muted: #93a3a0;
+    position: relative;
+    margin-top: calc(var(--space) * -1);
+    margin-bottom: calc(var(--space) * -2);
+    padding-bottom: calc(var(--space) * 3);
+    color: #e9f2ee;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgb(61 255 150 / 0.08), transparent 70%),
+      var(--night);
+    overflow-x: clip;
+  }
+  /* Film grain over the whole feature. */
+  .cinema::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cinema::after {
+      animation: grain 0.9s steps(6) infinite;
+    }
+  }
+  @keyframes grain {
+    0% { transform: translate(0, 0); }
+    33% { transform: translate(-3%, 2%); }
+    66% { transform: translate(2%, -3%); }
+    100% { transform: translate(0, 0); }
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .kicker {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.32em;
+    color: var(--doom);
+    margin: 0 0 10px;
+  }
+  .cine-h2 {
+    font-family: 'Cinzel', serif;
+    font-style: normal;
+    font-stretch: normal;
+    text-transform: none;
+    font-weight: 800;
+    font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+    letter-spacing: 0.02em;
+    color: var(--steel);
+    margin: 0 0 14px;
+  }
+  .lead {
+    color: var(--muted);
+    max-width: 62ch;
+    font-size: 1.08rem;
+  }
+  .cinema a:focus-visible,
+  .cinema button:focus-visible {
+    outline-color: var(--doom);
+    box-shadow: none;
+  }
+
+  /* ---------- 1. Opening ---------- */
+  .opening {
+    position: relative;
+    min-height: min(100svh, 920px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    text-align: center;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 7%;
+    background: #000;
+    z-index: 3;
+  }
+  .bar.top { top: 0; }
+  .bar.bottom { bottom: 0; }
+  .embers {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+  .sigil {
+    position: absolute;
+    z-index: -2;
+    width: min(880px, 130vw);
+    opacity: 0.5;
+  }
+  .ring {
+    fill: none;
+    stroke: var(--doom);
+    stroke-width: 1.2;
+  }
+  .r1 { stroke-dasharray: 2 10; }
+  .r2 { stroke-opacity: 0.6; }
+  .r3 { stroke-dasharray: 60 14; stroke-opacity: 0.5; }
+  .ticks rect { fill: var(--doom); opacity: 0.55; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sigil .r1, .sigil .ticks { animation: spin 90s linear infinite; transform-origin: 200px 200px; }
+    .sigil .r3 { animation: spin 50s linear infinite reverse; transform-origin: 200px 200px; }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .opening-copy {
+    position: relative;
+    padding-block: 12vh;
+  }
+  .film-title {
+    display: grid;
+    justify-items: center;
+    margin: 6px 0 18px;
+    font-family: 'Cinzel', serif;
+    font-style: normal;
+    font-stretch: normal;
+    text-transform: none;
+    line-height: 0.9;
+  }
+  .film-title .line { display: block; white-space: nowrap; }
+  .film-title .ch { display: inline-block; }
+  .film-title .small {
+    font-size: clamp(1rem, 3.2vw, 2rem);
+    font-weight: 600;
+    letter-spacing: 0.55em;
+    margin-right: -0.55em;
+    color: var(--steel);
+  }
+  /* Brushed-steel lettering with a green under-glow. */
+  .film-title .big {
+    --glow: 0;
+    font-size: clamp(2.6rem, 12.5vw, 10.5rem);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    filter: drop-shadow(0 0 calc(18px + var(--glow) * 30px) rgb(61 255 150 / calc(0.35 + var(--glow) * 0.5)));
+  }
+  /* The steel gradient sits on each letter: a parent's background-clip: text doesn't paint
+     through children that are individually transformed by the opening animation. */
+  .film-title .big .ch {
+    background: linear-gradient(180deg, #ffffff 0%, #c9d3dc 38%, #6e7b84 52%, #e6edf2 70%, #8c99a3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .premise {
+    max-width: 60ch;
+    margin: 0 auto 8px;
+    font-size: 1.15rem;
+    color: #d7e4df;
+  }
+  .credits-line {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .countdown {
+    margin: 26px auto 8px;
+  }
+  .release {
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    color: var(--doom);
+    margin-bottom: 12px;
+  }
+  .clock {
+    display: inline-grid;
+    grid-auto-flow: column;
+    gap: 10px;
+  }
+  .unit {
+    display: grid;
+    min-width: 76px;
+    padding: 10px 8px;
+    border: 1px solid rgb(61 255 150 / 0.4);
+    background: linear-gradient(180deg, rgb(61 255 150 / 0.1), rgb(0 0 0 / 0.4));
+    border-radius: 6px;
+    box-shadow: inset 0 0 18px rgb(61 255 150 / 0.08);
+  }
+  .num {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 2rem;
+    font-variant-numeric: tabular-nums;
+    color: #f2fff8;
+    line-height: 1.1;
+  }
+  .lbl {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+  }
+  .now-showing {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--doom);
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 22px;
+  }
+  .cine-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 10px 24px;
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    color: #021a0e;
+    background: var(--doom);
+    border-radius: 999px;
+    box-shadow: 0 0 24px rgb(61 255 150 / 0.45);
+  }
+  .cine-btn.ghost {
+    color: var(--doom);
+    background: transparent;
+    border: 1px solid var(--doom);
+    box-shadow: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cine-btn { transition: transform 160ms ease-out, box-shadow 160ms ease-out; }
+    .cine-btn:hover { transform: translateY(-2px); box-shadow: 0 0 36px rgb(61 255 150 / 0.7); }
+  }
+
+  /* ---------- 2. Villain ---------- */
+  .villain {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: calc(var(--space) * 1.5);
+    align-items: center;
+    padding-block: calc(var(--space) * 3);
+  }
+  .villain-photo {
+    position: relative;
+  }
+  .villain-photo :global(img) {
+    border-radius: 12px;
+    filter: grayscale(0.4) contrast(1.15);
+    box-shadow: 0 0 0 1px rgb(61 255 150 / 0.4), 0 30px 80px rgb(0 0 0 / 0.8);
+  }
+  .mask-glow {
+    position: absolute;
+    inset: -30px;
+    z-index: -1;
+    background: radial-gradient(circle, rgb(61 255 150 / 0.35), transparent 65%);
+  }
+  .notes {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0;
+    display: grid;
+    gap: 10px;
+  }
+  .notes li {
+    padding-left: 18px;
+    border-left: 2px solid var(--doom);
+    color: #d7e4df;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .chips a {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgb(201 211 220 / 0.4);
+    color: var(--steel);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .chips a:hover {
+    border-color: var(--doom);
+    color: var(--doom);
+  }
+
+  /* ---------- 3. Converge ---------- */
+  .converge {
+    padding-block: calc(var(--space) * 2);
+  }
+  .converge-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space);
+    align-items: center;
+  }
+  .converge-art {
+    width: 100%;
+    overflow: visible;
+  }
+  .world circle {
+    fill: rgb(201 211 220 / 0.06);
+    stroke: var(--steel);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 6;
+  }
+  .world text {
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    font-size: 26px;
+    fill: var(--steel);
+    text-anchor: middle;
+  }
+  .worlds {
+    display: grid;
+    gap: 14px;
+  }
+  .world-card {
+    display: grid;
+    gap: 2px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: var(--panel);
+    border: 1px solid rgb(61 255 150 / 0.25);
+    color: inherit;
+    text-decoration: none;
+  }
+  .world-card:hover {
+    border-color: var(--doom);
+  }
+  .designation {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: var(--doom);
+  }
+  .teams {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  /* ---------- 4. Watch list: a film strip ---------- */
+  .watch {
+    padding-block: calc(var(--space) * 2);
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    gap: 20px;
+  }
+  .watch-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+  }
+  .filter {
+    min-height: 44px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--doom);
+    background: transparent;
+    color: var(--doom);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .filter[aria-pressed='true'] {
+    background: var(--doom);
+    color: #021a0e;
+  }
+  .strip-wrap {
+    overflow: hidden;
+    padding-inline: max(var(--space), calc((100vw - var(--max)) / 2 + var(--space)));
+  }
+  .strip {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 18px;
+    width: max-content;
+  }
+  .strip.essentials .frame:not(.essential, .finale) {
+    display: none;
+  }
+  .frame {
+    width: 300px;
+    display: grid;
+    grid-template-rows: 18px 1fr 18px;
+    background: #000;
+    border-radius: 6px;
+    box-shadow: 0 20px 60px rgb(0 0 0 / 0.6);
+  }
+  /* Sprocket holes along the top and bottom of each frame. */
+  .sprockets {
+    background: radial-gradient(circle, transparent 0 0, transparent 0) 0 0 / 0 0;
+    background:
+      linear-gradient(90deg, transparent 6px, #000 6px) 0 50% / 18px 10px repeat-x,
+      #1b2224;
+    mask: linear-gradient(#000, #000);
+  }
+  .frame-body {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    padding: 18px;
+    background: linear-gradient(180deg, #11191b, #0a0f10);
+    border-inline: 1px solid #1b2224;
+  }
+  .frame.essential .frame-body {
+    background: linear-gradient(180deg, #12261d, #0a120e);
+  }
+  .frame-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .step {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 1.8rem;
+    color: var(--doom);
+    line-height: 1;
+  }
+  .year {
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .frame h3 {
+    margin: 0;
+    font-family: 'Cinzel', serif;
+    font-style: normal;
+    font-stretch: normal;
+    text-transform: none;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #f2f7f5;
+  }
+  .badges {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .kind {
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid rgb(201 211 220 / 0.35);
+    color: var(--steel);
+  }
+  .must {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--doom);
+    color: #021a0e;
+  }
+  .why {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #cfdcd7;
+  }
+  .who {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin: 4px 0 0;
+    font-size: 0.82rem;
+  }
+  .who a {
+    color: var(--doom);
+  }
+  .frame.finale .frame-body {
+    background: radial-gradient(circle at 50% 30%, rgb(61 255 150 / 0.3), #050807 70%);
+  }
+
+  /* ---------- 5. Roll call ---------- */
+  .rollcall {
+    padding-top: calc(var(--space) * 2);
+  }
+  .team {
+    margin-top: calc(var(--space) * 1.2);
+  }
+  .team-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgb(61 255 150 / 0.2);
+  }
+  .team-head h3 {
+    margin: 0;
+    font-family: 'Cinzel', serif;
+    font-style: normal;
+    font-stretch: normal;
+    text-transform: none;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--steel);
+  }
+  .team-uni {
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    color: var(--doom);
+    text-decoration: none;
+  }
+  .team-head p {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .cast {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+  .member {
+    display: grid;
+    gap: 2px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .member :global(img),
+  .member :global(.placeholder) {
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px rgb(201 211 220 / 0.2);
+  }
+  a.member:hover :global(img) {
+    box-shadow: 0 0 0 2px var(--doom), 0 0 26px rgb(61 255 150 / 0.4);
+  }
+  .member.plain .initial {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 3 / 4;
+    border-radius: 10px;
+    background: radial-gradient(circle at 50% 35%, #1b2a24, #070a09);
+    box-shadow: 0 0 0 1px rgb(201 211 220 / 0.15);
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 2.6rem;
+    color: rgb(201 211 220 / 0.6);
+  }
+  .role {
+    margin-top: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    line-height: 1.25;
+    color: #f2f7f5;
+  }
+  .actor {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  /* ---------- 6. Deeper ---------- */
+  .deeper {
+    padding-top: calc(var(--space) * 3);
+  }
+  .deeper-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  }
+  .deeper-card {
+    display: grid;
+    gap: 4px;
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: var(--panel);
+    border: 1px solid rgb(201 211 220 / 0.15);
+    color: inherit;
+    text-decoration: none;
+  }
+  .deeper-card strong {
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    color: var(--steel);
+  }
+  .deeper-card span {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .deeper-card:hover {
+    border-color: var(--doom);
+  }
+  .sources-wrap {
+    margin-top: calc(var(--space) * 2);
+    --text-muted: var(--muted);
+    --border: rgb(201 211 220 / 0.2);
+  }
+
+  /* ---------- Small screens ---------- */
+  @media (max-width: 899px) {
+    .villain,
+    .converge-stage {
+      grid-template-columns: 1fr;
+    }
+    .villain-photo {
+      max-width: 260px;
+    }
+    .watch {
+      min-height: 0;
+    }
+    /* No pinning on small screens: the strip becomes a vertical reel. */
+    .strip-wrap {
+      overflow: visible;
+    }
+    .strip {
+      width: auto;
+      flex-direction: column;
+    }
+    .frame {
+      width: auto;
+    }
+    .unit {
+      min-width: 64px;
+    }
+    .num {
+      font-size: 1.5rem;
+    }
+  }
+</style>

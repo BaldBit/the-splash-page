@@ -1,0 +1,43 @@
+name: "Shuri"
+realName: "Shuri"
+alignment: hero
+cluster: avengers
+home: wakanda
+firstAppearance: { title: "Black Panther #2", date: "2005-05" }
+creators: ["Reginald Hudlin", "John Romita Jr."]
+teams: [avengers]
+powers: ["Genius intellect", "Black Panther abilities", "Access to the knowledge of past Black Panthers"]
+powerGrid: { intelligence: 6, strength: 3, speed: 3, durability: 3, energy: 1, fighting: 4 }
+summary: "T'Challa's sister, a genius who becomes the Black Panther herself."
+origin: "Introduced by Reginald Hudlin and John Romita Jr. in 2005. In 2009, after T'Challa is wounded, Shuri gets the chance to become the Black Panther and proves a skilled warrior and wise leader."
+mcu:
+  actor: "Letitia Wright"
+  debut: { title: "Black Panther", year: 2018 }
+comics:
+  eras:
+    - years: "2005\u20132009"
+      title: "Princess of Wakanda"
+      summary: "Introduced in Black Panther #2 (2005)."
+    - years: "2009"
+      title: "Black Panther"
+      summary: "Becomes the Black Panther in Black Panther #1 (2009)."
+    - years: "2018"
+      title: "Shuri"
+      summary: "Gets her first solo series, by Nnedi Okorafor."
+  storylines:
+    - title: "Shuri, Black Panther"
+      issues: "Black Panther #1"
+      date: "2009-04"
+      summary: "Shuri takes up the mantle."
+      start: true
+    - title: "Shuri"
+      issues: "Shuri (2018)"
+      date: "2018"
+      summary: "Nnedi Okorafor's coming-of-age solo series."
+      start: true
+  affiliations: ["Daughters of Liberty"]
+  supportingCast: ["T'Challa"]
+  alternateVersions: []
+sources:
+  - { label: "Wikipedia: Shuri (character)", url: "https://en.wikipedia.org/wiki/Shuri_(character)" }
+verified: true

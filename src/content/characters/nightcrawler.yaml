@@ -1,0 +1,43 @@
+name: "Nightcrawler"
+realName: "Kurt Wagner"
+alignment: hero
+cluster: x-men
+home: earth
+firstAppearance: { title: "Giant-Size X-Men #1", date: "1975-05" }
+creators: ["Dave Cockrum"]
+teams: [x-men]
+powers: ["Teleportation", "Agility and acrobatics", "Prehensile tail", "Fencer"]
+powerGrid: { intelligence: 3, strength: 2, speed: 3, durability: 2, energy: 4, fighting: 5 }
+summary: "A blue, teleporting acrobat and fencer with a prehensile tail, and a long-time X-Man."
+origin: "Dave Cockrum first designed Kurt for DC, which turned him down, and brought him to Marvel's new X-Men in 1975. Mystique is later confirmed as his biological parent."
+comics:
+  eras:
+    - years: "1975\u20131985"
+      title: "The new X-Men"
+      summary: "Joins the international team in Giant-Size X-Men (1975) and gets his own series in 1985."
+    - years: "1987\u20132010"
+      title: "Excalibur and beyond"
+      summary: "A founding member of Excalibur (1987). He dies in \"Second Coming\" (2010) and is later resurrected."
+    - years: "2021"
+      title: "Krakoa"
+      summary: "Sits on the Quiet Council of Krakoa and stars in Legion of X (2022)."
+  storylines:
+    - title: "Giant-Size X-Men"
+      issues: "Giant-Size X-Men #1"
+      date: "1975-05"
+      summary: "Kurt joins a new team of X-Men."
+      start: true
+    - title: "Nightcrawler"
+      issues: "Nightcrawler (1985)"
+      date: "1985-11"
+      summary: "His first solo series, by Dave Cockrum."
+    - title: "Excalibur"
+      date: "1987"
+      summary: "Kurt becomes a founding member of Excalibur."
+      start: true
+  affiliations: ["Excalibur", "Quiet Council of Krakoa"]
+  supportingCast: ["Mystique", "Wolverine"]
+  alternateVersions: []
+sources:
+  - { label: "Wikipedia: Nightcrawler (character)", url: "https://en.wikipedia.org/wiki/Nightcrawler_(character)" }
+verified: true

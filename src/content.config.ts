@@ -1,5 +1,5 @@
 import { defineCollection, reference, z, type SchemaContext } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { CLUSTER_IDS } from './lib/clusters';
 
 const yaml = (dir: string) => glob({ pattern: '**/*.yaml', base: `./src/content/${dir}` });
@@ -220,6 +220,54 @@ const entities = defineCollection({
   }),
 });
 
+/** Feature pages about a film, such as the Avengers: Doomsday guide. Entries live in one YAML file. */
+const features = defineCollection({
+  loader: file('src/content/features.yaml'),
+  schema: sourced({
+    title: z.string(),
+    /** The site page that presents this feature. */
+    path: z.string().regex(/^\/.*\/$/),
+    /** US release date, YYYY-MM-DD. */
+    release: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    directors: z.array(z.string()).min(1),
+    writers: z.array(z.string()).min(1),
+    premise: z.string(),
+    villain: reference('characters'),
+    /** Facts about the film itself, each one a short sentence. */
+    notes: z.array(z.string()).default([]),
+    /** The teams that converge, in the order the page shows them. */
+    teams: z
+      .array(
+        z.object({
+          id: z.string(),
+          name: z.string(),
+          universe: reference('universes').optional(),
+          blurb: z.string(),
+        }),
+      )
+      .min(1),
+    cast: z.array(
+      z.object({
+        actor: z.string(),
+        role: z.string(),
+        team: z.string(),
+        character: reference('characters').optional(),
+      }),
+    ),
+    /** What to watch first. `essential` marks the ones the story leans on most. */
+    watchlist: z.array(
+      z.object({
+        title: z.string(),
+        year: z.string(),
+        kind: z.enum(['film', 'series']),
+        essential: z.boolean().default(false),
+        why: z.string(),
+        characters: z.array(reference('characters')).default([]),
+      }),
+    ),
+  }),
+});
+
 /** A learning-path step points at an entry in one of the collections above. */
 const step = z.object({
   type: z.enum(['characters', 'rivalries', 'events', 'realms', 'factions', 'universes', 'stones', 'entities']),
@@ -238,4 +286,4 @@ const paths = defineCollection({
   }),
 });
 
-export const collections = { realms, factions, characters, rivalries, events, universes, stones, entities, paths };
+export const collections = { realms, factions, characters, rivalries, events, universes, stones, entities, features, paths };

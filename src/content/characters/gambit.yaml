@@ -1,0 +1,39 @@
+name: "Gambit"
+realName: "Remy LeBeau"
+alignment: hero
+cluster: x-men
+home: earth
+firstAppearance: { title: "The Uncanny X-Men #266", date: "1990-08" }
+creators: ["Chris Claremont", "Jim Lee"]
+teams: [x-men]
+powers: ["Charges objects with kinetic energy", "Martial artist", "Expert marksman and stick fighter"]
+powerGrid: { intelligence: 3, strength: 3, speed: 3, durability: 3, energy: 5, fighting: 5 }
+summary: "A charming Cajun thief who charges objects, often playing cards, with explosive kinetic energy."
+origin: "Introduced in The Uncanny X-Men #266 (1990), he joins the X-Men's Blue Team in 1991. His past ties him to the New Orleans Thieves' Guild."
+mcu:
+  actor: "Channing Tatum"
+  debut: { title: "Deadpool & Wolverine", year: 2024 }
+comics:
+  eras:
+    - years: "1990\u20131992"
+      title: "Joining the X-Men"
+      summary: "Debuts in 1990 and joins the Blue Team in X-Men #1 (1991), beginning his romance with Rogue."
+    - years: "1993\u20131997"
+      title: "Gambit solo"
+      summary: "Two solo series explore his past with the Thieves' Guild."
+  storylines:
+    - title: "Gambit debuts"
+      issues: "The Uncanny X-Men #266"
+      date: "1990-08"
+      summary: "Gambit's in-story first appearance."
+      start: true
+    - title: "Gambit"
+      issues: "Gambit (1993)"
+      date: "1993"
+      summary: "His first solo series, by Howard Mackie."
+  affiliations: ["X-Factor", "Excalibur", "Thieves Guild"]
+  supportingCast: ["Rogue"]
+  alternateVersions: []
+sources:
+  - { label: "Wikipedia: Gambit (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Gambit_(Marvel_Comics)" }
+verified: true

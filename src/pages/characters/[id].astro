@@ -8,7 +8,7 @@ import DeviationSplit from '../../components/DeviationSplit.astro';
 import Sources from '../../components/Sources.astro';
 import { eraOf, formatCoverDate } from '../../lib/eras';
 import { CLUSTERS } from '../../lib/clusters';
-import { getEventsFor, getRivalries, opponent } from '../../lib/data';
+import { getEventsFor, getFeaturesFor, getRivalries, opponent } from '../../lib/data';
 
 export const getStaticPaths = (async () => {
   const characters = await getCollection('characters');
@@ -24,6 +24,7 @@ const { id, data } = character;
 const era = eraOf(data.firstAppearance.date);
 const rivalries = await getRivalries(id);
 const events = await getEventsFor(id);
+const features = await getFeaturesFor(id);
 const home = data.home ? await getEntry(data.home) : undefined;
 const teams = (await Promise.all(data.teams.map((t) => getEntry(t)))).filter((t) => t !== undefined);
 const isVillain = data.alignment === 'villain';
@@ -45,6 +46,14 @@ const hasConnections =
         <p class="real-name">{data.realName}</p>
         <p class="summary">{data.summary}</p>
         {!data.verified && <p class="unverified" role="note">Draft entry: these facts have not been checked against a source yet.</p>}
+        {
+          features.map((f) => (
+            <a class="feature-link" href={f.data.path}>
+              <span class="feature-dot" aria-hidden="true" />
+              Appears in {f.data.title}: see the guide
+            </a>
+          ))
+        }
         <nav class="jump" aria-label="On this page">
           {comics && <a href="#history">Publication history</a>}
           {comics && comics.storylines.length > 0 && <a href="#storylines">Key storylines</a>}
@@ -286,6 +295,31 @@ const hasConnections =
   }
   .summary {
     font-size: 1.15rem;
+  }
+  /* Link to a film feature (e.g. the Doomsday guide), in that feature's Doom green. */
+  .feature-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #040607;
+    color: #6dffb0;
+    border: 1px solid #3dff96;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-decoration: none;
+  }
+  .feature-link:hover {
+    box-shadow: 0 0 18px rgb(61 255 150 / 0.45);
+  }
+  .feature-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3dff96;
+    box-shadow: 0 0 8px #3dff96;
   }
   .jump {
     display: flex;

@@ -1,0 +1,41 @@
+name: "Shang-Chi"
+realName: "Shang-Chi"
+alignment: hero
+cluster: street
+home: earth
+firstAppearance: { title: "Special Marvel Edition #15", date: "1973-12" }
+creators: ["Steve Englehart", "Jim Starlin"]
+teams: [avengers]
+powers: ["Master martial artist", "Mastery of chi", "The Ten Rings (later stories)"]
+powerGrid: { intelligence: 3, strength: 3, speed: 3, durability: 3, energy: 2, fighting: 7 }
+summary: "Marvel's Master of Kung Fu, created during the 1970s martial-arts boom and now one of its great fighters."
+origin: "Introduced in Special Marvel Edition #15 (1973) as the previously unknown son of the pulp villain Fu Manchu. The title becomes Master of Kung Fu with its third issue."
+mcu:
+  actor: "Simu Liu"
+  debut: { title: "Shang-Chi and the Legend of the Ten Rings", year: 2021 }
+  deviations:
+    - aspect: "Father"
+      comics: "Originally Fu Manchu, later renamed Zheng Zu"
+      mcu: "Xu Wenwu, a new character who also takes the Mandarin's role"
+      kind: merged
+comics:
+  eras:
+    - years: "1973\u20131983"
+      title: "Master of Kung Fu"
+      summary: "Created by Steve Englehart and Jim Starlin. Doug Moench and Paul Gulacy take over by the end of 1974."
+    - years: "Later years"
+      title: "Avenger"
+      summary: "Joins the Avengers, Heroes for Hire and the Secret Avengers."
+  storylines:
+    - title: "Shang-Chi debuts"
+      issues: "Special Marvel Edition #15"
+      date: "1973-12"
+      summary: "The Master of Kung Fu's first appearance."
+      start: true
+  affiliations: ["Heroes for Hire", "Secret Avengers", "Agents of Atlas", "Five Weapons Society"]
+  supportingCast: ["Leiko Wu", "Iron Fist", "Clive Reston"]
+  alternateVersions: []
+sources:
+  - { label: "Wikipedia: Shang-Chi", url: "https://en.wikipedia.org/wiki/Shang-Chi" }
+  - { label: "Wikipedia: Wenwu", url: "https://en.wikipedia.org/wiki/Wenwu" }
+verified: true

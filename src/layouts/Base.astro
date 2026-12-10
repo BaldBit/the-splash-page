@@ -16,6 +16,7 @@ const NAV = [
   ['/events/', 'Events'],
   ['/realms/', 'Realms'],
   ['/cosmos/', 'Cosmos'],
+  ['/doomsday/', 'Doomsday'],
   ['/paths/', 'Learn'],
 ] as const;
 const path = Astro.url.pathname;
@@ -36,6 +37,7 @@ const pageTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,400..900;1,50..150,400..900&family=Atkinson+Hyperlegible:wght@400;700&display=swap"
     />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -48,7 +50,7 @@ const pageTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
         <nav aria-label="Main">
           {
             NAV.map(([href, label]) => (
-              <a href={href} aria-current={current(href) ? 'page' : undefined}>
+              <a href={href} aria-current={current(href) ? 'page' : undefined} class:list={{ doom: href === '/doomsday/' }}>
                 {label}
               </a>
             ))
@@ -163,6 +165,16 @@ const pageTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
   nav a:hover {
     color: #fff;
     background: rgb(255 255 255 / 0.08);
+  }
+  /* The Doomsday guide is a special feature: its nav link glows Doom green. */
+  nav a.doom {
+    color: #6dffb0;
+    text-shadow: 0 0 10px rgb(61 255 150 / 0.6);
+  }
+  nav a.doom[aria-current='page'] {
+    color: #021a0e;
+    background: #3dff96;
+    text-shadow: none;
   }
   nav a[aria-current='page'] {
     color: var(--ink-key);

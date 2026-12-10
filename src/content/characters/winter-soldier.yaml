@@ -1,0 +1,42 @@
+name: "Winter Soldier"
+realName: "Bucky Barnes"
+alignment: antihero
+cluster: avengers
+home: earth
+firstAppearance: { title: "Captain America Comics #1", date: "1941-03" }
+creators: ["Joe Simon", "Jack Kirby", "Ed Brubaker", "Steve Epting"]
+teams: [avengers]
+powers: ["Enhanced strength and reflexes", "Cybernetic left arm", "Master assassin and marksman"]
+powerGrid: { intelligence: 3, strength: 3, speed: 2, durability: 3, energy: 1, fighting: 6 }
+summary: "Captain America's wartime sidekick, brought back from supposed death as the brainwashed assassin known as the Winter Soldier."
+origin: "Bucky appears alongside Captain America from their first issue in 1941. Decades later, Ed Brubaker and Steve Epting bring him back as the Winter Soldier, a brainwashed cyborg assassin."
+mcu:
+  actor: "Sebastian Stan"
+  debut: { title: "Captain America: The First Avenger", year: 2011 }
+comics:
+  eras:
+    - years: "1941\u20131950"
+      title: "Cap's sidekick"
+      summary: "Appears in almost every Timely Captain America story until he is shot in Captain America Comics #66 (1948)."
+    - years: "2005"
+      title: "The Winter Soldier"
+      summary: "Revealed as the Winter Soldier in Captain America #6 (2005)."
+    - years: "2008"
+      title: "Captain America"
+      summary: "Takes up the shield in Captain America #34 (2008) after Steve Rogers's death."
+  storylines:
+    - title: "The Winter Soldier"
+      issues: "Captain America #6"
+      date: "2005-05"
+      summary: "Bucky returns as a brainwashed assassin."
+      start: true
+    - title: "Bucky as Captain America"
+      issues: "Captain America #34"
+      date: "2008-01"
+      summary: "Bucky takes up the shield."
+  affiliations: ["New Avengers", "Invaders", "All-Winners Squad", "Thunderbolts"]
+  supportingCast: ["Captain America", "Falcon", "Black Widow"]
+  alternateVersions: []
+sources:
+  - { label: "Wikipedia: Bucky Barnes", url: "https://en.wikipedia.org/wiki/Bucky_Barnes" }
+verified: true

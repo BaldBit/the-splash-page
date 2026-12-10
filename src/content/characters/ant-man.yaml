@@ -1,0 +1,40 @@
+name: "Ant-Man"
+realName: "Scott Lang"
+alignment: hero
+cluster: avengers
+home: earth
+firstAppearance: { title: "The Avengers #181", date: "1979-03" }
+creators: ["David Michelinie", "Bob Layton", "John Byrne"]
+teams: [avengers, fantastic-four]
+powers: ["Shrinking and growing", "Insect communication", "Electronics expert"]
+powerGrid: { intelligence: 3, strength: 4, speed: 3, durability: 4, energy: 1, fighting: 3 }
+summary: "An ex-convict and electronics expert who becomes the second Ant-Man."
+origin: "Working for Stark International, Scott Lang steals the Ant-Man suit from Hank Pym, who had long since given up the name, to help his sick daughter. When Pym finds out, he lets Lang keep the suit."
+mcu:
+  actor: "Paul Rudd"
+  debut: { title: "Ant-Man", year: 2015 }
+comics:
+  eras:
+    - years: "1979"
+      title: "The second Ant-Man"
+      summary: "Debuts in The Avengers #181 and becomes Ant-Man in Marvel Premiere #47 (1979)."
+    - years: "2012\u20132015"
+      title: "FF and a solo series"
+      summary: "Stars in Matt Fraction and Mike Allred's FF (2012) and Nick Spencer's Ant-Man series from 2015."
+  storylines:
+    - title: "Scott Lang becomes Ant-Man"
+      issues: "Marvel Premiere #47"
+      date: "1979-04"
+      summary: "Lang steals the suit to save his daughter."
+      start: true
+    - title: "Ant-Man"
+      issues: "Ant-Man (2015)"
+      date: "2015-01"
+      summary: "Nick Spencer and Ramon Rosanas's solo series."
+      start: true
+  affiliations: ["Heroes for Hire", "Future Foundation", "Guardians of the Galaxy"]
+  supportingCast: ["Hank Pym", "Cassie Lang", "Wasp"]
+  alternateVersions: []
+sources:
+  - { label: "Wikipedia: Ant-Man (Scott Lang)", url: "https://en.wikipedia.org/wiki/Ant-Man_(Scott_Lang)" }
+verified: true

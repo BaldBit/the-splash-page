@@ -117,6 +117,48 @@ export async function getEntities() {
   );
 }
 
+/**
+ * A feature page (e.g. the Avengers: Doomsday guide) with its villain, teams, cast and watch list
+ * resolved to character and universe entries. Fails the build if a cast member names a team
+ * the feature doesn't define.
+ */
+export async function getFeature(id: string) {
+  const feature = await must('features', id, 'Feature page');
+  const [characters, universes] = await Promise.all([getCharacters(), getCollection('universes')]);
+  const character = (ref: { id: string }) => {
+    const c = characters.find((x) => x.id === ref.id);
+    if (!c) throw new Error(`Feature "${id}" references unknown character "${ref.id}"`);
+    return c;
+  };
+  const { data } = feature;
+  const teamIds = new Set([...data.teams.map((t) => t.id), 'villain']);
+  const strays = data.cast.filter((c) => !teamIds.has(c.team));
+  if (strays.length) throw new Error(`Feature "${id}": unknown team for ${strays.map((c) => c.actor).join(', ')}`);
+  const castMember = (c: (typeof data.cast)[number]) => ({
+    actor: c.actor,
+    role: c.role,
+    team: c.team,
+    character: c.character ? character(c.character) : undefined,
+  });
+  return {
+    ...feature,
+    villain: character(data.villain),
+    villainCast: data.cast.filter((c) => c.team === 'villain').map(castMember),
+    teams: data.teams.map((t) => ({
+      ...t,
+      universe: t.universe ? universes.find((u) => u.id === t.universe!.id) : undefined,
+      cast: data.cast.filter((c) => c.team === t.id).map(castMember),
+    })),
+    watchlist: data.watchlist.map((w) => ({ ...w, characters: w.characters.map(character) })),
+  };
+}
+
+/** Feature pages a character appears in, for cross-links from character pages. */
+export async function getFeaturesFor(characterId: string) {
+  const features = await getCollection('features');
+  return features.filter((f) => f.data.cast.some((c) => c.character?.id === characterId));
+}
+
 export async function getPaths() {
   const paths = await getCollection('paths');
   return paths.sort((a, b) => a.data.order - b.data.order);

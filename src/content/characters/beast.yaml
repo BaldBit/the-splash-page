@@ -1,0 +1,46 @@
+name: "Beast"
+realName: "Hank McCoy"
+alignment: hero
+cluster: x-men
+home: earth
+firstAppearance: { title: "The X-Men #1", date: "1963-09" }
+creators: ["Stan Lee", "Jack Kirby"]
+teams: [x-men, avengers, defenders]
+powers: ["Genius scientist", "Superhuman strength and agility", "Animal senses"]
+powerGrid: { intelligence: 6, strength: 4, speed: 3, durability: 4, energy: 1, fighting: 4 }
+summary: "One of the original X-Men, a brilliant scientist whose mutation gave him blue fur and a bestial body."
+origin: "One of Professor X's first students in 1963. In 1972 he mutates into his furry blue form."
+mcu:
+  actor: "Kelsey Grammer"
+  debut: { title: "The Marvels", year: 2023 }
+comics:
+  eras:
+    - years: "1963\u20131970"
+      title: "Original X-Man"
+      summary: "A founding member of the X-Men from their first issue."
+    - years: "1972\u20131991"
+      title: "Blue fur and the Avengers"
+      summary: "Mutates into his furry form in Amazing Adventures #11 (1972), joins the Avengers, then rejoins the original team in X-Factor (1986)."
+    - years: "1991 onwards"
+      title: "Back to the X-Men"
+      summary: "Returns to the X-Men in 1991, and mutates again into a feline form in 2001."
+  storylines:
+    - title: "The X-Men"
+      issues: "The X-Men #1"
+      date: "1963-09"
+      summary: "Hank McCoy is one of Xavier's first students."
+    - title: "The furry Beast"
+      issues: "Amazing Adventures #11"
+      date: "1972-03"
+      summary: "Hank mutates into his blue-furred form."
+      start: true
+    - title: "X-Factor"
+      issues: "X-Factor #1"
+      date: "1986"
+      summary: "The original X-Men reunite."
+  affiliations: ["X-Factor", "Illuminati", "Secret Avengers"]
+  supportingCast: ["Professor X", "Cyclops"]
+  alternateVersions: []
+sources:
+  - { label: "Wikipedia: Beast (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Beast_(Marvel_Comics)" }
+verified: true

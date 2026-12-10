@@ -1,0 +1,260 @@
+avengers-doomsday:
+  title: "Avengers: Doomsday"
+  path: "/doomsday/"
+  release: "2026-12-18"
+  directors: ["Anthony Russo", "Joe Russo"]
+  writers: ["Stephen McFeely", "Michael Waldron"]
+  premise: "Fourteen months after Thunderbolts*, as the multiverse collapses, heroes from three universes converge to face the existential threat of Doctor Doom."
+  villain: doctor-doom
+  notes:
+    - "Robert Downey Jr., the MCU's original Iron Man, plays Doom. Kevin Feige says Doom is not a variant of Tony Stark."
+    - "The Russo brothers describe their Doom as Gothic, ego-driven and damaged by the loss of a child."
+    - "The film was first announced as Avengers: The Kang Dynasty. It was rewritten to minimise or remove Kang, and Marvel approached Downey to play Doom."
+    - "Feige named the comics' \"Time Runs Out\", the prelude to Secret Wars (2015), as an inspiration."
+  teams:
+    - id: avengers
+      name: "The Avengers"
+      universe: mcu-main
+      blurb: "Sam Wilson's new team of Avengers, with Thor, Ant-Man and Shang-Chi."
+    - id: wakandans
+      name: "Wakanda"
+      universe: mcu-main
+      blurb: "Shuri, now the Black Panther, and Wakanda's king M'Baku."
+    - id: talokan
+      name: "Talokan"
+      universe: mcu-main
+      blurb: "Namor, king of the underwater nation of Talokan, with his warriors."
+    - id: new-avengers
+      name: "The New Avengers"
+      universe: mcu-main
+      blurb: "The former Thunderbolts, led in practice by Bucky Barnes."
+    - id: fantastic-four
+      name: "The Fantastic Four"
+      universe: earth-828
+      blurb: "Reed, Sue, Johnny and Ben, from Doom's own universe."
+    - id: x-men
+      name: "The X-Men"
+      universe: earth-10005
+      blurb: "The X-Men of the Fox films, led by Cyclops, with Professor X and Magneto."
+    - id: also
+      name: "Also returning"
+      blurb: "Steve Rogers, Loki, Peggy Carter, Cassie Lang and Kate Bishop."
+  cast:
+    - actor: "Robert Downey Jr."
+      role: "Victor von Doom / Doctor Doom"
+      team: villain
+      character: doctor-doom
+    - actor: "Chris Hemsworth"
+      role: "Thor"
+      team: avengers
+      character: thor
+    - actor: "Paul Rudd"
+      role: "Scott Lang / Ant-Man"
+      team: avengers
+      character: ant-man
+    - actor: "Anthony Mackie"
+      role: "Sam Wilson / Captain America"
+      team: avengers
+      character: falcon
+    - actor: "Simu Liu"
+      role: "Xu Shang-Chi"
+      team: avengers
+      character: shang-chi
+    - actor: "Danny Ramirez"
+      role: "Joaquin Torres / Falcon"
+      team: avengers
+    - actor: "Letitia Wright"
+      role: "Shuri / Black Panther"
+      team: wakandans
+      character: shuri
+    - actor: "Winston Duke"
+      role: "M'Baku"
+      team: wakandans
+    - actor: "Tenoch Huerta Mej\u00eda"
+      role: "Namor"
+      team: talokan
+      character: namor
+    - actor: "Mabel Cadena"
+      role: "Namora"
+      team: talokan
+    - actor: "Alex Livinalli"
+      role: "Attuma"
+      team: talokan
+    - actor: "Sebastian Stan"
+      role: "Bucky Barnes / Winter Soldier"
+      team: new-avengers
+      character: winter-soldier
+    - actor: "Florence Pugh"
+      role: "Yelena Belova / Black Widow"
+      team: new-avengers
+      character: yelena-belova
+    - actor: "David Harbour"
+      role: "Alexei Shostakov / Red Guardian"
+      team: new-avengers
+    - actor: "Wyatt Russell"
+      role: "John Walker / U.S. Agent"
+      team: new-avengers
+    - actor: "Hannah John-Kamen"
+      role: "Ava Starr / Ghost"
+      team: new-avengers
+    - actor: "Lewis Pullman"
+      role: "Bob Reynolds / Sentry"
+      team: new-avengers
+      character: sentry
+    - actor: "Pedro Pascal"
+      role: "Reed Richards / Mister Fantastic"
+      team: fantastic-four
+      character: mister-fantastic
+    - actor: "Vanessa Kirby"
+      role: "Sue Storm / Invisible Woman"
+      team: fantastic-four
+      character: invisible-woman
+    - actor: "Joseph Quinn"
+      role: "Johnny Storm / Human Torch"
+      team: fantastic-four
+      character: human-torch
+    - actor: "Ebon Moss-Bachrach"
+      role: "Ben Grimm / The Thing"
+      team: fantastic-four
+      character: thing
+    - actor: "Patrick Stewart"
+      role: "Charles Xavier / Professor X"
+      team: x-men
+      character: professor-x
+    - actor: "Ian McKellen"
+      role: "Erik Lehnsherr / Magneto"
+      team: x-men
+      character: magneto
+    - actor: "James Marsden"
+      role: "Scott Summers / Cyclops"
+      team: x-men
+      character: cyclops
+    - actor: "Kelsey Grammer"
+      role: "Hank McCoy / Beast"
+      team: x-men
+      character: beast
+    - actor: "Rebecca Romijn"
+      role: "Raven Darkh\u00f6lme / Mystique"
+      team: x-men
+      character: mystique
+    - actor: "Alan Cumming"
+      role: "Kurt Wagner / Nightcrawler"
+      team: x-men
+      character: nightcrawler
+    - actor: "Channing Tatum"
+      role: "Remy LeBeau / Gambit"
+      team: x-men
+      character: gambit
+    - actor: "Chris Evans"
+      role: "Steve Rogers"
+      team: also
+      character: captain-america
+    - actor: "Tom Hiddleston"
+      role: "Loki"
+      team: also
+      character: loki
+    - actor: "Hayley Atwell"
+      role: "Peggy Carter"
+      team: also
+    - actor: "Kathryn Newton"
+      role: "Cassie Lang"
+      team: also
+    - actor: "Hailee Steinfeld"
+      role: "Kate Bishop"
+      team: also
+  watchlist:
+    - title: "Avengers: Endgame"
+      year: "2019"
+      kind: film
+      essential: true
+      why: "Steve Rogers returns to the 1940s to live with Peggy Carter. Both are back in Doomsday."
+      characters: [captain-america, thor, ant-man, falcon]
+    - title: "Loki, season one"
+      year: "2021"
+      kind: series
+      essential: true
+      why: "He Who Remains created the TVA to stop a multiversal war. When Sylvie kills him, the timeline branches and the multiverse opens."
+      characters: [loki, kang]
+    - title: "Shang-Chi and the Legend of the Ten Rings"
+      year: "2021"
+      kind: film
+      essential: false
+      why: "Shang-Chi inherits the Ten Rings from his father, Xu Wenwu."
+      characters: [shang-chi, mandarin]
+    - title: "Doctor Strange in the Multiverse of Madness"
+      year: "2022"
+      kind: film
+      essential: true
+      why: "Introduces incursions, collisions that destroy universes, and an Illuminati with versions of Reed Richards and Charles Xavier."
+      characters: [professor-x, mister-fantastic]
+    - title: "Black Panther: Wakanda Forever"
+      year: "2022"
+      kind: film
+      essential: true
+      why: "Shuri becomes the Black Panther, and Namor reveals the hidden underwater kingdom of Talokan."
+      characters: [shuri, namor]
+    - title: "Loki, season two"
+      year: "2023"
+      kind: series
+      essential: true
+      why: "Branching timelines threaten to overload the TVA's Temporal Loom."
+      characters: [loki]
+    - title: "Ant-Man and the Wasp: Quantumania"
+      year: "2023"
+      kind: film
+      essential: false
+      why: "Scott and his daughter Cassie face Kang in the Quantum Realm."
+      characters: [ant-man, kang]
+    - title: "The Marvels"
+      year: "2023"
+      kind: film
+      essential: false
+      why: "Kelsey Grammer's Beast from the Fox films crosses into the MCU."
+      characters: [beast]
+    - title: "Deadpool & Wolverine"
+      year: "2024"
+      kind: film
+      essential: true
+      why: "Names the Fox X-Men universe Earth-10005, shows the TVA's threat to it, and brings back Channing Tatum's Gambit."
+      characters: [wolverine, gambit]
+    - title: "Captain America: Brave New World"
+      year: "2025"
+      kind: film
+      essential: true
+      why: "Sam Wilson, now Captain America, is asked to re-form the Avengers."
+      characters: [falcon]
+    - title: "Thunderbolts*"
+      year: "2025"
+      kind: film
+      essential: true
+      why: "Yelena, Bucky and the Sentry's team end the film as the New Avengers. Doomsday is set fourteen months later."
+      characters: [yelena-belova, winter-soldier, sentry]
+    - title: "The Fantastic Four: First Steps"
+      year: "2025"
+      kind: film
+      essential: true
+      why: "Meet the Fantastic Four of Earth-828. A mid-credits scene gives the first glimpse of Doom."
+      characters: [mister-fantastic, invisible-woman, human-torch, thing, doctor-doom]
+    - title: "The Fox X-Men films"
+      year: "2000\u20132019"
+      kind: film
+      essential: false
+      why: "Patrick Stewart, Ian McKellen, James Marsden, Rebecca Romijn, Alan Cumming and Kelsey Grammer first played these X-Men here. Doomsday aims to give those stories closure."
+      characters: [professor-x, magneto, cyclops, mystique, nightcrawler, beast]
+  sources:
+    - { label: "Wikipedia: Avengers: Doomsday", url: "https://en.wikipedia.org/wiki/Avengers:_Doomsday" }
+    - { label: "Wikipedia: Avengers: Endgame", url: "https://en.wikipedia.org/wiki/Avengers:_Endgame" }
+    - { label: "Wikipedia: Loki (TV series)", url: "https://en.wikipedia.org/wiki/Loki_(TV_series)" }
+    - { label: "Wikipedia: Shang-Chi and the Legend of the Ten Rings", url: "https://en.wikipedia.org/wiki/Shang-Chi_and_the_Legend_of_the_Ten_Rings" }
+    - { label: "Wikipedia: Doctor Strange in the Multiverse of Madness", url: "https://en.wikipedia.org/wiki/Doctor_Strange_in_the_Multiverse_of_Madness" }
+    - { label: "Wikipedia: Black Panther: Wakanda Forever", url: "https://en.wikipedia.org/wiki/Black_Panther:_Wakanda_Forever" }
+    - { label: "Wikipedia: Loki season 2", url: "https://en.wikipedia.org/wiki/Loki_season_2" }
+    - { label: "Wikipedia: Ant-Man and the Wasp: Quantumania", url: "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp:_Quantumania" }
+    - { label: "Wikipedia: Beast (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Beast_(Marvel_Comics)" }
+    - { label: "Wikipedia: Deadpool & Wolverine", url: "https://en.wikipedia.org/wiki/Deadpool_&_Wolverine" }
+    - { label: "Wikipedia: Captain America: Brave New World", url: "https://en.wikipedia.org/wiki/Captain_America:_Brave_New_World" }
+    - { label: "Wikipedia: Thunderbolts*", url: "https://en.wikipedia.org/wiki/Thunderbolts*" }
+    - { label: "Wikipedia: The Fantastic Four: First Steps", url: "https://en.wikipedia.org/wiki/The_Fantastic_Four:_First_Steps" }
+    - { label: "Wikipedia: X-Men (film series)", url: "https://en.wikipedia.org/wiki/X-Men_(film_series)" }
+    - { label: "Wikipedia: Multiverse (Marvel Cinematic Universe)", url: "https://en.wikipedia.org/wiki/Multiverse_(Marvel_Cinematic_Universe)" }
+  verified: true

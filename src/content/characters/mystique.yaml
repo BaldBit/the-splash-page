@@ -1,0 +1,41 @@
+name: "Mystique"
+realName: "Raven Darkh\u00f6lme"
+alignment: villain
+cluster: x-men
+home: earth
+firstAppearance: { title: "Ms. Marvel #18", date: "1978-07" }
+creators: ["Chris Claremont", "Dave Cockrum"]
+teams: [brotherhood-of-mutants, x-men]
+powers: ["Shapeshifting", "Slowed aging", "Martial artist and marksman"]
+powerGrid: { intelligence: 3, strength: 2, speed: 3, durability: 3, energy: 1, fighting: 5 }
+summary: "A shapeshifting mutant spy who has led the Brotherhood, and is Rogue's adoptive mother and Nightcrawler's biological parent."
+origin: "Chris Claremont named her after Betty Friedan's The Feminine Mystique. She first becomes an antagonist of the X-Men in \"Days of Future Past\" (1981)."
+comics:
+  eras:
+    - years: "1978\u20131981"
+      title: "Debut"
+      summary: "Appears in Ms. Marvel #16 and #18 (1978), then leads the Brotherhood in \"Days of Future Past\"."
+    - years: "1981\u20131990"
+      title: "Rogue and Freedom Force"
+      summary: "The Avengers Annual #10 (1981) reveals she is Rogue's adoptive mother. She turns the Brotherhood into the government-backed Freedom Force (1985)."
+  storylines:
+    - title: "Days of Future Past"
+      issues: "The Uncanny X-Men #141\u2013142"
+      date: "1981-01"
+      summary: "Mystique's Brotherhood tries to assassinate Senator Kelly."
+      start: true
+    - title: "Rogue's mother"
+      issues: "The Avengers Annual #10"
+      date: "1981-10"
+      summary: "Mystique is revealed as Rogue's adoptive mother."
+    - title: "Freedom Force"
+      issues: "The Uncanny X-Men #199"
+      date: "1985-11"
+      summary: "The Brotherhood becomes a government team."
+  affiliations: ["Freedom Force", "Hellfire Club", "Marauders", "X-Factor"]
+  supportingCast: ["Destiny", "Rogue", "Nightcrawler"]
+  alternateVersions: []
+sources:
+  - { label: "Wikipedia: Mystique (character)", url: "https://en.wikipedia.org/wiki/Mystique_(character)" }
+  - { label: "Wikipedia: Days of Future Past", url: "https://en.wikipedia.org/wiki/Days_of_Future_Past" }
+verified: true

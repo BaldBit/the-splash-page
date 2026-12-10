@@ -1,0 +1,46 @@
+name: "Namor"
+realName: "Namor McKenzie"
+alignment: antihero
+cluster: avengers
+firstAppearance: { title: "Marvel Comics #1", date: "1939-10" }
+creators: ["Bill Everett"]
+teams: [avengers, defenders, fantastic-four]
+powers: ["Superhuman strength and durability", "Flight via ankle wings", "Marine telepathy", "Amphibious"]
+powerGrid: { intelligence: 3, strength: 6, speed: 4, durability: 6, energy: 1, fighting: 5 }
+summary: "The Sub-Mariner, king of Atlantis, who has been described as the first comic-book antihero."
+origin: "The mutant son of a human sea captain and a princess of Atlantis. Bill Everett's character first appears in Marvel Comics #1 (1939), the first comic from Funnies, Inc."
+mcu:
+  actor: "Tenoch Huerta Mej\u00eda"
+  debut: { title: "Black Panther: Wakanda Forever", year: 2022 }
+  deviations:
+    - aspect: "Kingdom"
+      comics: "Atlantis"
+      mcu: "Talokan, a vibranium-rich underwater kingdom"
+      kind: changed
+comics:
+  eras:
+    - years: "1939\u20131949"
+      title: "Golden Age"
+      summary: "Debuts in Marvel Comics #1 (1939), battles the original Human Torch in 1940, and stars in Sub-Mariner #1\u201332 (1941\u201349)."
+    - years: "1953\u20131955"
+      title: "Atlas revival"
+      summary: "Revived with Captain America and the Human Torch in Young Men #24."
+    - years: "Later years"
+      title: "Defender and Illuminatus"
+      summary: "A founding Defender who also joins the Avengers, the Fantastic Four, the Illuminati and the Invaders."
+  storylines:
+    - title: "The Sub-Mariner debuts"
+      issues: "Marvel Comics #1"
+      date: "1939-10"
+      summary: "Namor's first published appearance."
+      start: true
+    - title: "Sub-Mariner #1"
+      date: "1941"
+      summary: "His own Golden Age series begins."
+  affiliations: ["Invaders", "All-Winners Squad", "Illuminati", "The Cabal"]
+  supportingCast: ["Namora", "Namorita", "Lady Dorma"]
+  alternateVersions: []
+sources:
+  - { label: "Wikipedia: Namor", url: "https://en.wikipedia.org/wiki/Namor" }
+  - { label: "Wikipedia: Black Panther: Wakanda Forever", url: "https://en.wikipedia.org/wiki/Black_Panther:_Wakanda_Forever" }
+verified: true

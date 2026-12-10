@@ -2,10 +2,11 @@
 import Base from '../layouts/Base.astro';
 import UniverseMap from '../components/UniverseMap.astro';
 import CharacterPhoto from '../components/CharacterPhoto.astro';
-import { getCharacters, getEvents, getPaths } from '../lib/data';
+import { getCharacters, getEvents, getFeature, getPaths } from '../lib/data';
 import { SITE_NAME } from '../lib/site';
 
-const [paths, characters, events] = await Promise.all([getPaths(), getCharacters(), getEvents()]);
+const [paths, characters, events, doomsday] = await Promise.all([getPaths(), getCharacters(), getEvents(), getFeature('avengers-doomsday')]);
+const doomsdayDate = new Date(`${doomsday.data.release}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 // Three cover panels for the splash: a hero, a mutant and a villain from different corners of the universe.
 const covers = ['spider-man', 'jean-grey', 'doctor-doom']
   .map((id) => characters.find((c) => c.id === id))
@@ -13,6 +14,7 @@ const covers = ['spider-man', 'jean-grey', 'doctor-doom']
 ---
 
 <Base title={SITE_NAME}>
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;900&display=swap" />
   <div class="container">
     <section class="splash" data-splash aria-labelledby="splash-title">
       <div class="burst" aria-hidden="true"></div>
@@ -44,6 +46,15 @@ const covers = ['spider-man', 'jean-grey', 'doctor-doom']
         }
       </div>
     </section>
+
+    <a class="doom-banner" href={doomsday.data.path} data-splash-panel>
+      <span class="doom-kicker">Feature</span>
+      <strong class="doom-title">{doomsday.data.title}</strong>
+      <span class="doom-text">
+        In cinemas {doomsdayDate}. The cast, the comics behind it, and {doomsday.data.watchlist.length} things to watch first.
+      </span>
+      <span class="doom-cta">Open the guide</span>
+    </a>
 
     <div data-splash-panel>
       <UniverseMap />
@@ -134,6 +145,64 @@ const covers = ['spider-man', 'jean-grey', 'doctor-doom']
     flex-wrap: wrap;
     gap: 14px;
     margin-top: 8px;
+  }
+
+  /* A cinematic banner for the Doomsday feature: the one place on this page in its film styling. */
+  .doom-banner {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 6px 20px;
+    margin-bottom: calc(var(--space) * 1.2);
+    padding: 18px 24px;
+    border-radius: var(--radius);
+    color: #e9f2ee;
+    text-decoration: none;
+    background:
+      radial-gradient(ellipse 60% 120% at 85% 50%, rgb(61 255 150 / 0.22), transparent 70%),
+      #040607;
+    border: 2px solid #3dff96;
+    box-shadow: 5px 5px 0 var(--shadow-ink), 0 0 28px rgb(61 255 150 / 0.25);
+  }
+  .doom-kicker {
+    font-family: 'Cinzel', var(--font-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.3em;
+    color: #3dff96;
+  }
+  .doom-title {
+    font-family: 'Cinzel', var(--font-display);
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-weight: 900;
+    background: linear-gradient(180deg, #fff, #c9d3dc 45%, #7c8a93 60%, #e6edf2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .doom-text {
+    grid-column: 2;
+    color: #b9c9c3;
+    font-size: 0.95rem;
+  }
+  .doom-cta {
+    grid-row: 1 / span 2;
+    grid-column: 3;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: #3dff96;
+    color: #021a0e;
+    font-weight: 800;
+  }
+  @media (max-width: 640px) {
+    .doom-banner {
+      grid-template-columns: 1fr;
+    }
+    .doom-text,
+    .doom-cta {
+      grid-column: 1;
+      grid-row: auto;
+      justify-self: start;
+    }
   }
 
   /* Three cover panels, fanned like comics on a spinner rack. */
