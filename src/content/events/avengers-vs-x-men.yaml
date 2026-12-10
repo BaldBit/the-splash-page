@@ -1,0 +1,21 @@
+title: "Avengers vs. X-Men"
+start: "2012-04"
+end: "2012-10"
+issues: "Avengers vs. X-Men and tie-ins"
+creators: [Brian Michael Bendis, Matt Fraction, Jason Aaron, Ed Brubaker, Jonathan Hickman, John Romita Jr., Olivier Coipel, Adam Kubert]
+summary: "The Phoenix Force is coming for Hope Summers. Captain America wants her in protective custody, Cyclops believes she is the mutant messiah, and the two teams go to war."
+sides:
+  - name: "The Avengers"
+    stance: hero
+    members: [captain-america, wolverine]
+    note: "Led by Captain America; Wolverine signals Cap while travelling with Hope"
+  - name: "Cyclops's X-Men"
+    stance: hero
+    members: [cyclops, magneto, storm]
+    note: "Cyclops, Emma Frost, Namor, Colossus and Magik become the Phoenix Five"
+outcome: "A blast meant to destroy the Phoenix instead splits it into fragments that bond with the Phoenix Five. Cyclops later takes Emma Frost's share, uses the power to kill Professor X, and becomes Dark Phoenix."
+sources:
+  - { label: "Wikipedia: Avengers vs. X-Men", url: "https://en.wikipedia.org/wiki/Avengers_vs._X-Men" }
+  - { label: "Wikipedia: Cyclops (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Cyclops_(Marvel_Comics)" }
+  - { label: "Wikipedia: Professor X", url: "https://en.wikipedia.org/wiki/Professor_X" }
+verified: true

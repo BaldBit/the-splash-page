@@ -41,6 +41,7 @@ const { data, sides } = Astro.props.event;
                 <h3>{s.name}</h3>
                 {s.note && <p class="muted">{s.note}</p>}
               </header>
+              {s.members.length > 0 && (
               <ul>
                 {s.members.map((m) => (
                   <li>
@@ -51,6 +52,7 @@ const { data, sides } = Astro.props.event;
                   </li>
                 ))}
               </ul>
+              )}
             </section>
           ))
         }

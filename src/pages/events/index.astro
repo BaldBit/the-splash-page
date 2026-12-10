@@ -11,7 +11,7 @@ const events = await getEvents();
     <header class="page-head">
       <p class="eyebrow">Event explorer</p>
       <h1>The crossovers that reshaped everything</h1>
-      <p class="lede">Big events pull every hero into one story. See who took part, which side they chose, and how each event reached the screen.</p>
+      <p class="lede">Big events pull every hero into one story. See who took part, which side they chose, and what each one changed.</p>
     </header>
 
     <div class="list">
@@ -25,15 +25,16 @@ const events = await getEvents();
               </span>
               <h2>{e.data.title}</h2>
               <p class="muted">{e.data.summary}</p>
-              <span class="sides" aria-label={`${total} characters across ${e.sides.length} sides`}>
+              <span class="sides" aria-label={`${e.sides.length} sides, ${total} featured characters`}>
                 {e.sides.map((s) => (
-                  <span class="seg" data-stance={s.stance} style={`flex:${s.members.length}`} title={`${s.name}: ${s.members.length}`} />
+                  <span class="seg" data-stance={s.stance} style={`flex:${Math.max(1, s.members.length)}`} title={s.name} />
                 ))}
               </span>
               <span class="legend muted">
                 {e.sides.map((s) => (
                   <span class="chip" data-stance={s.stance}>
-                    {s.name} · {s.members.length}
+                    {s.name}
+                    {s.members.length > 0 && ` · ${s.members.length}`}
                   </span>
                 ))}
               </span>

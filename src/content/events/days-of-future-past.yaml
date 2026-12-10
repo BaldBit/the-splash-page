@@ -1,0 +1,23 @@
+title: "Days of Future Past"
+start: "1981-01"
+end: "1981-02"
+issues: "The Uncanny X-Men #141\u2013142"
+creators: [Chris Claremont, John Byrne, Terry Austin]
+summary: "In 2013, Sentinels rule a dystopian United States and mutants are held in internment camps. The adult Kate Pryde sends her mind back into her younger self in 1980 to prevent the moment that set it all off."
+sides:
+  - name: "The X-Men"
+    stance: hero
+    members: []
+    note: "The present-day team, guided by Kitty Pryde's future self"
+  - name: "The Brotherhood of Evil Mutants"
+    stance: villain
+    members: []
+    note: "Mystique's newly reassembled Brotherhood"
+  - name: "The Sentinels"
+    stance: villain
+    members: []
+    note: "Rulers of the 2013 future"
+outcome: "The X-Men stop the Brotherhood from assassinating Senator Robert Kelly, Charles Xavier and Moira MacTaggert. Kate returns to her own time, and the 2013 future is not shown again in the story. It later inspired the 2014 film X-Men: Days of Future Past."
+sources:
+  - { label: "Wikipedia: Days of Future Past", url: "https://en.wikipedia.org/wiki/Days_of_Future_Past" }
+verified: true

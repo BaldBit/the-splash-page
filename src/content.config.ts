@@ -162,7 +162,8 @@ const events = defineCollection({
         z.object({
           name: z.string(),
           stance: z.enum(['hero', 'villain', 'neutral']),
-          members: z.array(reference('characters')).min(1),
+          /** Only characters a source names on this side; a side can be described by its note alone. */
+          members: z.array(reference('characters')).default([]),
           note: z.string().optional(),
         }),
       )

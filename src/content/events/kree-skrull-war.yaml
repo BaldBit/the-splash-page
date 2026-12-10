@@ -1,0 +1,23 @@
+title: "The Kree\u2013Skrull War"
+start: "1971-06"
+end: "1972-03"
+issues: "The Avengers #89\u201397"
+creators: [Roy Thomas, Sal Buscema, Neal Adams, John Buscema]
+summary: "The Avengers are pulled into the war between two alien empires. The Kree outlaw Ronan plans to devolve Earth into a base against the Skrulls, and a Senate commission led by H. Warren Craddock summons the heroes to a hearing. Critics consider it a highlight of its era."
+sides:
+  - name: "The Avengers"
+    stance: hero
+    members: []
+    note: "With Captain Marvel (Mar-Vell) and Rick Jones"
+  - name: "The Kree"
+    stance: neutral
+    members: []
+    note: "Led by the Supreme Intelligence; Ronan the Accuser acts as an outlaw"
+  - name: "The Skrulls"
+    stance: villain
+    members: []
+    note: "One poses as Senator H. Warren Craddock"
+outcome: "The Supreme Intelligence unlocks Rick Jones's hidden Destiny Force, and Rick summons Golden Age heroes who fight alongside the Avengers to end the war. Senator Craddock is revealed as a Skrull."
+sources:
+  - { label: "Wikipedia: Kree\u2013Skrull War", url: "https://en.wikipedia.org/wiki/Kree%E2%80%93Skrull_War" }
+verified: true

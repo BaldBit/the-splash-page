@@ -1,0 +1,20 @@
+title: "Age of Apocalypse"
+start: "1995"
+end: "1996"
+issues: "X-Men: Alpha, the replacement X-titles and X-Men: Omega"
+creators: [Scott Lobdell, Mark Waid, Fabian Nicieza, Joe Madureira, Andy Kubert, Roger Cruz]
+summary: "Legion travels back in time to kill Magneto but accidentally kills his own father, Charles Xavier. Without Xavier, Apocalypse attacks ten years sooner and conquers much of Earth."
+sides:
+  - name: "Apocalypse"
+    stance: villain
+    members: [apocalypse]
+    note: "Has conquered much of Earth"
+  - name: "Magneto's X-Men"
+    stance: hero
+    members: [magneto]
+    note: "One of several mutant resistance groups"
+outcome: "Magneto's group sends Bishop back in time to prevent Xavier's murder, undoing the entire timeline. Marvel revisited the world for its tenth anniversary in 2005."
+sources:
+  - { label: "Wikipedia: Age of Apocalypse", url: "https://en.wikipedia.org/wiki/Age_of_Apocalypse" }
+  - { label: "Wikipedia: Apocalypse (character)", url: "https://en.wikipedia.org/wiki/Apocalypse_(character)" }
+verified: true

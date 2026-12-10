@@ -1,0 +1,27 @@
+title: "The Dark Phoenix Saga"
+start: "1980-01"
+end: "1980-10"
+issues: "The Uncanny X-Men #129\u2013138"
+creators: [Chris Claremont, John Byrne, Terry Austin]
+summary: "Mastermind manipulates Jean Grey's mind to win a place in the Hellfire Club's Inner Circle, unleashing Dark Phoenix. To recharge she consumes the D'Bari star, killing every inhabitant of its only civilised planet."
+sides:
+  - name: "The X-Men"
+    stance: hero
+    members: [cyclops]
+    note: "Cyclops breaks Mastermind's hold in a psychic duel"
+  - name: "Dark Phoenix"
+    stance: neutral
+    members: [jean-grey]
+    note: "Jean, corrupted by the power of the Phoenix"
+  - name: "The Hellfire Club"
+    stance: villain
+    members: []
+    note: "Mastermind and the White Queen, Emma Frost"
+  - name: "The Shi'ar Empire"
+    stance: neutral
+    members: []
+    note: "Empress Lilandra demands that the Phoenix be stopped"
+outcome: "On the Moon, Jean sacrifices herself after an emotional goodbye to Cyclops. The Watcher reflects that she could have lived to become a god, but it was more important to her to die a human."
+sources:
+  - { label: "Wikipedia: The Dark Phoenix Saga", url: "https://en.wikipedia.org/wiki/The_Dark_Phoenix_Saga" }
+verified: true
