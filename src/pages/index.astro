@@ -226,6 +226,26 @@ const covers = ['spider-man', 'jean-grey', 'doctor-doom']
     .covers {
       display: none;
     }
+    /* With the covers gone the headline stands alone, so it sits centred over the burst. */
+    .splash-copy {
+      margin-inline: auto;
+      text-align: center;
+    }
+    .splash-title > span:nth-child(2) {
+      padding-left: 0;
+    }
+    .splash-title > span {
+      transform-origin: 50% 60%;
+    }
+    .lede {
+      margin-inline: auto;
+    }
+    .splash-actions {
+      justify-content: center;
+    }
+    .burst {
+      left: 50%;
+    }
   }
   @media (max-width: 640px) {
     /* Keep the burst behind the headline only, so body text stays easy to read. */
