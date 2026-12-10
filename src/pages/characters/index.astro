@@ -20,7 +20,7 @@ const groups = [
       groups.map((g) => (
         <section class="group">
           <h2>{g.title}</h2>
-          <div class="grid">
+          <div class="grid" data-pop>
             {g.items.map((c) => <CharacterCard character={c} />)}
           </div>
         </section>

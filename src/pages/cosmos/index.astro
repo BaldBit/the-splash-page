@@ -53,7 +53,7 @@ const tiers = TIERS.map((t, i) => ({ ...t, level: i, members: entities.filter((e
                   <p class="muted">{tier.blurb}</p>
                 </div>
               </div>
-              <div class="beings">
+              <div class="beings" data-pop>
                 {tier.members.map((e) => (
                   <article class="card being" id={e.id}>
                     <h4>{e.data.name}</h4>

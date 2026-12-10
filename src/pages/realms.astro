@@ -117,7 +117,7 @@ const nodes = REGIONS.flatMap((region, ri) => {
     <section class="section" aria-labelledby="factions-heading">
       <h2 id="factions-heading">Factions</h2>
       <p class="muted">Teams, empires and secret organisations. Membership is drawn from each character's affiliations.</p>
-      <div class="factions">
+      <div class="factions" data-pop>
         {
           factions.map((f) => (
             <article class="card faction" id={f.id} data-stance={f.data.alignment}>

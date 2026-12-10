@@ -13,7 +13,7 @@ const rivalries = await getRivalries();
       <h1>Every hero is defined by their enemies</h1>
       <p class="lede">Where each rivalry began on the page, the fights that defined it, and what the films changed.</p>
     </header>
-    <div class="list">
+    <div class="list" data-pop>
       {rivalries.map((r) => <RivalryCard rivalry={r} />)}
     </div>
   </div>

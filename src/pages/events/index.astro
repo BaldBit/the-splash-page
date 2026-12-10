@@ -14,7 +14,7 @@ const events = await getEvents();
       <p class="lede">Big events pull every hero into one story. See who took part, which side they chose, and what each one changed.</p>
     </header>
 
-    <div class="list">
+    <div class="list" data-pop>
       {
         events.map((e) => {
           const total = e.sides.reduce((n, s) => n + s.members.length, 0);

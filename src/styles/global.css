@@ -1,82 +1,99 @@
-/* ---------- Design tokens ---------- */
+/* ---------- Design tokens: "four-colour future" ----------
+ * Comics are printed with four inks (cyan, magenta, yellow and key/black). The palette uses
+ * those inks as meaning: cyan = heroes, magenta = villains, yellow = antiheroes and highlights.
+ * Night mode is the default reading surface; day mode is newsprint.
+ */
 :root {
   color-scheme: light dark;
 
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Space Grotesk', var(--font-body);
+  --font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Anybody', 'Arial Narrow', var(--font-body);
 
-  --bg: #f7f7f5;
+  /* Process inks, used for decoration (halftones, shadows, bursts) */
+  --ink-cyan: #00aeef;
+  --ink-magenta: #ec008c;
+  --ink-yellow: #fff200;
+  --ink-key: #0a0c18;
+
+  /* Day: newsprint */
+  --bg: #e6eaf1;
   --surface: #ffffff;
-  --surface-2: #efefec;
-  --text: #16161a;
-  --text-muted: #5c5c66;
-  --border: #e2e2dd;
+  --surface-2: #eef1f6;
+  --text: #0a0c18;
+  --text-muted: #4a5068;
+  --border: #c5ccda;
+  --line: #0a0c18; /* panel borders */
+  --shadow-ink: #0a0c18; /* hard offset shadows */
+  --dot: rgb(10 12 24 / 0.07); /* halftone texture */
 
-  --hero: #1f5fd1;
-  --villain: #c8282e;
-  --antihero: #b7791f;
+  /* Text-safe versions of the inks (4.5:1 on the surfaces above) */
+  --hero: #0071b3;
+  --villain: #b8006d;
+  --antihero: #7a5d00;
 
-  --era-golden: #c99a1a;
-  --era-silver: #7d8794;
-  --era-bronze: #a8643a;
-  --era-modern: #6c4fd6;
+  --era-golden: #9a7400;
+  --era-silver: #5d6878;
+  --era-bronze: #9a4f21;
+  --era-modern: #6a3fd1;
 
-  --kind-changed: #1f5fd1;
-  --kind-merged: #6c4fd6;
-  --kind-invented: #1d8a5c;
-  --kind-omitted: #7d8794;
+  --kind-changed: #0071b3;
+  --kind-merged: #6a3fd1;
+  --kind-invented: #1a7f4f;
+  --kind-omitted: #5d6878;
 
-  --cluster-avengers: #1f5fd1;
-  --cluster-xmen: #b7791f;
-  --cluster-spider: #c8282e;
-  --cluster-cosmic: #6c4fd6;
-  --cluster-ff: #0e7490;
-  --cluster-time: #be185d;
-  --cluster-street: #475569;
+  --cluster-avengers: #0071b3;
+  --cluster-xmen: #8a6a00;
+  --cluster-spider: #b8006d;
+  --cluster-cosmic: #6a3fd1;
+  --cluster-ff: #00788a;
+  --cluster-time: #c2187a;
+  --cluster-street: #4a5068;
 
-  --mcu: #1d8a5c;
+  --mcu: #1a7f4f;
 
-  --radius: 14px;
-  --radius-sm: 8px;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.05);
+  --radius: 6px;
+  --radius-sm: 4px;
+  --shadow: 5px 5px 0 var(--shadow-ink);
   --space: clamp(16px, 3vw, 32px);
-  --max: 1120px;
+  --max: 1160px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f0f12;
-    --surface: #18181d;
-    --surface-2: #222229;
-    --text: #ececf0;
-    --text-muted: #a0a0ab;
-    --border: #2c2c34;
+    /* Night: ink-navy page, panels like back-lit cels */
+    --bg: #0e1128;
+    --surface: #171b3b;
+    --surface-2: #21264c;
+    --text: #f3f5fc;
+    --text-muted: #a9b0d0;
+    --border: #353b6b;
+    --line: #04050d;
+    --shadow-ink: #04050d;
+    --dot: rgb(0 174 239 / 0.09);
 
-    --hero: #6c9cff;
-    --villain: #ff6b6b;
-    --antihero: #f0b54a;
+    --hero: #3fc6ff;
+    --villain: #ff5cbc;
+    --antihero: #fff04d;
 
-    --era-golden: #e3b93a;
-    --era-silver: #a9b3bf;
-    --era-bronze: #d58a5c;
-    --era-modern: #a38bff;
+    --era-golden: #ffd84a;
+    --era-silver: #b4bdd0;
+    --era-bronze: #ff9a5c;
+    --era-modern: #b49bff;
 
-    --kind-changed: #6c9cff;
-    --kind-merged: #a38bff;
-    --kind-invented: #4cc98f;
-    --kind-omitted: #a9b3bf;
+    --kind-changed: #3fc6ff;
+    --kind-merged: #b49bff;
+    --kind-invented: #4fe0a0;
+    --kind-omitted: #b4bdd0;
 
-    --cluster-avengers: #6c9cff;
-    --cluster-xmen: #f0b54a;
-    --cluster-spider: #ff6b6b;
-    --cluster-cosmic: #a38bff;
-    --cluster-ff: #22d3ee;
-    --cluster-time: #f472b6;
-    --cluster-street: #94a3b8;
+    --cluster-avengers: #3fc6ff;
+    --cluster-xmen: #ffd84a;
+    --cluster-spider: #ff5cbc;
+    --cluster-cosmic: #b49bff;
+    --cluster-ff: #2ee6e0;
+    --cluster-time: #ff7ad1;
+    --cluster-street: #b4bdd0;
 
-    --mcu: #4cc98f;
-
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 16px rgb(0 0 0 / 0.3);
+    --mcu: #4fe0a0;
   }
 }
 
@@ -87,41 +104,68 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  /* Decorative bursts may extend past the edges; never let them cause sideways scrolling. */
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
-  background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
+  font-size: 1.02rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  /* A faint halftone screen across the whole page, like printed paper. */
+  background:
+    radial-gradient(circle at 1px 1px, var(--dot) 1.2px, transparent 1.6px) 0 0 / 9px 9px,
+    var(--bg);
 }
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
   font-family: var(--font-display);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-stretch: 72%;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
   margin: 0 0 0.5em;
+  text-wrap: balance;
 }
 
-h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
-h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
-h3 { font-size: 1.1rem; }
+h1 {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-stretch: 62%;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-style: italic;
+}
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
+h3 { font-size: 1.2rem; font-stretch: 80%; }
 
 p { margin: 0 0 1em; }
 
 a {
   color: inherit;
-  text-decoration-color: var(--border);
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
 a:hover { text-decoration-color: currentColor; }
 
 :focus-visible {
-  outline: 2px solid var(--hero);
-  outline-offset: 3px;
-  border-radius: 4px;
+  outline: 3px solid var(--ink-yellow);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--ink-key);
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--ink-yellow);
+  color: var(--ink-key);
 }
 
 .container {
@@ -130,19 +174,37 @@ a:hover { text-decoration-color: currentColor; }
   padding: 0 var(--space);
 }
 
+/* Small labels: condensed display type, sentence case. */
 .eyebrow {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   color: var(--text-muted);
+}
+
+/* A comic caption box: yellow, ink-bordered, slightly askew. */
+.caption {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--ink-yellow);
+  color: var(--ink-key);
+  border: 2px solid var(--ink-key);
+  box-shadow: 3px 3px 0 var(--ink-key);
+  font-family: var(--font-display);
+  font-stretch: 80%;
+  font-weight: 800;
+  font-size: 0.85rem;
+  transform: rotate(-1.5deg);
 }
 
 .muted { color: var(--text-muted); }
 
+/* Panels: the core surface. Thick ink border and a hard offset shadow, like a comic panel. */
 .card {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 2px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
@@ -153,10 +215,11 @@ a:hover { text-decoration-color: currentColor; }
   gap: 6px;
   padding: 2px 10px;
   border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.78rem;
+  font-weight: 700;
   background: var(--surface-2);
   color: var(--text);
+  border: 1.5px solid color-mix(in srgb, var(--text) 18%, transparent);
   white-space: nowrap;
 }
 .chip::before {
@@ -167,10 +230,36 @@ a:hover { text-decoration-color: currentColor; }
   background: var(--chip-color, var(--text-muted));
 }
 
+/* Buttons: yellow ink with a press-down effect. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 20px;
+  font-family: var(--font-display);
+  font-stretch: 80%;
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-decoration: none;
+  color: var(--ink-key);
+  background: var(--ink-yellow);
+  border: 2px solid var(--ink-key);
+  border-radius: var(--radius-sm);
+  box-shadow: 4px 4px 0 var(--ink-key);
+  cursor: pointer;
+}
+.btn.ghost {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line);
+  box-shadow: 4px 4px 0 var(--shadow-ink);
+}
+
 /* Alignment and era colour hooks used by components via data attributes. */
-[data-alignment='hero'] { --accent: var(--hero); }
-[data-alignment='villain'] { --accent: var(--villain); }
-[data-alignment='antihero'] { --accent: var(--antihero); }
+[data-alignment='hero'] { --accent: var(--hero); --ink: var(--ink-cyan); }
+[data-alignment='villain'] { --accent: var(--villain); --ink: var(--ink-magenta); }
+[data-alignment='antihero'] { --accent: var(--antihero); --ink: var(--ink-yellow); }
 
 [data-era='golden'] { --chip-color: var(--era-golden); }
 [data-era='silver'] { --chip-color: var(--era-silver); }
@@ -182,32 +271,50 @@ a:hover { text-decoration-color: currentColor; }
 [data-kind='invented'] { --chip-color: var(--kind-invented); }
 [data-kind='omitted'] { --chip-color: var(--kind-omitted); }
 
-.grid {
-  display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .lift { transition: transform 160ms ease, box-shadow 160ms ease; }
-  .lift:hover { transform: translateY(-2px); }
-}
-
 [data-stance='hero'] { --chip-color: var(--hero); --accent: var(--hero); }
 [data-stance='villain'] { --chip-color: var(--villain); --accent: var(--villain); }
 [data-stance='neutral'] { --chip-color: var(--text-muted); --accent: var(--text-muted); }
 
+.grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+/* Hover lift: the panel rises off the page and its shadow takes the character's ink. */
+@media (prefers-reduced-motion: no-preference) {
+  .lift,
+  .btn {
+    transition:
+      transform 160ms ease-out,
+      box-shadow 160ms ease-out;
+  }
+  .lift:hover,
+  .lift:focus-visible {
+    transform: translate(-3px, -3px);
+    box-shadow: 8px 8px 0 var(--ink, var(--shadow-ink));
+  }
+  .btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink-key);
+  }
+  .btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--ink-key);
+  }
+}
+
 .page-head {
-  max-width: 760px;
+  max-width: 780px;
   margin-bottom: var(--space);
 }
 .page-head .lede {
-  font-size: 1.1rem;
+  font-size: 1.12rem;
   color: var(--text-muted);
 }
 
 .section {
-  margin-top: calc(var(--space) * 1.5);
+  margin-top: calc(var(--space) * 1.6);
 }
 
 .unverified {
@@ -215,5 +322,6 @@ a:hover { text-decoration-color: currentColor; }
   font-size: 0.85rem;
   padding: 6px 12px;
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--antihero) 15%, transparent);
+  border: 2px dashed var(--antihero);
+  background: color-mix(in srgb, var(--antihero) 12%, transparent);
 }

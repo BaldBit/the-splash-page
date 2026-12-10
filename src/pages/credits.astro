@@ -13,7 +13,7 @@ const rows = characters.flatMap((c) =>
 );
 ---
 
-<Base title="Photo credits" description="Credits and licenses for every photo on Continuity Atlas.">
+<Base title="Photo credits" description="Credits and licenses for every photo on The Splash Page.">
   <div class="container">
     <header class="page-head">
       <p class="eyebrow">Credits</p>
@@ -24,7 +24,7 @@ const rows = characters.flatMap((c) =>
       </p>
     </header>
 
-    <ul class="credits">
+    <ul class="credits" data-pop>
       {
         rows.map(({ c, kind, photo }) => (
           <li class="card">

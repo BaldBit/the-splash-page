@@ -1,5 +1,5 @@
 {
-  "name": "continuity-atlas",
+  "name": "the-splash-page",
   "type": "module",
   "version": "0.1.0",
   "private": true,
@@ -12,6 +12,7 @@
     "@astrojs/check": "^0.9.12",
     "astro": "^5.18.2",
     "d3": "^7.9.2",
+    "gsap": "^3.15.1",
     "typescript": "^5.9.3"
   },
   "devDependencies": {

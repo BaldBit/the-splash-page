@@ -12,7 +12,7 @@ const paths = await getPaths();
       <h1>Guided routes for the curious MCU fan</h1>
       <p class="lede">Each route is a short, ordered tour through characters, rivalries, events and realms, with a note at every stop on why it matters.</p>
     </header>
-    <div class="list">
+    <div class="list" data-pop>
       {
         paths.map((p, i) => (
           <a class="card lift path" href={`/paths/${p.id}/`}>

@@ -78,7 +78,7 @@ const pageSources = ['Infinity Stones', 'Infinity Gems', 'Thanos'].map(wiki);
 
     <section class="section" aria-labelledby="stones-heading">
       <h2 id="stones-heading">The six stones</h2>
-      <div class="stones">
+      <div class="stones" data-pop>
         {
           stones.map((s) => (
             <article class="card stone" id={s.id} data-color={s.data.mcuColor}>

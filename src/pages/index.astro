@@ -1,27 +1,57 @@
 ---
 import Base from '../layouts/Base.astro';
 import UniverseMap from '../components/UniverseMap.astro';
-import { getPaths } from '../lib/data';
+import CharacterPhoto from '../components/CharacterPhoto.astro';
+import { getCharacters, getEvents, getPaths } from '../lib/data';
+import { SITE_NAME } from '../lib/site';
 
-const paths = await getPaths();
+const [paths, characters, events] = await Promise.all([getPaths(), getCharacters(), getEvents()]);
+// Three cover panels for the splash: a hero, a mutant and a villain from different corners of the universe.
+const covers = ['spider-man', 'jean-grey', 'doctor-doom']
+  .map((id) => characters.find((c) => c.id === id))
+  .filter((c) => c !== undefined);
 ---
 
-<Base title="Continuity Atlas">
+<Base title={SITE_NAME}>
   <div class="container">
-    <header class="page-head">
-      <p class="eyebrow">A visual guide to the Marvel comics universe</p>
-      <h1>Sixty years of comics, mapped.</h1>
-      <p class="lede">
-        Explore the characters, rivalries and stories of the Marvel comics universe, from the creators and eras that shaped
-        them to the issues worth reading first. The films are one chapter of that history, and you'll find them here too.
-      </p>
-    </header>
+    <section class="splash" data-splash aria-labelledby="splash-title">
+      <div class="burst" aria-hidden="true"></div>
+      <div class="splash-copy">
+        <p class="caption">A visual guide to the Marvel comics universe</p>
+        <h1 id="splash-title" class="splash-title">
+          <span>Sixty years</span>
+          <span>of comics,</span>
+          <span>mapped.</span>
+        </h1>
+        <p class="lede">
+          {characters.length} characters, {events.length} defining events, and the issues worth reading first. Start
+          with the map, follow a guided route, or dive into a character's history.
+        </p>
+        <div class="splash-actions">
+          <a class="btn" href="#map-title">Explore the map</a>
+          <a class="btn ghost" href="/paths/">Follow a guided route</a>
+        </div>
+      </div>
+      <div class="covers" aria-label="Featured characters">
+        {
+          covers.map((c) => (
+            <a class="cover" href={`/characters/${c.id}/`} data-alignment={c.data.alignment}>
+              <CharacterPhoto character={c} width={220} ratio={3 / 4} eager />
+              <span class="cover-name">{c.data.name}</span>
+              <span class="cover-issue">{c.data.firstAppearance.title}</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
 
-    <UniverseMap />
+    <div data-splash-panel>
+      <UniverseMap />
+    </div>
 
-    <section class="section" aria-labelledby="next-heading">
+    <section class="section" aria-labelledby="next-heading" data-splash-panel>
       <h2 id="next-heading">New here? Take a guided route</h2>
-      <div class="grid">
+      <div class="grid" data-pop>
         {
           paths.map((p) => (
             <a class="card lift path" href={`/paths/${p.id}/`}>
@@ -33,8 +63,8 @@ const paths = await getPaths();
         }
         <a class="card lift path" href="/timeline/">
           <span class="eyebrow">Explore</span>
-          <h3>Comics → film timeline</h3>
-          <p class="muted">Every first appearance from 1941 onwards, linked to the film that adapted it.</p>
+          <h3>The Marvel timeline</h3>
+          <p class="muted">Every first appearance from 1941 onwards, era by era, with the films that adapted them.</p>
         </a>
       </div>
     </section>
@@ -42,16 +72,178 @@ const paths = await getPaths();
 </Base>
 
 <style>
-  .path {
+  .splash {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: var(--space);
+    min-height: clamp(380px, 58vh, 560px);
+    align-items: center;
+    margin-bottom: calc(var(--space) * 1.2);
+    isolation: isolate;
+  }
+
+  /* Speed lines and a halftone sun behind the headline: the classic splash-page burst. */
+  .burst {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 28%;
+    width: min(880px, 140vw);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, var(--ink-magenta) 1.6px, transparent 2px) 0 0 / 12px 12px,
+      repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--ink-yellow) 55%, transparent) 0deg 5deg, transparent 5deg 15deg);
+    mask: radial-gradient(circle, #000 18%, rgb(0 0 0 / 0.55) 42%, transparent 68%);
+    opacity: 0.55;
+  }
+
+  .splash-copy {
+    max-width: 760px;
+  }
+  .splash-title {
+    display: grid;
+    margin: 18px 0 20px;
+    font-size: clamp(3rem, 11vw, 7.6rem);
+    line-height: 0.86;
+    font-stretch: 55%;
+    color: var(--text);
+    /* An ink outline and offset shadow, like hand-lettered display type. */
+    -webkit-text-stroke: 2px var(--ink-key);
+    paint-order: stroke fill;
+    text-shadow: 5px 5px 0 var(--ink-cyan);
+  }
+  .splash-title > span {
     display: block;
-    padding: 20px;
+    transform-origin: 30% 60%;
+  }
+  .splash-title > span:nth-child(2) {
+    padding-left: 0.6em;
+    color: var(--ink-yellow);
+    text-shadow: 5px 5px 0 var(--ink-magenta);
+  }
+  .lede {
+    max-width: 60ch;
+    font-size: 1.15rem;
+    color: var(--text-muted);
+  }
+  .splash-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  /* Three cover panels, fanned like comics on a spinner rack. */
+  .covers {
+    position: relative;
+    height: 420px;
+  }
+  .cover {
+    position: absolute;
+    width: 200px;
+    display: grid;
+    background: var(--surface);
+    border: 3px solid var(--line);
+    box-shadow: 6px 6px 0 var(--ink, var(--shadow-ink));
     text-decoration: none;
+    overflow: hidden;
+  }
+  .cover :global(img) {
+    border-radius: 0;
+  }
+  .cover:nth-child(1) {
+    top: 10px;
+    left: 0;
+    rotate: -7deg;
+  }
+  .cover:nth-child(2) {
+    top: 120px;
+    left: 28%;
+    rotate: 3deg;
+    z-index: 1;
+  }
+  .cover:nth-child(3) {
+    top: 0;
+    right: 0;
+    rotate: 8deg;
+  }
+  /* Title band at the top, like a cover masthead, so overlapping panels never hide a name. */
+  .cover-name {
+    order: -2;
+    padding: 6px 10px 0;
+    font-family: var(--font-display);
+    font-stretch: 65%;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .cover-issue {
+    order: -1;
+    padding: 2px 10px 6px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cover {
+      transition:
+        rotate 200ms ease-out,
+        translate 200ms ease-out;
+    }
+    .cover:hover,
+    .cover:focus-visible {
+      rotate: 0deg;
+      translate: 0 -8px;
+      z-index: 2;
+    }
+  }
+
+  .path {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding: 22px;
+    text-decoration: none;
+    --ink: var(--ink-yellow);
   }
   .path h3 {
-    margin-top: 6px;
+    margin: 0;
   }
   .path p {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 900px) {
+    .splash {
+      grid-template-columns: 1fr;
+    }
+    .covers {
+      display: none;
+    }
+  }
+  @media (max-width: 640px) {
+    /* Keep the burst behind the headline only, so body text stays easy to read. */
+    .burst {
+      left: 50%;
+      top: 34%;
+      width: 150vw;
+      opacity: 0.32;
+    }
+    .lede {
+      color: var(--text);
+    }
+    .splash-title {
+      -webkit-text-stroke-width: 1.5px;
+      text-shadow: 3px 3px 0 var(--ink-cyan);
+    }
+    .splash-title > span:nth-child(2) {
+      text-shadow: 3px 3px 0 var(--ink-magenta);
+    }
   }
 </style>

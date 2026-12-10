@@ -109,7 +109,7 @@ const hasConnections =
       comics && comics.storylines.length > 0 && (
         <section id="storylines" aria-labelledby="storylines-heading">
           <h2 id="storylines-heading">Key storylines</h2>
-          <div class="stories">
+          <div class="stories" data-pop>
             {comics.storylines.map((s) => (
               <article class:list={['card story', { start: s.start }]}>
                 {s.start && <span class="badge">Start here</span>}
@@ -190,7 +190,7 @@ const hasConnections =
       rivalries.length > 0 && (
         <section id="rogues" aria-labelledby="rogues-heading">
           <h2 id="rogues-heading">{isVillain ? 'Nemeses' : 'Rogues gallery'}</h2>
-          <div class="rogues">
+          <div class="rogues" data-pop>
             {rivalries.map((r) => {
               const foe = opponent(r, id);
               return (

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { SITE_NAME } from '../lib/site';
 
 interface Props {
   title: string;
@@ -19,7 +20,7 @@ const NAV = [
 ] as const;
 const path = Astro.url.pathname;
 const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
-const pageTitle = title === 'Continuity Atlas' ? title : `${title} · Continuity Atlas`;
+const pageTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
 ---
 
 <!doctype html>
@@ -33,14 +34,17 @@ const pageTitle = title === 'Continuity Atlas' ? title : `${title} · Continuity
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,400..900;1,50..150,400..900&family=Atkinson+Hyperlegible:wght@400;700&display=swap"
     />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="container bar">
-        <a class="brand" href="/">Continuity<span>Atlas</span></a>
+        <a class="brand" href="/" aria-label={`${SITE_NAME}, home`}>
+          <span class="brand-the">The</span>
+          <span class="brand-name">Splash Page</span>
+        </a>
         <nav aria-label="Main">
           {
             NAV.map(([href, label]) => (
@@ -59,6 +63,7 @@ const pageTitle = title === 'Continuity Atlas' ? title : `${title} · Continuity
 
     <footer class="site-footer">
       <div class="container">
+        <p class="sign-off">{SITE_NAME}</p>
         <p class="muted">
           Unofficial fan-made learning resource. Not affiliated with or endorsed by Marvel or Disney. Character
           names are trademarks of their respective owners. Photos are free-licensed from Wikimedia Commons;
@@ -66,6 +71,9 @@ const pageTitle = title === 'Continuity Atlas' ? title : `${title} · Continuity
         </p>
       </div>
     </footer>
+    <script>
+      import '../scripts/motion';
+    </script>
   </body>
 </html>
 
@@ -77,68 +85,113 @@ const pageTitle = title === 'Continuity Atlas' ? title : `${title} · Continuity
   .skip:focus {
     left: 16px;
     top: 16px;
-    background: var(--surface);
+    background: var(--ink-yellow);
+    color: var(--ink-key);
     padding: 8px 12px;
     z-index: 10;
   }
+
+  /* The header is an ink strip, like the top of a printed comic page. */
   .site-header {
     position: sticky;
     top: 0;
     z-index: 5;
-    backdrop-filter: blur(12px);
-    background: color-mix(in srgb, var(--bg) 80%, transparent);
-    border-bottom: 1px solid var(--border);
+    background: var(--ink-key);
+    color: #f3f5fc;
+    border-bottom: 4px solid var(--ink-yellow);
   }
   .bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 60px;
+    gap: 24px;
+    height: 64px;
   }
+
+  /* Wordmark: "The" in a magenta tab, the name in a yellow caption box. */
   .brand {
     flex-shrink: 0;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.15rem;
+    display: inline-flex;
+    align-items: stretch;
     text-decoration: none;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-style: italic;
+    transform: rotate(-2deg);
   }
-  .brand span {
-    color: var(--villain);
-    margin-left: 2px;
+  .brand-the {
+    display: grid;
+    place-items: center;
+    padding: 0 7px;
+    background: var(--ink-magenta);
+    color: #fff;
+    font-stretch: 70%;
+    font-size: 0.8rem;
+    border: 2px solid #000;
+    border-right: 0;
   }
+  .brand-name {
+    padding: 2px 10px;
+    background: var(--ink-yellow);
+    color: var(--ink-key);
+    font-stretch: 62%;
+    font-size: 1.35rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+    border: 2px solid #000;
+    box-shadow: 3px 3px 0 var(--ink-cyan);
+  }
+
   nav {
     display: flex;
-    gap: 18px;
+    gap: 4px;
     overflow-x: auto;
     scrollbar-width: none;
   }
-  .bar {
-    gap: 24px;
-  }
-  nav a[aria-current='page'] {
-    color: var(--text);
-    text-decoration: underline;
-    text-decoration-color: var(--villain);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
-  }
   nav a {
     white-space: nowrap;
-    font-size: 0.92rem;
-    font-weight: 500;
+    padding: 6px 10px;
+    font-family: var(--font-display);
+    font-stretch: 78%;
+    font-weight: 700;
+    font-size: 0.98rem;
     text-decoration: none;
-    color: var(--text-muted);
+    color: #c9cee6;
+    border-radius: var(--radius-sm);
   }
   nav a:hover {
-    color: var(--text);
+    color: #fff;
+    background: rgb(255 255 255 / 0.08);
   }
+  nav a[aria-current='page'] {
+    color: var(--ink-key);
+    background: var(--ink-cyan);
+  }
+
   main {
     padding: var(--space) 0 calc(var(--space) * 2);
   }
+
   .site-footer {
-    border-top: 1px solid var(--border);
-    padding: 24px 0;
+    background: var(--ink-key);
+    color: #c9cee6;
+    border-top: 4px solid var(--ink-magenta);
+    padding: 28px 0 32px;
     font-size: 0.85rem;
+  }
+  .site-footer .muted {
+    color: #a9b0d0;
+    max-width: 70ch;
+    margin: 0;
+  }
+  .sign-off {
+    font-family: var(--font-display);
+    font-stretch: 62%;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    color: var(--ink-yellow);
+    margin: 0 0 6px;
   }
 </style>

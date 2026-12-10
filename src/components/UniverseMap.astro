@@ -70,7 +70,15 @@ const edges = rivalries.map((r) => {
           <g class="cluster" data-cluster={c.id} data-x={c.x} data-y={c.y} data-r={c.r} style={`--cluster:${c.color}`}>
             <circle cx={c.x} cy={c.y} r={c.r} />
             <text class="cluster-label" x={c.x} y={c.y - c.r - 18}>
-              {c.name}
+              {/* Long names like "Street & Supernatural" break after the ampersand so neighbours don't collide. */}
+              {c.name.includes(' & ') ? (
+                <>
+                  <tspan x={c.x} dy="-1em">{c.name.split(' & ')[0]} &amp;</tspan>
+                  <tspan x={c.x} dy="1em">{c.name.split(' & ')[1]}</tspan>
+                </>
+              ) : (
+                c.name
+              )}
             </text>
             <text class="cluster-count" x={c.x} y={c.y + c.r + 14}>
               {c.count} characters · click to zoom
@@ -309,6 +317,10 @@ const edges = rivalries.map((r) => {
     touch-action: none;
   }
   @media (max-width: 700px) {
+    /* The hint under the map already explains clicking; the per-cluster counts only crowd small screens. */
+    .cluster-count {
+      display: none;
+    }
     /* A taller canvas on narrow screens leaves room for a zoomed-in profile. */
     .map {
       aspect-ratio: 4 / 5;
@@ -337,7 +349,7 @@ const edges = rivalries.map((r) => {
   .cluster-label {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: calc(30px * var(--u));
+    font-size: calc(clamp(13px, 3.6vw, 30px) * var(--u));
     text-anchor: middle;
     fill: var(--cluster);
     letter-spacing: -0.02em;
