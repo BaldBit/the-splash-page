@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found" description="This page doesn't exist.">
+  <div class="container lost">
+    <p class="caption">Meanwhile, in another universe…</p>
+    <h1>Page not found</h1>
+    <p class="lede">
+      This page doesn't exist in this universe. It may have been retconned, or the link may be mistyped.
+    </p>
+    <div class="actions">
+      <a class="btn" href="/">Back to the map</a>
+      <a class="btn ghost" href="/characters/">Browse characters</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .lost {
+    min-height: 50vh;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 12px;
+  }
+  .lost h1 {
+    margin: 8px 0 0;
+  }
+  .lede {
+    max-width: 55ch;
+    color: var(--text-muted);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+</style>
