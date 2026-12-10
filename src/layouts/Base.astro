@@ -69,6 +69,7 @@ const pageTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
           names are trademarks of their respective owners. Photos are free-licensed from Wikimedia Commons;
           see <a href="/credits/">photo credits</a>.
         </p>
+        <p class="maker">Made by <a href="https://www.roshanind.dev">roshanind.dev</a></p>
       </div>
     </footer>
     <script>
@@ -183,6 +184,17 @@ const pageTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
     color: #a9b0d0;
     max-width: 70ch;
     margin: 0;
+  }
+  .maker {
+    margin: 14px 0 0;
+    font-family: var(--font-display);
+    font-stretch: 80%;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #f3f5fc;
+  }
+  .maker a {
+    color: var(--ink-yellow);
   }
   .sign-off {
     font-family: var(--font-display);
