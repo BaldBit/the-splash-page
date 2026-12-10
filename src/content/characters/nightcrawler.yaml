@@ -38,6 +38,21 @@ comics:
   affiliations: ["Excalibur", "Quiet Council of Krakoa"]
   supportingCast: ["Mystique", "Wolverine"]
   alternateVersions: []
+images:
+  portrait:
+    src: ../../assets/characters/nightcrawler-portrait.jpg
+    alt: "A cosplayer dressed as Nightcrawler at a fan convention"
+    credit: "Pop Culture Geek"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Nightcrawler_cosplay_X-Men_Evolution.jpg"
+  actor:
+    src: ../../assets/characters/nightcrawler-actor.jpg
+    alt: "Alan Cumming, who plays Nightcrawler in the Fox X-Men films and Avengers: Doomsday"
+    credit: "Scottish Government"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:FM_and_Alan_Cumming_in_NY-4_(cropped).jpg"
 sources:
   - { label: "Wikipedia: Nightcrawler (character)", url: "https://en.wikipedia.org/wiki/Nightcrawler_(character)" }
 verified: true

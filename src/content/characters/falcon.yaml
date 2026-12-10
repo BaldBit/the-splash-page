@@ -38,6 +38,21 @@ comics:
   affiliations: ["S.H.I.E.L.D.", "Heroes for Hire", "Mighty Avengers"]
   supportingCast: ["Captain America", "Bucky Barnes"]
   alternateVersions: []
+images:
+  portrait:
+    src: ../../assets/characters/falcon-portrait.jpg
+    alt: "A cosplayer dressed as the Falcon at a fan convention"
+    credit: "Pat Loika"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:C2E2_2013_-_The_Falcon_(8689160144).jpg"
+  actor:
+    src: ../../assets/characters/falcon-actor.jpg
+    alt: "Anthony Mackie, who plays Sam Wilson in the MCU"
+    credit: "Quejaytee"
+    license: "CC BY 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/4.0"
+    source: "https://commons.wikimedia.org/wiki/File:Anthony_Mackie_on_the_Green_Carpet_at_the_2025_Zurich_Film_Festival_03_(cropped).jpg"
 sources:
   - { label: "Wikipedia: Falcon (comics)", url: "https://en.wikipedia.org/wiki/Falcon_(comics)" }
 verified: true

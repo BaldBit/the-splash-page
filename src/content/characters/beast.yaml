@@ -41,6 +41,21 @@ comics:
   affiliations: ["X-Factor", "Illuminati", "Secret Avengers"]
   supportingCast: ["Professor X", "Cyclops"]
   alternateVersions: []
+images:
+  portrait:
+    src: ../../assets/characters/beast-portrait.jpg
+    alt: "A cosplayer dressed as Beast at a fan convention"
+    credit: "pop culture geek"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Beast_of_the_X-Men.jpg"
+  actor:
+    src: ../../assets/characters/beast-actor.jpg
+    alt: "Kelsey Grammer, who plays Beast in the MCU"
+    credit: "Exchanges Photos"
+    license: "CC0"
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0"
+    source: "https://commons.wikimedia.org/wiki/File:Kelsey_Grammer_Young_Washington_Film_Screening_2026_(cropped).jpg"
 sources:
   - { label: "Wikipedia: Beast (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Beast_(Marvel_Comics)" }
 verified: true

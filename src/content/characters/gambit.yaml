@@ -34,6 +34,21 @@ comics:
   affiliations: ["X-Factor", "Excalibur", "Thieves Guild"]
   supportingCast: ["Rogue"]
   alternateVersions: []
+images:
+  portrait:
+    src: ../../assets/characters/gambit-portrait.jpg
+    alt: "A cosplayer dressed as Gambit at a fan convention"
+    credit: "Chris Favero"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Gambit_cosplay.jpg"
+  actor:
+    src: ../../assets/characters/gambit-actor.jpg
+    alt: "Channing Tatum, who plays Gambit in the MCU"
+    credit: "Harald Krichel"
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+    source: "https://commons.wikimedia.org/wiki/File:Channing_Tatum_at_the_2026_Berlin_International_Film_Festival-69843.jpg"
 sources:
   - { label: "Wikipedia: Gambit (Marvel Comics)", url: "https://en.wikipedia.org/wiki/Gambit_(Marvel_Comics)" }
 verified: true

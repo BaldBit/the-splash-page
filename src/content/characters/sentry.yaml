@@ -37,6 +37,14 @@ comics:
   affiliations: ["New Avengers", "Mighty Avengers", "Dark Avengers"]
   supportingCast: []
   alternateVersions: ["The Void"]
+images:
+  actor:
+    src: ../../assets/characters/sentry-actor.jpg
+    alt: "Lewis Pullman, who plays Bob Reynolds in the MCU"
+    credit: "Kevin Paul"
+    license: "CC BY 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/4.0"
+    source: "https://commons.wikimedia.org/wiki/File:Lewis_Pullman_at_San_Diego_Comic_Con_2026-2.jpg"
 sources:
   - { label: "Wikipedia: Sentry (Robert Reynolds)", url: "https://en.wikipedia.org/wiki/Sentry_(Robert_Reynolds)" }
 verified: true

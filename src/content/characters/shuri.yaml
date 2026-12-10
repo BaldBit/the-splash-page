@@ -38,6 +38,14 @@ comics:
   affiliations: ["Daughters of Liberty"]
   supportingCast: ["T'Challa"]
   alternateVersions: []
+images:
+  actor:
+    src: ../../assets/characters/shuri-actor.jpg
+    alt: "Letitia Wright, who plays Shuri in the MCU"
+    credit: "Duk3L1xon"
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+    source: "https://commons.wikimedia.org/wiki/File:Letitia_Wright_at_2025_SXSW_London_(cropped).jpg"
 sources:
   - { label: "Wikipedia: Shuri (character)", url: "https://en.wikipedia.org/wiki/Shuri_(character)" }
 verified: true

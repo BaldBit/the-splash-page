@@ -35,6 +35,21 @@ comics:
   affiliations: ["Heroes for Hire", "Future Foundation", "Guardians of the Galaxy"]
   supportingCast: ["Hank Pym", "Cassie Lang", "Wasp"]
   alternateVersions: []
+images:
+  portrait:
+    src: ../../assets/characters/ant-man-portrait.jpg
+    alt: "A cosplayer dressed as Ant-Man at a fan convention"
+    credit: "William Tung"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Ant-Man_cosplay.jpg"
+  actor:
+    src: ../../assets/characters/ant-man-actor.jpg
+    alt: "Paul Rudd, who plays Scott Lang in the MCU"
+    credit: "Bryan Berlin"
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+    source: "https://commons.wikimedia.org/wiki/File:Paul_Rudd_at_the_2026_New_York_Film_Festival-003.jpg"
 sources:
   - { label: "Wikipedia: Ant-Man (Scott Lang)", url: "https://en.wikipedia.org/wiki/Ant-Man_(Scott_Lang)" }
 verified: true

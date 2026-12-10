@@ -35,6 +35,21 @@ comics:
   affiliations: ["Freedom Force", "Hellfire Club", "Marauders", "X-Factor"]
   supportingCast: ["Destiny", "Rogue", "Nightcrawler"]
   alternateVersions: []
+images:
+  portrait:
+    src: ../../assets/characters/mystique-portrait.jpg
+    alt: "A cosplayer dressed as Mystique at a fan convention"
+    credit: "William Tung"
+    license: "CC BY-SA 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Wondercon_2016_-_Mystique_Cosplay_(26054985946).jpg"
+  actor:
+    src: ../../assets/characters/mystique-actor.jpg
+    alt: "Rebecca Romijn, who plays Mystique in the Fox X-Men films and Avengers: Doomsday"
+    credit: "Gage Skidmore"
+    license: "CC BY-SA 3.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+    source: "https://commons.wikimedia.org/wiki/File:Rebecca_Romijn_by_Gage_Skidmore_2.jpg"
 sources:
   - { label: "Wikipedia: Mystique (character)", url: "https://en.wikipedia.org/wiki/Mystique_(character)" }
   - { label: "Wikipedia: Days of Future Past", url: "https://en.wikipedia.org/wiki/Days_of_Future_Past" }

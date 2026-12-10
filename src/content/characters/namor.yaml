@@ -40,6 +40,14 @@ comics:
   affiliations: ["Invaders", "All-Winners Squad", "Illuminati", "The Cabal"]
   supportingCast: ["Namora", "Namorita", "Lady Dorma"]
   alternateVersions: []
+images:
+  actor:
+    src: ../../assets/characters/namor-actor.jpg
+    alt: "Tenoch Huerta Mej\u00eda, who plays Namor in the MCU"
+    credit: "Kevin Payravi"
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+    source: "https://commons.wikimedia.org/wiki/File:Tenoch_Huerta_2024.jpg"
 sources:
   - { label: "Wikipedia: Namor", url: "https://en.wikipedia.org/wiki/Namor" }
   - { label: "Wikipedia: Black Panther: Wakanda Forever", url: "https://en.wikipedia.org/wiki/Black_Panther:_Wakanda_Forever" }

@@ -37,6 +37,21 @@ comics:
   affiliations: ["New Avengers", "Invaders", "All-Winners Squad", "Thunderbolts"]
   supportingCast: ["Captain America", "Falcon", "Black Widow"]
   alternateVersions: []
+images:
+  portrait:
+    src: ../../assets/characters/winter-soldier-portrait.jpg
+    alt: "A cosplayer dressed as the Winter Soldier at a fan convention"
+    credit: "Pat Loika"
+    license: "CC BY 2.0"
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0"
+    source: "https://commons.wikimedia.org/wiki/File:Winter_Soldier_(9360788635).jpg"
+  actor:
+    src: ../../assets/characters/winter-soldier-actor.jpg
+    alt: "Sebastian Stan, who plays Bucky Barnes in the MCU"
+    credit: "Harald Krichel"
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+    source: "https://commons.wikimedia.org/wiki/File:Sebastian_Stan-64526.jpg"
 sources:
   - { label: "Wikipedia: Bucky Barnes", url: "https://en.wikipedia.org/wiki/Bucky_Barnes" }
 verified: true

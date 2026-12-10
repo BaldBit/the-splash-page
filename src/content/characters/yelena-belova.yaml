@@ -30,6 +30,14 @@ comics:
   affiliations: ["S.H.I.E.L.D.", "Thunderbolts"]
   supportingCast: ["Natasha Romanova"]
   alternateVersions: []
+images:
+  actor:
+    src: ../../assets/characters/yelena-belova-actor.jpg
+    alt: "Florence Pugh, who plays Yelena Belova in the MCU"
+    credit: "Marlene Landu"
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+    source: "https://commons.wikimedia.org/wiki/File:Florence_Pugh_2026.jpg"
 sources:
   - { label: "Wikipedia: Yelena Belova", url: "https://en.wikipedia.org/wiki/Yelena_Belova" }
 verified: true
